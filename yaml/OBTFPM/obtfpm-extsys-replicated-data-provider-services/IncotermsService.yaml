@@ -1,0 +1,246 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : cmc
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server inco server." 
+ version: "1.0.0"
+ title: "incoService"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "incoTerms"
+   description: "Maintenance service for lov inco terms and drafts. Maintenance service for lov inco terms"
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../inco
+
+ /service/inco:
+  post:
+   tags:
+    - "incoTerms"
+   summary: "Adds a new incoTerms."
+   description: "Adds a new incoTerms. Add additional information here for this endpoint."
+   operationId: "saveIncoTerms"
+   parameters:
+    - name: "sourceCode"
+      in: "header"
+      description: "Source from which request is initiated"
+      type: "string"
+      required: true   
+    - name: "inco" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new inco" 
+      required: true
+      schema:
+       $ref: "../api/incoTerms.yaml#/definitions/TfpmTmIncotermsMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created incoTerms" 
+       type: "string"
+     schema:
+       $ref: "../api/incoTerms.yaml#/definitions/TfpmTmIncotermsMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /service/inco/{incoTerm}:
+  put:
+   tags:
+    - "incoTerms"
+   summary: "Modify an existing  incoTerm."
+   description: "Modify an existing  incoTerm"
+   operationId: "modifyIncoTerms"
+   parameters:
+    - name: "incoTerm"
+      in: "path"
+      description: "incoTerm of the incoTerms Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "inco"
+      in: "body"
+      description: "Request body contains data required to update an existing incoTerms"
+      required: true
+      schema:
+       $ref: "../api/incoTerms.yaml#/definitions/TfpmTmIncotermsMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created incoTerms" 
+       type: "string"
+     schema:
+       $ref: "../api/incoTerms.yaml#/definitions/TfpmTmIncotermsMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /service/inco/{incoTerm}/close:
+  patch:
+   tags:
+    - "incoTerms"
+   summary: "Close an existing  incoTerm."
+   description: "Close an existing  incoTerm"
+   operationId: "closeRecord"
+   parameters:
+    - name: "incoTerm"
+      in: "path"
+      description: "incoTerm of the incoTerms Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "inco"
+      in: "body"
+      description: "Request body contains data required to update an existing incoTerms"
+      required: true
+      schema:
+       $ref: "../api/incoTerms.yaml#/definitions/CloseDto"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created incoTerms" 
+       type: "string"
+     schema:
+       $ref: "../api/incoTerms.yaml#/definitions/TfpmTmIncotermsMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /service/inco/{incoTerm}/reopen:
+  patch:
+   tags:
+    - "incoTerms"
+   summary: "Reopen an existing  incoTerm."
+   description: "Reopen an existing  incoTerm"
+   operationId: "reopenRecord"
+   parameters:
+    - name: "incoTerm"
+      in: "path"
+      description: "incoTerm of the incoTerms Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "inco"
+      in: "body"
+      description: "Request body contains data required to update an existing incoTerms"
+      required: true
+      schema:
+       $ref: "../api/incoTerms.yaml#/definitions/ReOpenDto"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created incoTerms" 
+       type: "string"
+     schema:
+       $ref: "../api/incoTerms.yaml#/definitions/TfpmTmIncotermsMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object
+   
+ 

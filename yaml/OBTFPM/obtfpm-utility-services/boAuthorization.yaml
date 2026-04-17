@@ -1,0 +1,265 @@
+
+basePath: /tradeFinance/boauthorization-details
+definitions:
+  InlineResponse:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDto:
+    type: object
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object
+host: "localhost:7001"
+info:
+  title: "Back Office Authorization Microservice"
+  version: "1.0.0"
+paths:
+  /boauthorization:
+    get:
+      description: "Service for getting BO authorization details for a contract reference number"
+      operationId: getAuthorizationDetails
+      parameters:
+        -
+          in: query
+          name: contractRefNum
+          required: true
+          type: string
+        -
+          in: query
+          name: contractVerNum
+          required: true
+          type: string
+        -
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          default: OBTFPM
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces:
+        - application/json
+        - application/xml
+      responses:
+        200:
+          description: Success
+          schema:
+            $ref: "../api/boAuthorization.yaml#/definitions/BoAuthorizationDetailsList"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Service for getting BiDirectional details for an application number"
+      tags:
+        - authorizationDetailsService
+    put:
+      description: "Service for updating BO authorization Details  ."
+      operationId: updateAuthorizationDetails
+      parameters:
+        -
+          in: query
+          name: contractRefNum
+          required: true
+          type: string
+        -
+          in: query
+          name: contractVerNum
+          required: true
+          type: string
+        -
+          in: body
+          name: body
+          required: true
+          schema:
+            $ref: "../api/boAuthorization.yaml#/definitions/BoAuthorizationDetailsModel"
+        -
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          in: header
+          name: source
+          required: false
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+      produces:
+        - application/json
+        - application/xml
+      responses:
+        200:
+          description: Success
+        400:
+          description: "Bad Request"
+          schema:
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+      summary: "Service for updating BO Authorization Details  ."
+      tags:
+        - authorizationDetailsService
+    post:
+      consumes:
+        - application/json
+        - application/xml
+      description: "Service for saving BOAuthorizationDetails details."
+      operationId: createAuthorizationDetails
+      parameters:
+        -
+          in: body
+          name: body
+          required: false
+          schema:
+            $ref: "../api/boAuthorization.yaml#/definitions/BoAuthorizationDetailsModel"
+        -
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          default: OBTFPM
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+
+      produces:
+        - application/json
+        - application/xml
+      responses:
+        201:
+          description: "Returns status of SUCCESS or FAILURE"
+          schema:
+            $ref: "string"
+        400:
+          description: "Bad Request"
+          schema:
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+      summary: "Service for saving BO Authorization  details."
+      tags:
+        - authorizationDetailsService
+    delete:
+      description: "Deletes the BackOffice Auth details identified by given ID."
+      operationId: deleteAuthorizationDetails
+      parameters:
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        -
+          in: query
+          name: contractRefNum
+          required: true
+          type: string
+        -
+          in: query
+          name: contractVerNum
+          required: true
+          type: string
+        -
+          in: header
+          name: source
+          required: false
+          type: string
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+      summary: "Deletes the BackOffice Contract details identified by given ID."
+      tags:
+        - bocontractdetailservice
+
+schemes:
+  - http
+swagger: "2.0"
+tags:
+  -
+    name: authorizationDetailsService

@@ -1,0 +1,324 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DocumentaryCollectionDetailsDTO: 
+    properties: 
+      documentaryCollectionDetails: 
+        $ref: "#/definitions/DocumentaryCollectionDetailsModel"
+    type: object
+    xml: 
+      name: DocumentaryCollectionDetailsDTO
+  DocumentaryCollectionDetailsModel: 
+    properties: 
+      ReceivedFromRemittingBank: 
+        type: string
+      advanceByLoan: 
+        type: string
+      amount: 
+        type: number
+      rebateAmountEligible:
+        type: string
+      rebateAmount:
+        type: number
+      applicationCategoryCode: 
+        type: string
+      applicationDate: 
+        type: string
+      applicationNumber: 
+        type: string
+      applicationSource: 
+        type: string
+      allowRollover:
+        type: string
+      autoAcpToAdvFlag:
+        type: string
+      autoLiquidation: 
+        type: string
+      billDueAmount: 
+        type: number
+      billLiquidatedAmount: 
+        type: number
+      boReferenceNumber: 
+        type: string
+      boVersionNumber: 
+        format: int32
+        type: integer
+      branchCode: 
+        type: string
+      branchName: 
+        type: string
+      carrierName1: 
+        type: string
+      carrierName2: 
+        type: string
+      channel: 
+        type: string
+      coAcceptanceRequired: 
+        type: string
+      counterpartyId: 
+        type: string
+      counterpartyName: 
+        type: string
+      counterpartyReferenceNumber: 
+        type: string
+      counterpartyType: 
+        type: string
+      country: 
+        type: string
+      currency: 
+        type: string
+      dcbookingDate: 
+        type: string
+      dcn:
+        type: string
+      deferLiquidationMode: 
+        type: string
+      documentReceived: 
+        type: string
+      documentReceivedDate: 
+        type: string
+      documentSet: 
+        type: string
+      domainId: 
+        type: string
+      drawee: 
+        type: string
+      draweeDetails: 
+        items: 
+          $ref: "./draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+        type: array
+      draweeName: 
+        type: string
+      draweeType: 
+        type: string
+      drawerDate: 
+        type: string
+      duplicate: 
+        type: string
+      financeAmount: 
+        type: number      
+      financeCurrency: 
+        type: string
+      externalSource: 
+        type: string
+      id: 
+        type: string
+      immediateAcceptanceRequired: 
+        type: string
+      immediateLiqdRequired: 
+        type: string
+      incoTerms: 
+        type: string
+      incoTermsDescription: 
+        type: string
+      initiationSource: 
+        type: string
+      insuranceCompany: 
+        type: string
+      insuranceCompanyCode:
+        type: string
+      insuranceCompanyAddress: 
+        type: string
+      languageCode: 
+        type: string
+      latestDateOfShipment: 
+        type: string
+      linkedToLoan: 
+        type: string
+      liquidationDate: 
+        type: string
+      liquidationReferenceNumber: 
+        type: string
+      liquidationUsingCollateral: 
+        type: string
+      makerDate: 
+        type: string
+      makerId: 
+        type: string
+      maturityDetails: 
+        $ref: "./maturityDetails.yaml#/definitions/MaturityDetailsModel"
+      modeOfShipment: 
+        type: string
+      operation: 
+        type: string
+      operationOrigin: 
+        type: string
+      outstandingCollateralAmount: 
+        type: number
+      partialShipment: 
+        type: string
+      placeOfExpiry: 
+        type: string
+      placeOfFinalDestination: 
+        type: string
+      placeOfTakingCharge: 
+        type: string
+      policyId:
+        type: string
+      portOfDischarge: 
+        type: string
+      portOfLoading: 
+        type: string
+      priority: 
+        type: string
+      processCode: 
+        type: string
+      productCode: 
+        type: string
+      productDesc: 
+        type: string
+      productType: 
+        type: string
+      processType: 
+        type: string
+      receivedFromBank: 
+        type: string
+      recordStat: 
+        type: string
+      reimbursementClaimed: 
+        type: string
+      reimbursementDate: 
+        type: string
+      reimbursingBankAcc: 
+        type: string
+      reimbursingBankAccBranch: 
+        type: string
+      remarks: 
+        type: string
+      remittingBankDate: 
+        type: string
+      remittingBankId: 
+        type: string
+      remittingBankName: 
+        type: string
+      remittingBankReference: 
+        type: string
+      shipmentPeriod: 
+        type: string
+      shippingAgent: 
+        type: string
+      shippingAgentAddress: 
+        type: string
+      stage: 
+        type: string        
+      stageCode: 
+        type: string
+      submissionMode: 
+        type: string
+      tenorType: 
+        type: string
+      transportDocumentDate:
+        type: string
+      transportDocumentRef:
+        type: string
+      transShipment: 
+        type: string
+      userReferenceNumber: 
+        type: string
+      valueDate: 
+        type: string
+      versionNum: 
+        format: int32
+        type: integer
+      collectingBankReference: 
+        type: string
+      acceptanceDate: 
+        type: string 
+      liquidationCCY:
+        type: "string"
+      liquidationAmount:
+        type: "number"
+      outstandingCcy:
+        type: "string"
+      outstandingAmount:
+        type: "number"
+      protestDate: 
+        type: string
+      protestedBillOfExchange:
+        type: "string"
+      otherDocuments:
+        type: "string"
+      documentsToThirdParty:
+        type: "string"
+      protestedBillOfExchDesc:
+        type: "string"
+      otherDocumentsDesc:
+        type: "string"
+      documentsToThirdPartyDesc:
+        type: "string"
+      existingOperation:
+        type: "string"
+      unacceptedBillOfExchange:
+        type: "string"
+      unacceptedBillOfExchDesc:
+        type: "string"
+      docReturnedToRemittingBank:
+        type: "string"
+      docReturnedToRemBankDesc:
+        type: "string"
+      docDeliveredToDrawee:
+        type: "string"
+      docDeliveredToDraweeDesc:
+        type: "string"
+      splitSettlementReq:
+        type: "string"
+      unlinkedFXRate:
+        type: integer
+      shippingGuaranteeReference:
+        type: "string"
+      sgCCY:
+        type: "string"
+      sgAmount:
+        type: number
+      localCurrencyCode:
+        type: "string"
+      localCurrencyAmount:
+        type: "number"
+      limitTrackingRequired:
+        type: "string"
+      customerDispatch:
+        type: "string"
+      customerDispatchPref:
+        type: "string"
+      closureReasonDesc:
+        type: "string"
+      settleAmountAvailable:
+       type: string
+      nonAcceptanceDate:
+        type: string
+      nonPaymentDate:
+        type: string
+    type: object
+    xml: 
+      name: DocumentaryCollectionDetailsModel
+  DocumentaryCollectionList: 
+    properties: 
+      data: 
+        items: 
+          $ref: "./common.yaml#/definitions/ApplicationNumberDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  DocumentaryCollectionDetailsModelDTO:
+    type: "array"
+    items:
+      $ref: "#/definitions/DocumentaryCollectionDetailsModel"  
+  DocumentaryCollectionAppNumCollection:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/DocumentaryCollectionDetailsModel"
+      paging:
+        $ref: "#/definitions/PagingDto"  
+    
+  PagingDto:
+    type: object    

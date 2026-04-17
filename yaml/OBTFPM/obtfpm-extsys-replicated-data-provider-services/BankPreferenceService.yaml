@@ -1,0 +1,277 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : BankPreferenceService.yaml
+#  **
+#  ** Module     : BankPreferenceService
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server BankPrefernce server." 
+ version: "1.0.0"
+ title: "bankPreferenceService"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "bankPreferenceService"
+   description: "Maintenance service for bankPreferenceService  . Maintenance service for bankPreferenceService "
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../bankPreferenceService
+
+ /bankPreference:
+  get:
+   tags:
+    - "bankPreferenceService"
+   summary: "Retrieves Bank Preference details"
+   description:  "Retrives Bank Preference."
+   operationId: "getAll"
+   parameters:
+    - name: "bankCode"
+      in:   "query"
+      required: false
+      type: "string"
+   responses:
+    200:
+     description: "Returns the BankPreference records from related table."
+     schema:
+      $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPreferenceDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+ /service/createBankPref:
+  post:
+   tags:
+    - "bankPreferenceService"
+   summary: "Adds a new BankPreference."
+   description: "Adds a new BankPreference. Add additional information here for this endpoint."
+   operationId: "CreateBankPref"
+   parameters:
+    - name: "sourceCode"
+      in: "header"
+      description: "Source from which request is initiated"
+      type: "string"
+      required: true   
+    - name: "bankPreference" 
+      in: "body" 
+      description: "Request Body that contains data required for creating  new Bank Preference" 
+      required: true
+      schema:
+       $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPreferenceMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created bankPreferenceService" 
+       type: "string"
+     schema:
+       $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPrefernceMasterDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ 
+ /service/modifyBankPref/{bankCode}:
+  put:
+   tags:
+    - "bankPreferenceService"
+   summary: "Modify an existing  bankPreference."
+   description: "Modify an existing  bankPreference"
+   operationId: "modifyBankPref"
+   parameters:
+    - name: "bankCode"
+      in: "path"
+      description: "bankCode of the bank preference"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "bankPreference"
+      in: "body"
+      description: "Request body contains data required to update an existing bankpreference"
+      required: true
+      schema:
+       $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPreferenceMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created bankpreference" 
+       type: "string"
+     schema:
+        $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPrefernceMasterDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+     
+ /service/bankpreference/{bankCode}/closeBankPref:
+  patch:
+   tags:
+    - "bankPreferenceService"
+   summary: "Close an existing  bankCode."
+   description: "Close an existing  bankCode"
+   operationId: "closeBankPref"
+   parameters:
+    - name: "bankCode"
+      in: "path"
+      description: "bankCode of the bankpreference Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "bankPreference"
+      in: "body"
+      description: "Request body contains data required to update  existing bankpreference"
+      required: true
+      schema:
+       $ref: "#/definitions/CloseDto"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created bankpreference" 
+       type: "string"
+     schema:
+        $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPrefernceMasterDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+     
+ /service/bankpreference/{bankCode}/reopenBankPref:
+  patch:
+   tags:
+    - "bankPreferenceService"
+   summary: "Reopen an existing  bank preference."
+   description: "Reopen an existing  bank preference"
+   operationId: "reopenBankPref"
+   parameters:
+    - name: "bankCode"
+      in: "path"
+      description: "bankCode of the bank preference Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "bankPreference"
+      in: "body"
+      description: "Request body contains data required to update an existing bank preference"
+      required: true
+      schema:
+       $ref: "#/definitions/ReOpenDto"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created bankCode" 
+       type: "string"
+     schema:
+        $ref: "../api/bankPreference.yaml#/definitions/TfpmTmBankPrefernceMasterDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ ReOpenDto:
+    type: object
+ CloseDto:
+    type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object

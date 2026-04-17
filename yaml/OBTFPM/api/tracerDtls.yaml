@@ -1,0 +1,66 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TracerDtlsModel: 
+    properties: 
+      tracerCode: 
+        type: "string"
+      tracerDesc: 
+        type: "string"
+      required: 
+        type: "string"
+      partyType: 
+        type: "string"
+      medium: 
+        type: "string"
+      startDays: 
+        type: "integer"
+      frequency: 
+        type: "integer"
+      maxTracers: 
+        type: "integer"
+      sentToDate: 
+        type: "integer"
+      lastTracerDate: 
+        type: "string"
+      templateId: 
+        type: "string"
+      startDate: 
+        type: "string"
+      partyDesc: 
+        type: "string"
+      eventSeqNo: 
+        type: "integer"
+      eventCode: 
+        type: "string"
+      domainId: 
+        type: "string"
+      id: 
+        type: "string"
+      recordStat: 
+        type: "string"
+      versionNum:
+        type: "integer"
+    type: "object"
+    xml: 
+      name: "TracerDtlsModel"
+      
+ TracerDtlsDTO:
+    type: "object"
+    properties:      
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"        
+      tracerDtls:
+        type: array
+        items:
+          $ref: "#/definitions/TracerDtlsModel"
+    xml:
+      name: "TracerDtlsDTO"    

@@ -1,0 +1,125 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmBankPreferenceDTO:
+    type: "object"
+    properties:
+     data:
+      type: "array"
+      items:
+       $ref: "#/definitions/TfpmTmBankPreferenceDetailsModel"
+    xml:
+      name: "TfpmTmBankPreferenceDTO"   
+  TfpmTmBankPreferenceDetailsModel:
+    type: "object"
+    properties:
+      bankCode:
+        type: "string"
+      hoBranchCode:
+        type: "string"
+      supportIslamicTrade:
+        type: "string"
+        default: "N"
+      recordStat:
+        type: "string"
+      authStat:
+        type: "string"
+      onceAuth:
+        type: "string"
+      modNo:
+        type: "integer"
+      makerId:
+        type: "string"
+      makerDtStamp:
+        type: "string"
+      checkerId:
+        type: "string"
+      checkerDtStamp:
+        type: "string"
+      revenueSharingApplicable:
+        type: "string"
+        default: "N"
+      revenueSharingInterimGL:
+        type: "string"
+      releaseAmountBlock:
+        type: "string"
+      releaseElcmEarmarking:
+        type: "string"
+      useTransferProduct:
+        type: "string"
+        default: "N"  
+    xml:
+      name: "TfpmTmBankPreferenceDetailsModel"
+      
+  TfpmTmBankPreferenceMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        bankCode:
+          type: string
+          description: ""
+        hoBranchCode:
+          type: string
+          description: ""
+        supportIslamicTrade:
+          type: string
+          default: "N"
+          description: ""
+        revenueSharingApplicable:
+          type: string
+          default: "N"
+          description: ""
+        revenueSharingInterimGL:
+          type: string
+          description: ""
+        releaseAmountBlock:
+          type: string
+          description: ""
+        releaseElcmEarmarking:
+          type: string
+          description: ""
+        useTransferProduct:
+          type: string
+          default: "N"
+          description: ""  
+  TfpmTmBankPrefernceMasterCollection: 
+    description: "Collection of Bank Prefernce."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+            $ref: "#/definitions/TfpmTmBankPreferenceMasterDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  PagingDto:
+    type: object  
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object
+  ResponseDto:
+    type: object
+  TfpmTmBankPrefernceMasterDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfpmTmBankPreferenceMasterDTO"
+  TfpmTmBankPrefernceDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfpmTmBankPrefernceMasterCollection"

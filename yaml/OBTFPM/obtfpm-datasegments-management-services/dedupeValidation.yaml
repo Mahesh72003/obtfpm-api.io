@@ -1,0 +1,219 @@
+swagger: "2.0"
+info:
+  description: "This service maintains swift validation details of a transaction."
+  version: "1.0.0"
+  title: "Dedupe Validation Service"
+host: "api-plato.us.oracle.com:8080"
+tags:
+- name: "DedupeValidation"
+schemes:
+- "http"
+paths:
+  /dedupe/checkDedupeValidation/:
+    post: 
+      description: "Submits Swift Message Validation Data"
+      tags:
+      - "Check Dedupe Validation"
+      operationId: "checkDedupeValidation"
+      parameters: 
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: dedupeModel
+          in: body
+          required: true
+          schema: 
+            $ref: "../api/deDupDetails.yaml#/definitions/DedupModel"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDto"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error" 
+  /dedupe/create/:
+    post: 
+      description: "Submits Swift Message Validation Data"
+      tags:
+      - "CreateDedupeTable"
+      operationId: "createDedupe"
+      parameters: 
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: dedupeModel
+          in: body
+          required: true
+          schema: 
+            $ref: "../api/deDupDetails.yaml#/definitions/DedupModel"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDto"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"  
+  /dedupe/update/:
+    post: 
+      description: "Update the Dedupe Table"
+      tags:
+      - "UpdateDedupeTable"
+      operationId: "updateDedupe"
+      parameters: 
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: dedupeModel
+          in: body
+          required: true
+          schema: 
+            $ref: "../api/deDupDetails.yaml#/definitions/DedupModel"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDto"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"  
+  /dedupe/delete/:
+    post: 
+      description: "Update the Dedupe Table"
+      tags:
+      - "UpdateDedupeTable"
+      operationId: "deleteDedupe"
+      parameters: 
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: dedupeModel
+          in: body
+          required: true
+          schema: 
+            $ref: "../api/deDupDetails.yaml#/definitions/DedupModel"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDto"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"        
+definitions:
+  ResponseDto: 
+    type: object
+    

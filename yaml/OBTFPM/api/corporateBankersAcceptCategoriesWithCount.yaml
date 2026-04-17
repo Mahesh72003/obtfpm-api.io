@@ -1,0 +1,20 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateBankersAcceptCategoriesWithCountModel: 
+    type: "object"
+    properties: 
+      acceptImpulcCategoryWithCount: 
+        items: 
+          $ref: "./acceptImpulcCategoryWithCount.yaml#/definitions/AcceptImpulcCategoryWithCountModel"
+        type: array	
+      acceptImpcacCategoryWithCount: 
+        items: 
+          $ref: "./acceptImpcacCategoryWithCount.yaml#/definitions/AcceptImpcacCategoryWithCountModel"
+        type: array

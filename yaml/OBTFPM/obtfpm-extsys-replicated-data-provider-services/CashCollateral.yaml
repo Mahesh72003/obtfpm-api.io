@@ -1,0 +1,88 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : common
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service caters to providing the list of Customer records." 
+ version: "1.0.0"
+ title: "Collateral Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "CIFCashCollateralService"
+   description: "This is cash collateral from CIF service."
+
+schemes:
+- "https"
+
+paths:
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../products/xxx
+#   DELETE    .../products/xxx
+#   GET       .../products/xxx
+#   GET       .../products/xxx?version=latestrecord
+#   GET       .../products/xxx?version=1
+
+ /CashCollateralCustomer:
+  get:
+   tags:
+    - "cashCollateral"
+   summary: "Retrieves cash collateral customer service"
+   description:  "Retrives cash collateral customer service."
+   operationId: "getAll"
+   parameters:
+    - name: "customerNo"
+      in:   "query"
+      required: false
+      type: "string"
+   responses:
+    200:
+     description: "Returns the customer records from related table."
+     schema:
+      $ref: "../api/CashCollateralCustService.yaml#/definitions/CashCollateralResponseDetailDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"

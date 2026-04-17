@@ -1,0 +1,28 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateOthersCategoriesWithCountModel: 
+    type: "object"
+    properties: 
+      otherImpcolCategoryWithCount: 
+        items: 
+          $ref: "./otherImpcolCategoryWithCount.yaml#/definitions/OtherImpcolCategoryWithCountModel"
+        type: array	
+      otherExpcolCategoryWithCount: 
+        items: 
+          $ref: "./otherExpcolCategoryWithCount.yaml#/definitions/OtherExpcolCategoryWithCountModel"
+        type: array	
+      otherExpnfnCategoryWithCount: 
+        items: 
+          $ref: "./otherExpnfnCategoryWithCount.yaml#/definitions/OtherExpnfnCategoryWithCountModel"
+        type: array	
+      otherImpcncaCategoryWithCount: 
+        items: 
+          $ref: "./otherImpcncaCategoryWithCount.yaml#/definitions/OtherImpcncaCategoryWithCountModel"
+        type: array	

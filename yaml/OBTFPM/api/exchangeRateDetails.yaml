@@ -1,0 +1,64 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  ExchangeRateResponseDTO: 
+    description: ExchangeRateResponseDTO.
+    properties: 
+      errorCode: 
+        description: "Error Code List"
+        items: 
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+        type: array
+      exchangeRate:              
+        $ref: "#/definitions/ExchangeRateDetails"
+      warningCode: 
+        description: "Warning Code List"
+        items: 
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+        type: array
+      status:
+        type: "string"
+    type: object
+  ExchangeRateDetails: 
+    properties: 
+      currencyCode1: 
+        type: string
+      currencyCode2: 
+        type: string
+      exchangeRate: 
+        type: number
+      fromAmount: 
+        type: number
+      toAmount: 
+        type: number
+    required: 
+      - name
+      - referenceNumber
+    type: object
+  ExchangeRateDTO:
+    type: "object"
+    properties:            
+      exchangeRate:
+        type: array
+        items:
+          $ref: "#/definitions/ExchangeRateDetails"
+  LocalCurrencyAmountDTO:
+    properties: 
+      LcyEquivalentAmount:
+        type: string
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"

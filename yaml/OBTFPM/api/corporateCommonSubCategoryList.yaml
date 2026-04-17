@@ -1,0 +1,24 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateCommonSubCategoryModel: 
+    type: "object"
+    properties: 
+      subCategoryName: 
+        type: string
+      subCategoryCode: 
+        type: string
+      ccy: 
+        type: string
+      amountOutstanding: 
+        type: number
+      lcyCcy: 
+        type: string
+      lcyAmount: 
+        type: number

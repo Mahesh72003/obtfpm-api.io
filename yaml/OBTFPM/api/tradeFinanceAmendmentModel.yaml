@@ -1,0 +1,22 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TradeFinanceAmendmentModel: 
+    description: "Amendment Detail consist of initial and latest value of LC."
+    properties: 
+      amendmentSummary: 
+        items: 
+          $ref: "./amendmentSummaryDetails.yaml#/definitions/AmendmentSummaryModel"
+        type: object
+      initialLCDetails: 
+        $ref: "./tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+        type: object
+      latestLCDetails: 
+        $ref: "./tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+        type: object      

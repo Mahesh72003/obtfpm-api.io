@@ -1,0 +1,93 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  BuyersCreditDetailsModel:
+    type: "object"
+    properties:
+     id:
+       type: "string"
+     domainId:
+       type: "string"
+     buyerCrAmt:
+       type: "number"
+     buyerCrCcy:
+       type: "string"
+     localAmount:
+       type: "number"
+     localCcy:
+       type: "string"
+     drawingAmt:
+       type: "number"
+     drawingCcy:
+       type: "string"
+     drawingExpDt:
+       type: "string"
+     quoteRefNum:
+       type: "string"
+     quoteDate:
+       type: "string"
+     interestRate:
+       type: "number"
+     interestAmount:
+       type: "number"
+     interestRateSpread:
+       type: "number"
+     interestRateCode:
+       type: "string"
+     interestRateType:
+       type: "string"
+     interestRateDesc:
+       type: "string"
+     liquidationAmt:
+       type: "number"
+     liquidationCcy:
+       type: "string"
+     buyerCrVersionNum:
+       type: "number"
+     operation:
+       type: "string"
+     stage:
+       type: "string"
+     valueDtDisp:
+       type: "string"
+     buyerCrTenor:
+       type: "string"
+     buyerTenorDays:
+       type: "number"
+     buyerCrDueDt:
+       type: "string"
+     billReference:
+       type: "string"
+     goodsDesc:
+       type: "string"
+     productCode:
+       type: "string"
+     productDesc:
+       type: "string"
+     contractReferenceNumber:
+       type: "string"
+     isLendingBankRMA:
+       type: "string"
+     exporterId:
+       type: "string"
+     exporterName:
+       type: "string"
+     versionNum:
+       type: "number"
+     recordStat:
+       type: "string"
+    xml:
+      name: "BuyersCreditDetailsModel"
+        
+       
+     
+     
+       
+     
+    

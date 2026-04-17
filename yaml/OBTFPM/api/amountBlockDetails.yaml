@@ -1,0 +1,56 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  AmountBlockDTO:
+    properties:
+      branchCode:
+        type: string
+      amountBlock:
+        items:
+          $ref: '#/definitions/AmountBlockModel'
+        type: array
+      domainId:
+        type: string
+    required:
+    - domainId
+    type: object
+    xml:
+      name: "AmountBlockDTO"   
+  AmountBlockModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"  
+      domainId:
+        type: "string"  
+      domainType:
+        type: "string"
+      component:
+        type: "string"
+      accountNumber:
+        type: "string"
+      accountCurrency:
+        type: "string"
+      accountBranch:
+        type: "string"                
+      currency:
+        type: "string"
+      amount:
+        type: "number"
+      blockNumber:
+        type: "string"
+      blockAmount:
+        type: "number"
+      blockStatus:
+        type: "string"                                       
+      recordStat:
+        type: "string"               
+    xml:
+      name: "AmountBlockModel"
+  

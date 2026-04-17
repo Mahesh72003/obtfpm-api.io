@@ -1,0 +1,27 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ExceptionApprovalModel:
+    type: "object"
+    properties:
+      exceptionType:
+        type: "string"
+      exceptionStatus:
+        type: "string"
+    xml:
+      name: "ExceptionApprovalModel"
+  ExceptionApprovalDetailDTO:
+    type: "object"
+    properties:
+      exceptionApproval:
+        type: array
+        items:
+          $ref: "#/definitions/ExceptionApprovalModel"
+    xml:
+      name: "ExceptionApprovalDetailDTO"

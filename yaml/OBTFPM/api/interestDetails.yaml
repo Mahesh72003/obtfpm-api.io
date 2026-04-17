@@ -1,0 +1,96 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  InterestDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      serialNo:
+        type: integer
+      specialPricingReferenceNumber:
+        type: "string"
+      interestDate:
+        type: "string"
+      currency:
+        type: string
+      amount:
+        type: number
+      component:
+        type: "string"
+      event:
+        type: "string"
+      rate:
+        type: number
+        format: double
+      rateType:
+        type: "string"
+      basis:
+        type: integer
+      waived:
+        type: string
+      recordStat:
+        type: string
+      spread:
+        type: number
+        format: double
+      transactionDate:
+        type: "string"
+      valueDate:
+        type: "string"
+      compDesc:
+        type: "string"
+      rateCode:
+        type: "string"
+      minRate:
+        type: number
+        format: double
+      maxRate:
+        type: number
+        format: double
+      modifiedRate:
+        type: number
+        format: double
+      chargeParty:
+        type: "string"
+      settlementAccount:
+        type: "string"
+      versionNum:
+        type: integer
+      negetiveInterestAllowed:
+        type: string
+      rateCalcType:
+        type: string
+      extPriceReqd:
+        type: string
+      minSpread:
+        type: number
+        format: double
+      maxSpread:
+        type: number
+        format: double
+      defaultsettlementAccount:
+        type: "string"
+    xml:
+      name: "interestDetailsModel"
+  InterestDetailsDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"        
+      interest:
+        type: array
+        items:
+          $ref: "#/definitions/InterestDetailsModel"
+    xml:
+      name: "InterestDetailsDTO"

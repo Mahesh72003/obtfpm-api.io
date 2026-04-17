@@ -1,0 +1,55 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmFftMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        fftCode:
+          type: string
+          description: ""
+        fftDesc:
+          type: string
+          description: ""    
+  CmcTmFftMasterCollection: 
+    description: "Collection of fft."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+            $ref: "#/definitions/CmcTmFftMasterDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  PagingDto:
+    type: object
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object
+  ResponseDto:
+    type: object
+  TfpmTmFftMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmFftMasterDTO"
+  TfpmTmFftColletionResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmFftMasterCollection"
+  

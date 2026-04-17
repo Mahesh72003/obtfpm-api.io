@@ -1,0 +1,524 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ AmendmentSummaryModel: 
+    properties: 
+      documentDetails: 
+        items: 
+          $ref: "./amendmentDocumentDetails.yaml#/definitions/AmendmentDocumentDetailModel"
+        type: array
+      fftDetails: 
+        items: 
+          $ref: "./amendmentFFTDetails.yaml#/definitions/AmendmentFftDetailModel"
+        type: array
+      goodsDetail: 
+        items: 
+          $ref: "./amendmentGoodsDetails.yaml#/definitions/AmendmentGoodDetailModel"
+        type: array
+      partyDetails: 
+        items: 
+          $ref: "./amendmentPartyDetails.yaml#/definitions/AmendmentPartyDetailModel"
+        type: array
+      tracerDetails: 
+        items: 
+          $ref: "./amendmentTracerDetails.yaml#/definitions/AmendmentTracerDetailModel"
+        type: array        
+      liqdPreshipmentDetails: 
+        items: 
+          $ref: "./amendmentLiqdPreshipmentDetails.yaml#/definitions/AmendmentLiqdPreshipmentDetailModel"
+        type: array
+      draftDetails: 
+        items: 
+          $ref: "#/definitions/AmendmentDraftModel"
+        type: array
+      settlementDetails:
+        items:
+          $ref: "#/definitions/AmendmentSettlementDetailsModel"
+        type: array
+      fxDetails:
+        items:
+         $ref: "#/definitions/AmendmentFXDetailsModel"
+        type: array
+      documentaryCollectionDetails: 
+         $ref: "#/definitions/AmendmentDocCollectionDetailsModel"
+      loanDetails:
+        items:
+          $ref: "#/definitions/AmendmentLoanPreferencesModel"
+        type: array
+      facilityDetails:
+        items:
+         $ref: "#/definitions/AmendmentFacilityDetailModel"
+        type: array
+      collateralDetails:
+        items:
+         $ref: "#/definitions/AmendmentCollateralDetailModel"
+        type: array
+    type: object
+    xml: 
+      name: amendmentSummary
+ AmendmentSummaryRecordDTO: 
+    properties: 
+      amendmentDate: 
+        type: string
+      amndSerialNo: 
+        type: number
+      amount: 
+        type: number
+      authStat: 
+        type: string
+      benConsentRequired: 
+        type: string
+      amndStatus: 
+        type: string
+      branch: 
+        type: string
+      cifId: 
+        type: string
+      closureDate: 
+        type: string
+      contractRefNo: 
+        type: string
+      currency: 
+        type: string
+      customerType: 
+        type: string
+      effectiveDate: 
+        type: string
+      expiryDate: 
+        type: string
+      extRefNo: 
+        type: string
+      issueDate: 
+        type: string
+      maxContAmount: 
+        type: number
+      maxLiabAmount: 
+        type: number
+      productCode: 
+        type: string
+      productType: 
+        type: string  
+      recordNo: 
+        type: string
+      txnStat: 
+        type: string
+      userRefNo: 
+        type: string
+    type: object
+    xml: 
+      name: AmendmentSummaryRecordDTO    
+ AmendmentSummaryResponseDTO: 
+    properties: 
+      data: 
+        description: "Error Code List"
+        items: 
+          $ref: "#/definitions/AmendmentSummaryRecordDTO"
+        type: array
+    type: object
+    
+ AmendmentDraftModel:
+   type: object
+   properties:
+     amendmentStatus: 
+       type: string
+     initialDraftName:
+       type: string
+     initialDraftAmount:
+       type: number
+     initialDomainType:
+       type: string
+     latestDraftName:
+       type: string
+     latestDraftAmount:
+       type: number
+     latestDomainType:
+       type: string
+   xml:
+     name: draftDetailSummary
+ AmendmentSettlementDetailsModel: 
+   properties: 
+     amendmentStatus: 
+       type: string
+     initialAccount: 
+       type: string
+     initialAccountBranch: 
+       type: string
+     initialAccountCurrency: 
+       type: string
+     initialAccountDescription: 
+       type: string
+     initialAccountNumber: 
+       type: string
+     initialAmount: 
+       type: number
+     initialChargeDetail: 
+       type: string
+     initialComponent: 
+       type: string
+     initialCurrency: 
+       type: string
+     initialDrCrIndicator: 
+       type: string
+     initialNettingIndicator: 
+       type: string
+     initialPayBy: 
+       type: string
+     initialPosAccount: 
+       type: string
+     initialReceiver: 
+       type: string
+     initialSettlementAccParties: 
+       items: 
+         $ref: "./settlementAccPartyDetails.yaml#/definitions/SettlementACCPartiesDetails"
+       type: array
+     initialSettlementFftDetails: 
+       items: 
+         $ref: "./settlementAccountDetails.yaml#/definitions/SettlementFftModel"
+       type: array
+     initialSettlementParties: 
+       items: 
+         $ref: "./settlementAccountDetails.yaml#/definitions/SettlementPartyModel"
+       type: array
+     initialTransType: 
+       type: string
+     initialWaiveInstCharges: 
+       type: string
+     latestAccount: 
+       type: string
+     latestAccountBranch: 
+       type: string
+     latestAccountCurrency: 
+       type: string
+     latestAccountDescription: 
+       type: string
+     latestAccountNumber: 
+       type: string
+     latestAmount: 
+       type: number
+     latestChargeDetail: 
+       type: string
+     latestComponent: 
+       type: string
+     latestCurrency: 
+       type: string
+     latestDrCrIndicator: 
+       type: string
+     latestNettingIndicator: 
+       type: string
+     latestPayBy: 
+       type: string
+     latestPosAccount: 
+      type: string
+     latestReceiver: 
+       type: string
+     latestSettlementAccParties: 
+       items: 
+         $ref: "./settlementAccPartyDetails.yaml#/definitions/SettlementACCPartiesDetails"
+       type: array
+     latestSettlementFftDetails: 
+       items: 
+         $ref: "./settlementAccountDetails.yaml#/definitions/SettlementFftModel"
+       type: array
+     latestSettlementParties: 
+       items: 
+         $ref: "./settlementAccountDetails.yaml#/definitions/SettlementPartyModel"
+       type: array
+     latestTransType: 
+       type: string
+     latestWaiveInstCharges: 
+       type: string
+   type: object
+   xml: 
+     name: settlementDetailsSummary
+ AmendmentFXDetailsModel: 
+   properties:
+     amendmentStatus: 
+       type: string
+     initialAmountInConvertedCcy: 
+       type: number
+     initialExpiryDate: 
+       type: string
+     initialFromExpiryPeriod: 
+       type: string
+     initialFxContractAmount: 
+       type: number
+     initialFxContractAvailableAmount: 
+       type: number
+     initialFxCurrency1: 
+       type: string
+     initialFxCurrency2: 
+       type: string
+     initialFxLinkageAmount: 
+       type: number
+     initialFxReferenceNo: 
+       type: string
+     initialRate: 
+       type: number
+     initialToExpiryPeriod: 
+       type: string
+     latestAmountInConvertedCcy: 
+       type: number
+     latestExpiryDate: 
+       type: string
+     latestFromExpiryPeriod: 
+      type: string
+     latestFxContractAmount: 
+       type: number
+     latestFxContractAvailableAmount: 
+       type: number
+     latestFxCurrency1: 
+       type: string
+     latestFxCurrency2: 
+       type: string
+     latestFxLinkageAmount: 
+      type: number
+     latestFxReferenceNo: 
+       type: string
+     latestRate: 
+       type: number
+     latestToExpiryPeriod: 
+       type: string
+   type: object
+   xml: 
+     name: CmnFXDetailsModelsummary
+ AmendmentDocCollectionDetailsModel: 
+   properties: 
+     amendmentStatus: 
+       type: string
+     initialAmount: 
+       type: number
+     initialAutoLiquidation: 
+       type: string
+     initialAllowRollover:
+       type: string
+     initialBillDueAmount: 
+       type: number
+     initialCoAcceptanceRequired: 
+       type: string
+     initialLiquidationUsingCollateral: 
+       type: string
+     initialMaturityDetails: 
+       $ref: "./maturityDetails.yaml#/definitions/MaturityDetailsModel"
+     initialOperation: 
+       type: string
+     initialOutstandingCollateralAmount: 
+       type: number
+     initialValueDate: 
+       type: string
+     initialAcceptanceDate: 
+       type: string
+     latestAmount: 
+       type: number
+     latestAutoLiquidation: 
+       type: string
+     latestAllowRollover:
+       type: string
+     latestBillDueAmount: 
+       type: number
+     latestCoAcceptanceRequired: 
+       type: string
+     latestLiquidationUsingCollateral: 
+       type: string
+     latestMaturityDetails: 
+       $ref: "./maturityDetails.yaml#/definitions/MaturityDetailsModel"
+     latestOperation: 
+       type: string
+     latestOutstandingCollateralAmount: 
+       type: number
+     latestValueDate: 
+       type: string
+     latestAcceptanceDate: 
+       type: string
+   type: object
+   xml: 
+     name: DocumentaryCollectionDetailsModel
+ AmendmentLoanPreferencesModel: 
+   properties:
+     amendmentStatus: 
+       type: string
+     initialCcyMismatch: 
+       type: string
+     initialCollateralAmtLiqd: 
+       type: number
+     initialCreditLine: 
+       type: string
+     initialExchangeRate: 
+       type: number
+     initialFacilityId: 
+       type: string
+     initialFxLinkageAvailable: 
+       type: string
+     initialFxReferenceNumber: 
+       type: string
+     initialLiabilityId: 
+       type: string
+     initialLineSerial: 
+       format: int32
+       type: integer
+     initialLquidationContract: 
+       type: string
+     initialLoanAmount: 
+       type: number
+     initialLoanAmountRequired: 
+       type: number
+     initialLoanCcy: 
+       type: string
+     initialLoanMaturityDate: 
+       type: string
+     initialLoanProductCode: 
+       type: string
+     initialLoanProductDesc: 
+       type: string
+     initialLoanValueDate: 
+       type: string
+     initialRateType: 
+       type: string
+     initialTenor: 
+       type: string
+     initialTenorUnits: 
+       type: string
+     latestCcyMismatch: 
+      type: string
+     latestCollateralAmtLiqd: 
+       type: number
+     latestCreditLine: 
+       type: string
+     latestExchangeRate: 
+       type: number
+     latestFacilityId: 
+       type: string
+     latestFxLinkageAvailable: 
+       type: string
+     latestFxReferenceNumber: 
+       type: string
+     latestLiabilityId: 
+       type: string
+     latestLineSerial: 
+       format: int32
+       type: integer
+     latestLquidationContract: 
+       type: string
+     latestLoanAmount: 
+       type: number
+     latestLoanAmountRequired: 
+       type: number
+     latestLoanCcy: 
+       type: string
+     latestLoanMaturityDate: 
+       type: string
+     latestLoanProductCode: 
+       type: string
+     latestLoanProductDesc: 
+       type: string
+     latestLoanValueDate: 
+       type: string
+     latestRateType: 
+       type: string
+     latestTenor: 
+       type: string
+     latestTenorUnits:
+       type: string
+   type: object
+   xml: 
+     name: LoanPreferencesModelSummary
+  
+ AmendmentFacilityDetailModel: 
+    properties:
+      amendmentStatus: 
+        type: string
+      contributionAmount: 
+        type: number
+      contributionCurrencyCode: 
+        type: string
+      contributionPercentage: 
+        type: number
+      domainId: 
+        type: string
+      earmarkingAmount: 
+        type: number
+      earmarkingResponse: 
+        type: string
+      earmarkingreference: 
+        type: string
+      facilityId: 
+        type: integer
+      id: 
+        type: string
+      liabId: 
+        type: integer
+      liabilityNumber: 
+        type: string
+      limitCurrency: 
+        type: string
+      limitsDescription: 
+        type: string
+      lineCode: 
+        type: string
+      lineSerial: 
+        type: integer
+      linkageType: 
+        type: string
+      oldContributionAmount: 
+        type: number
+      oldContributionCurrencyCode: 
+        type: string
+      partyId: 
+        type: string
+      recordStat: 
+        type: string
+      responseMessage: 
+        type: string
+      versionNum: 
+        type: integer
+    type: object
+    xml: 
+      name: FacilityDetailModelSummary
+ AmendmentCollateralDetailModel: 
+    properties: 
+      amendmentStatus: 
+        type: string
+      accountAvailableAmount: 
+        type: number
+      blockNumber: 
+        type: string
+      blockStatus: 
+        type: string
+      collateralPercentage: 
+        type: number
+      collateralType: 
+        type: string
+      contributionAmount: 
+        type: number
+      currencyCode: 
+        type: string
+      domainType: 
+        type: string
+      id: 
+        type: string
+      oldContributionAmount: 
+        type: number
+      oldContributionCurrencyCode: 
+        type: string
+      recordStat: 
+        type: string
+      responseMessage: 
+        type: string
+      settlementAccount: 
+        type: string
+      settlementAccountBranch: 
+        type: string
+      settlementAccountCurrency: 
+        type: string
+      versionNumber: 
+        type: integer
+    required: 
+      - collateralType
+    type: object
+    xml: 
+      name: CollateralDetailModel    

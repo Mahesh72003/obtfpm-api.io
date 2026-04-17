@@ -1,0 +1,175 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AdditionalFields: 
+    properties: 
+      charField: 
+        items: 
+          $ref: "#/definitions/CharField"
+        type: array
+      dateField: 
+        items: 
+          $ref: "#/definitions/DateField"
+        type: array
+      numericField: 
+        items: 
+          $ref: "#/definitions/NumericField"
+        type: array
+    type: object
+  AdditionalAttributes: 
+    properties: 
+      addFieldName: 
+        type: string
+      addFieldValue: 
+        type: string
+    type: object
+    xml: 
+      name: AdditionalAttributes
+  AdditionalAttributes1: 
+    properties: 
+      fieldSet: 
+        items: 
+          $ref: "#/definitions/AdditionalAttributes"
+        type: array
+    type: object
+    xml: 
+      name: AdditionalAttributes1    
+      
+  NumericField: 
+    properties: 
+      additionalFieldName: 
+        type: string
+        xml: 
+          attribute: true
+          name: additional_field_name
+      value: 
+        type: number
+    type: object        
+    
+    
+  CharField: 
+    properties: 
+      additionalFieldName: 
+        type: string
+        xml: 
+          attribute: true
+          name: additional_field_name
+      value: 
+        type: string
+    type: object
+  DateField: 
+    properties: 
+      additionalFieldName: 
+        type: string
+        xml: 
+          attribute: true
+          name: additional_field_name
+      value: 
+        type: string
+    type: object    
+  CmcTmAddtAttrMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      description:
+        type: string
+        description: ""
+      fieldMetaData:
+        type: string
+        description: ""
+      uiKey:
+        type: string
+        description: ""
+      validationMetaData: 
+        type: string 
+      applicationId: 
+        type: string     
+  ModListKeyDto:
+    type: object
+    properties:
+      modNos:
+        type: array
+      items:
+        type: integer
+      remarks:
+        type: string
+  KeyDto:
+    type: object
+    properties:
+      modNo:
+        type: integer
+      remarks:
+        type: string
+  ResponseDto:
+    type: object
+    properties:
+      id:
+        type: string
+      status:
+        type: string
+      codes:
+        type: array
+      items:
+        $ref: "#/definitions/ResponseCode"
+      requestId:
+        type: string
+  ResponseCode:
+    type: object
+    properties:
+      Code:
+        type: string
+      Desc:
+        type: string
+      Type:
+        type: string
+      Language:
+        type: string
+      args:
+        type: array
+      items:
+        type: object
+      arg:
+        type: string
+  BindingResult:
+    type: object
+  GenericDto:
+    allOf:
+      - type: object
+        discriminator: resource_type
+  CmcTmAddtAttrMasterCollection: 
+   description: "Collection of addtattr."
+   type: "object"
+   properties:
+    data:
+     type: "array"
+     items: 
+      $ref: "#/definitions/CmcTmAddtAttrMasterDTO"
+    paging:
+     $ref: "#/definitions/PagingDto"
+  PagingDto:
+    type: object
+    properties:
+      totalResults:
+        type: integer
+  ResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/ResponseResourceSupport"
+  ResponseResourceSupport:
+    type: object
+  CmcTmAddtAttrMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CmcTmAddtAttrMasterDTO"

@@ -1,0 +1,37 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  gatewayInput:
+    type: "object"
+    required:
+    - feedName
+    properties:     
+      feedName:
+        type: "string"
+      feedData:
+        $ref: "./tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+        type: object
+    xml:
+      name: "gatewayInput"
+  gatewayOutput:
+    type: "object"
+    properties:     
+      feedResponse:
+        $ref: "#/definitions/fields"
+    xml:
+      name: "gatewayOutput"
+  fields:
+    type: "object"
+    properties:
+      field1:
+        type: "string"
+      field2:
+        type: "string"
+      data:
+        type: "object"

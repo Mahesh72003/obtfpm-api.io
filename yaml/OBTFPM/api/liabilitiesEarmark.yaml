@@ -1,0 +1,94 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LiabilitiesEarmarkDTO: 
+    properties: 
+      appBranchCode: 
+        type: string
+      applicationNumber: 
+        type: string
+      blkCccy: 
+        type: string
+      currency:
+        type: string
+      blockAmount: 
+        type: string
+      blockNo: 
+        type: string
+      customerNumber: 
+        type: string
+      effectiveDate: 
+        format: date-time
+        type: string
+      expiryDate: 
+        format: date-time
+        type: string
+      liabNo: 
+        type: string
+      liabId: 
+        type: integer
+      operation: 
+        type: string
+      serviceName: 
+        type: string
+      contractRefNo:
+        type: string
+      productCode: 
+        type: string
+    type: object
+  QueryLiabilitiesResponseDTO:
+    type: "object"
+    properties:
+      liabId:
+        type: "integer"     
+      laibNo:
+        type: "string"   
+      liabName:
+        type: "string"        
+      branch:
+        type: "string"
+      liabCcy:
+        type: "string"
+      utilAmt:
+        type: "number" 
+      overallScore:
+        type: "string"     
+      overallLimit:
+        type: "number"     
+      unadvised:
+        type: "string"       
+      nettingRequired:
+        type: "string"
+      cpartyAppetite:
+        type: "string" 
+      headroomLimit:
+        type: "string"   
+      blockAmount:
+        type: "number"
+      availableAmount:  
+        type: "number"      
+      tankdUtil:
+        type: "string" 
+      modNo:
+        type: "string" 
+      txnStat:
+        type: "string" 
+      authStat:
+        type: "string"                                                           
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"      
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"      
+      

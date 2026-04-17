@@ -1,0 +1,42 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TxnCmnDetailsModel:
+    type: object
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      chargeSimulationRequired:
+        type: string
+        default: "Y"
+      chargeSimulated:
+        type: string
+        default: "N"
+      messageSimulated:
+        type: string
+        default: "N"
+      messageSimulationRequired:
+        type: string
+        default: "Y"
+      processReferenceNumber:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      dcnContractStatus:
+        type: string
+        default: "A"
+      reopenRequest:
+        type: string
+        default: "N"
+    xml:
+      name: TxnCmnDetailsModel

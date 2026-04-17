@@ -1,0 +1,142 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LoanPreferencesDTO: 
+    type: object
+    properties: 
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      loanProductCode:
+        type: "string"
+      loanAmountRequired:
+        type: "number"
+      creditLine:
+        type: "string"
+      tenor:
+        type: "string"
+      liquidationContract:
+        type: "string"
+      loanValueDate:
+        type: "string"
+      loanCcy:
+        type: "string"
+      ccyMismatch:
+        type: "string"
+      fxLinkageAvailable:
+        type: "string"
+      fxReferenceNumber:
+        type: "string"
+      rateType:
+        type: "string"        
+      exchangeRate:
+        type: "number"
+      loanAmount:
+        type: "number"
+      loanMaturityDate:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "integer"
+        format: "int32"
+      lineSerial:
+        type: "integer"
+        format: "int32"
+      collateralAmtLiqd:
+        type: "number"
+      loanProductDesc:
+        type: "string"
+      liabilityId:
+        type: "string"
+      facilityId:
+        type: "string"
+      tenorUnits:
+        type: "string" 
+      liqChgComm:
+        type: "string"
+      linkageType:
+        type: "string"  
+      linkagePercentage:
+        type: "number"
+      limitAmount:
+        type: "number"
+      linkageRefNo:
+        type: "string"
+      loanInterestElements:
+        type: "array"
+        items:
+          $ref: "#/definitions/LoanInterestElementsModel"
+      orgExchangeRate:
+        type: "number"
+      rateCode:
+        type: "string"
+      maxRate:
+        type: "number"
+        format: "double"
+      minRate:
+        type: "number"
+        format: "double"
+
+    xml: 
+      name: LoanPreferencesDTO
+
+  LoanInterestElementsModel:
+    type: object
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+      udeId:
+        type: "string"
+      udeDescription:
+        type: "string"
+      rateCode:
+        type: "string"
+      usage:
+        type: "string"
+      udeValue:
+        type: "number"
+
+    xml:
+      name: "LoanInterestElementsModel"
+
+  TfpmTmLoanAccountCollection: 
+    type: object
+    properties:
+      loanAccountDetails:
+        type: "array"
+        items:
+          $ref: "#/definitions/LoanAccountModel"
+    xml:
+      name: "TfpmTmLoanAccountCollection" 
+
+  LoanAccountModel:
+    type: object
+    properties:
+      customerId: 
+        type: string
+      loanAccountNumber: 
+        type: string
+      currency: 
+        type: string
+      outstandingAmount: 
+        type: number
+      autoLiquidation: 
+        type: string
+      loanAccountStatus: 
+        type: string
+    xml:
+      name: "LoanAccountModel"

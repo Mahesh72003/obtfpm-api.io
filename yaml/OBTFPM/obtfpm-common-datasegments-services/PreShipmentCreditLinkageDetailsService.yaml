@@ -1,0 +1,775 @@
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the Pre Shipment Credit details of a Letter of Credit Transaction. This Microservice contains API's to, 
+ 
+1) Record the Pre Shipment Credit details of a Letter of Credit Transaction. 
+2) Update the Pre Shipment Credit details of a Letter of Credit Transaction. "
+  version: "1.0.0"
+  title: "Pre Shipment Credit details Service"
+host: "localhost:7001"
+basePath: "/v1/"
+tags:
+  - name: "preShipmentCreditDetails"
+    description: "This service maintains Pre Shipment Credit details of a transaction."
+schemes:
+- "http"
+paths:
+  /preShipmentCreditDetails:
+    post:
+      tags:
+      - "preShipmentCreditDetails"
+      summary: "Add Pre Shipment Credit details for a transaction."
+      description: ""
+      operationId: "addpreShipmentCreditDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/preShipmentCreditLinkageDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fxmapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "preShipmentCreditDetails"
+      summary: "Modify Pre Shipment Credit details for a transaction."
+      description: ""
+      operationId: "modifypreShipmentCreditDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Pre Shipment Credit details that need to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/preShipmentCreditLinkageDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "preShipmentCreditDetails"
+      summary: "Update Pre Shipment Credit details for this transaction."
+      description: ""
+      operationId: "updatepreShipmentCreditDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Pre Shipment Credit details that need to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/preShipmentCreditLinkageDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "preShipmentCreditDetails"
+      summary: "Delete Pre Shipment Credit details for a transaction."
+      description: ""
+      operationId: "deletepreShipmentCreditDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Pre Shipment Credit details that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/preShipmentCreditLinkageDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"          
+  /preShipmentCreditDetails/{domainId}: 
+    get:
+      tags:
+      - "preShipmentCreditDetails"
+      summary: "Retrieve Pre Shipment Credit details for a given transaction"
+      description: ""
+      operationId: "getpreShipmentCreditDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"       
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/preShipmentCreditLinkageDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /preShipmentCreditDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "preShipmentCreditDetails"
+      summary: "Submit preShipmentCreditDetails."
+      description: "Submit preShipmentCreditDetails."
+      operationId: "submitpreShipmentCreditDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the preShipmentCreditDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the preShipmentCreditDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the preShipmentCreditDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the preShipmentCreditDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the preShipmentCreditDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /preShipmentCreditDetails/delete/{domainId}/:
+    delete:
+      tags:
+        - "preShipmentCreditDetails"
+      summary: "Delete preShipmentCreditDetailsByDomainId"
+      description: "Delete preShipmentCreditDetailsByDomainId"
+      operationId: "deletepreShipmentCreditDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the preShipmentCreditDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"       
+  /settledLoanDetails:
+    post:
+      tags:
+      - "settledLoanDetails"
+      summary: "Add Settled Loan  details for a transaction."
+      description: ""
+      operationId: "addsettledLoanDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/settledLoanDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fxmapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "settledLoanDetails"
+      summary: "Modify Settled Loan  details for a transaction."
+      description: ""
+      operationId: "modifysettledLoanDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Settled Loan  details that need to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/settledLoanDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "settledLoanDetails"
+      summary: "Update Settled Loan  details for this transaction."
+      description: ""
+      operationId: "updatesettledLoanDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Settled Loan  details that need to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/settledLoanDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "settledLoanDetails"
+      summary: "Delete Settled Loan  details for a transaction."
+      description: ""
+      operationId: "deletesettledLoanDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Settled Loan  details that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/settledLoanDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"          
+  /settledLoanDetails/{domainId}: 
+    get:
+      tags:
+      - "settledLoanDetails"
+      summary: "Retrieve Settled Loan  details for a given transaction"
+      description: ""
+      operationId: "getsettledLoanDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"       
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/settledLoanDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /settledLoanDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "settledLoanDetails"
+      summary: "Submit settledLoanDetails."
+      description: "Submit settledLoanDetails."
+      operationId: "submitsettledLoanDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the settledLoanDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the settledLoanDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the settledLoanDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the settledLoanDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the settledLoanDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /settledLoanDetails/delete/{domainId}/:
+    delete:
+      tags:
+        - "settledLoanDetails"
+      summary: "Delete settledLoanDetailsByDomainId"
+      description: "Delete settledLoanDetailsByDomainId"
+      operationId: "deletesettledLoanDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the settledLoanDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  preShipmentCreditLinkageModel:
+    $ref: "../api/preShipmentCreditLinkageDetails.yaml#/definitions/PreShipmentCreditLinkageModel"
+  preShipmentCreditLinkageDTO:
+    $ref: "../api/preShipmentCreditLinkageDetails.yaml#/definitions/PreShipmentCreditLinkageDTO"
+  settledLoanDetailsModel:
+    $ref: "../api/preShipmentCreditLinkageDetails.yaml#/definitions/SettledLoanDetailsModel"
+  settledLoanDetailsDTO:
+    $ref: "../api/preShipmentCreditLinkageDetails.yaml#/definitions/SettledLoanDetailsDTO"

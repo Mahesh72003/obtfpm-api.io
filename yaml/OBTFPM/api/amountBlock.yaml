@@ -1,0 +1,78 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  AccountAmountBlockMasterDTO:
+    type: "object"
+    properties:
+      accountAmountBlockDTOLs:
+        type: "array"
+        items:
+          $ref: "#/definitions/AccountAmountBlockDTO"
+  AccountAmountBlockDTO:
+    type: "object"
+    required:
+    - "account"
+    - "amount"
+    - "applicationNumber"
+    - "txnBranch"
+    - "txnCurrency"
+    - "accountCurrency"
+    - "relAmtblkHandoff"
+    - "contractRefNo"
+    properties:
+      account:
+        type: "string"
+      amount:
+        type: "string"
+      amountBlockNum:
+        type: "string"
+      applicationNumber:
+        type: "string"
+      transactionStatus:
+        type: "string"
+      txnBranch:
+        type: "string"
+      txnCurrency:
+        type: "string"
+      accountCurrency:
+        type: "string"
+      relAmtblkHandoff:
+        type: boolean
+      contractRefNo:
+        type: "string"
+  AccountAmountBlockMasterResponseDTO:
+    type: "object"
+    properties:
+      accountAmountBlockDTOLs:
+        type: "array"
+        items:
+          $ref: "#/definitions/AccountAmountBlockResponseDTO"
+  AccountAmountBlockResponseDTO:
+    type: "object"
+    required:
+    - "account"
+    - "amountBlockNo"
+    - "status"
+    properties:
+      account:
+        type: "string"
+      amountBlockNo:
+        type: "string"
+      status:
+        type: "string"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"

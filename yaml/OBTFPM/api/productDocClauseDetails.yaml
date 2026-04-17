@@ -1,0 +1,27 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmProdDocClsDetailsDTO: 
+    properties: 
+      clauseCode: 
+        description: ""
+        type: string
+      clauseDescription: 
+        description: ""
+        type: string
+      id: 
+        description: ""
+        type: string
+      prodDocDetailsId: 
+        description: ""
+        type: string
+      recordStatus: 
+        description: ""
+        type: string
+    type: object

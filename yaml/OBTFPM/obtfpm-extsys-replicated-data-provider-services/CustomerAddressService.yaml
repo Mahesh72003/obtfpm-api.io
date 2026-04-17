@@ -1,0 +1,161 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : CustomerAddressService.yaml
+#  **
+#  **
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :
+#  Changed By         :
+#  Change Description :
+#  Change On          :
+#  Search String      :
+#
+#  -------------------------------------------------------------------------------------------------------
+
+
+swagger: "2.0"
+info:
+ description: "This is a service to populate customer address details."
+ version: "1.0.0"
+ title: "customerAddressService"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "customerAddressService"
+   description: "Maintenance service for customer address Service "
+
+schemes:
+- "https"
+
+paths:
+  /customeraddress:
+    get:
+      tags:
+        - "customerAddressService"
+      summary: "Service to fetch Customer Email Addresses."
+      description: "Service to fetch Customer Email Addresses."
+      operationId: "getCustomerAddressDetails"
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      parameters:
+        - name: "customerNo"
+          in: "query"
+          description: "Customer number for which customer address details to be fetched"
+          required: true
+          type: "string"
+        - name: "location"
+          in: "query"
+          description: "location for which customer address details to be fetched"
+          required: true
+          type: "string"
+        - name: "media"
+          in: "query"
+          description: " media for which customer address details to be fetched"
+          required: true
+          type: "string"
+        - name: "module"
+          in: "query"
+          description: "module for which customer address details to be fetched"
+          required: true
+          type: "string"
+        - name: "productType"
+          in: "query"
+          description: "product type for which customer address details to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/CustomerAddressDetailsMasterCollection"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /customeraddress/emailid:
+    get:
+      tags:
+        - "customerAddressService"
+      summary: "Service to fetch Customer Email Ids."
+      description: "Service to fetch Customer Email Ids."
+      operationId: "fetchCustomerEmailId"
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      parameters:
+        - name: "customerNo"
+          in: "query"
+          required: true
+          type: "string"
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "SourceCode"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          description: "appId"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/EmailAddressCollection"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+definitions:
+  ModListKeyDto:
+    type: object
+  KeyDto:
+    type: object
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  BindingResult:
+    type: object
+  GenericDto:
+    allOf:
+      - type: object
+      - discriminator: resource_type
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object

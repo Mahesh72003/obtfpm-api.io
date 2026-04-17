@@ -1,0 +1,50 @@
+swagger: "2.0"
+info:
+ description: "This is a sample Common Group Message lov." 
+ version: "1.0.0"
+ title: "staticTypeService"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "staticTypeService"
+   description: "Maintenance service for static types lov"
+
+schemes:
+- "https"
+
+paths:
+ /staticType:
+  get:
+   tags:
+    - "staticType"
+   summary: "Get all the static type based on the field type."
+   description:  "Get all the static type based on the field type. This endpoints will be used to Get all static type based on the swift message field maintenance records."
+   operationId: "getAll"
+   parameters:
+   - in: query
+     name: tag
+     required: true
+     type: string
+   - in: query
+     name: typeName
+     required: false
+     type: string          
+   responses:
+    200:
+     description: "Returns the common message codes from the relevant tables"
+     schema:
+       $ref: "../api/staticType.yaml#/definitions/StaticTypeDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"

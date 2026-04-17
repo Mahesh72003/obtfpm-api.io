@@ -1,0 +1,85 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "Contract Number Generator Service"
+schemes:
+- "http"
+paths:
+  /service/contractNumber:
+    get:
+      tags:
+      - "ContractNumberService"
+      summary: "Generates Contract Number"
+      description: "This service caters to generating a contract reference number for a given Trade Finance Transaction."
+      operationId: "generateContractReferenceNumber"
+      consumes:
+      - "application/xml"
+      - "application/json"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "transactionBranchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/ContractNumberDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+definitions:
+  ErrorCodeDTO:
+    type: "object"
+  WarningCodeDTO:
+    type: "object"
+  ContractNumberDTO:
+    $ref: "../api/contractDetails.yaml#/definitions/ContractNumberDTO"

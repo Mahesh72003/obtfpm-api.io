@@ -1,0 +1,47 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  SettlementACCPartiesDetails: 
+    properties: 
+      accountwithInstitution1: 
+        type: string
+      beneficiaryInstitution1: 
+        type: string
+      correspondent1: 
+        type: string
+      counterpartyBank1: 
+        type: string
+      detailsofPayment1: 
+        type: string
+      forcover1: 
+        type: string
+      intermediary1: 
+        type: string
+      orderingCustomer1: 
+        type: string
+      orderingInstitution1: 
+        type: string
+      reimburseInstitution1: 
+        type: string
+      sendertoReceiverInformation1: 
+        type: string
+      ultimateBeneficiary1: 
+        type: string
+    type: object
+    xml: 
+      name: settlementACCPartiesDetails
+  SettlementACCPartiesDetailsDTO: 
+    properties: 
+      SettlementACCPartiesDetails: 
+        items: 
+          $ref: "#/definitions/SettlementACCPartiesDetails"
+        type: array
+    type: object
+    xml: 
+      name: settlementACCPartiesDetailsDTO 

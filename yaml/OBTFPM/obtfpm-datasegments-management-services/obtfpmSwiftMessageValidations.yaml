@@ -1,0 +1,87 @@
+swagger: "2.0"
+info:
+  description: "This service maintains swift validation details of a transaction."
+  version: "1.0.0"
+  title: "Swift Validation Service"
+host: "api-plato.us.oracle.com:8080"
+tags:
+- name: "SwiftMessageValidations"
+schemes:
+- "http"
+paths:
+  /swift/populate/validations/{applicationNumber}:
+    get:
+      tags:
+      - "SwiftMessageValidations"
+      operationId: "getSwiftMessageValidations"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/SwiftMessageValidationResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/validations/submit/:
+    post: 
+      description: "Submits Swift Message Validation Data"
+      tags:
+      - "SwiftMessageValidations"
+      operationId: "submit"
+      parameters: 
+        - 
+          description: "Request Body that contains data required for saving Swift Error Message Details"
+          in: body
+          name: facade
+          required: true
+          schema: 
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/SwiftMessageValidationRequestDTO"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDto"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"        
+definitions:
+  ResponseDto: 
+    type: object
+    

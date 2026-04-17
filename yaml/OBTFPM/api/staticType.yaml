@@ -1,0 +1,23 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  StaticTypeDTO: 
+    properties: 
+      staticTypes: 
+        items: 
+          $ref: "#/definitions/StaticTypesModel"
+        type: array
+    type: object
+  StaticTypesModel: 
+    type: object
+    properties: 
+      typeName: 
+        type: string
+      typeValue: 
+        type: string        

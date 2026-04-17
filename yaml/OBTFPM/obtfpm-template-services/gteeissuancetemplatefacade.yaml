@@ -1,0 +1,154 @@
+#  This source is part of the Oracle Banking Trade Finance Process Management.
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This is a Template Facade Service server.  You can find out more about Swagger at [swagger.io](http://swagger.io) and about data types at [Swagger Data Types](https://swagger.io/docs/specification/data-models/data-types/)"
+  version: "1.0.0"
+  title: "Template Facade Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "TemplateFacade"
+    description: "API for Initiate Facade Operations"
+
+schemes:
+- "https"
+
+paths:
+  /guarantees:
+    get:
+      tags:
+        - "TemplateFacade"
+      summary: "Generates Application Number for given processCode"
+      description:  "Generates and Retrieves Application Number for Given Process Code"
+      operationId: "generateTemplate"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          description: "appId"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          description: "tenantId"
+          required: false
+          type: "string"
+        - name: "templateId"
+          in: "query"
+          description: "templateId"
+          required: true
+          type: "string"
+        - name: "applicationNumber"
+          in: "query"
+          description: "applicationNumber"
+          required: true
+          type: "string"
+        - name: "id"
+          in: "query"
+          description: "id"
+          required: false
+          type: "string"
+      responses:
+        200:
+          description: "Successful retrieved the Application Number"
+          schema:
+            $ref: "../api/templateMaster.yaml#/definitions/TemplateResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /applyGuaranteesTemplate:
+    get:
+      tags:
+        - "TemplateFacade"
+      summary: "Gets existing LC Details by Application Number"
+      description:  "Gets existing LC Details by Application Number"
+      operationId: "useGuaranteeTemplate"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "applicationNumber"
+        in: "query"
+        description: "applicationNumber"
+        required: true
+        type: "string"
+      - name: "templateId"
+        in: "query"
+        description: "templateId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"

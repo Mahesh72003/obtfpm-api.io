@@ -1,0 +1,244 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfpmTmContractMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     allowOnlineConfirm:
+      type: string
+      description: ""
+     amtTagFilter:
+      type: string
+      description: ""
+     autoManualFlag:
+      type: string
+      description: ""
+     bookDate:
+      type: string
+      format: date
+      description: ""
+     branch:
+      type: string
+      description: ""
+     contractCcy:
+      type: string
+      description: ""
+     contractRefNo:
+      type: string
+      description: ""
+     contractStatus:
+      type: string
+      description: ""
+     counterparty:
+      type: string
+      description: ""
+     currEventCode:
+      type: string
+      description: ""
+     externalRefNo:
+      type: string
+      description: ""
+     fundRefNo:
+      type: string
+      description: ""
+     latestEventDate:
+      type: string
+      format: date
+      description: ""
+     latestEventSeqNo:
+      type: number
+      description: ""
+     latestVersionNo:
+      type: number
+      description: ""
+     liabilityCif:
+      type: string
+      description: ""
+     moduleCode:
+      type: string
+      description: ""
+     overallConfStat:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+     productType:
+      type: string
+      description: ""
+     responseStat:
+      type: string
+      description: ""
+     reversedContRef:
+      type: string
+      description: ""
+     securityUploadStatus:
+      type: string
+      description: ""
+     serialNo:
+      type: string
+      description: ""
+     source:
+      type: string
+      description: ""
+     stopDate:
+      type: string
+      format: date
+      description: ""
+     templateStatus:
+      type: string
+      description: ""
+     unconfirmedSince:
+      type: string
+      format: date
+      description: ""
+     userDefinedStatus:
+      type: string
+      description: ""
+     userRefNo:
+      type: string
+      description: ""
+     TfpmTmContractMasterDtlDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TfpmTmContractMasterDtlDTO'
+    required:
+     - contractRefNo
+ TfpmTmContractMasterDtlDTO:
+  type: object
+  properties:
+     contractId:
+      type: string
+      description: ""
+     contractRefNo:
+      type: string
+      description: ""
+     docCode:
+      type: string
+      description: ""
+     docCopies:
+      type: number
+      description: ""
+     docDescr:
+      type: string
+      description: ""
+     docOriginal:
+      type: string
+      description: ""
+     docReference:
+      type: string
+      description: ""
+     docSlNo:
+      type: number
+      description: ""
+     docType:
+      type: string
+      description: ""
+     eventCode:
+      type: string
+      description: ""
+     eventSeqNo:
+      type: number
+      description: ""
+     id:
+      type: string
+      description: ""
+     noOfOriginals:
+      type: string
+      description: ""
+     recordStatus:
+      type: string
+      description: ""
+     versionNo:
+      type: number
+      description: ""
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ TfpmTmContractMasterCollection: 
+  description: "Collection of contract."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmContractMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ TfpmTmContractMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfpmTmContractMasterDTO"

@@ -1,0 +1,452 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : obtfpm
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server piimanagement server." 
+ version: "1.0.0"
+ title: "piimanagement Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "piimanagement"
+   description: "This is a service to secure PII information. This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information.This is a service to secure PII information."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../piimanagement
+
+ /piimanagement:
+  post:
+   tags:
+    - "piimanagement"
+   summary: "Adds a new piimanagement."
+   description: "Adds a new piimanagement. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "piimanagement" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new piimanagement" 
+      required: true
+      schema:
+       $ref: "../api/piiMasterDetails.yaml#/definitions/TfpmTmPiiMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created piimanagement" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "piimanagement"
+   summary: "Get all valid piimanagement."
+   description:  "Get all valid piimanagement. This endpoints will be used to Get all valid piimanagement maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/piiMasterDetails.yaml#/definitions/TfpmTmPiiMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../piimanagement/xxx
+#   DELETE    .../piimanagement/xxx
+#   GET       .../piimanagement/xxx
+#   GET       .../piimanagement/xxx?version=latestrecord
+#   GET       .../piimanagement/xxx?version=1
+
+ /piimanagement/{id}:
+  put:
+   tags:
+    - "piimanagement"
+   summary: "Update an existing piimanagement."
+   description:  "Update an existing piimanagement."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the piimanagement Maintenance"
+      required: true
+      type: "string"
+    - name: "piimanagement"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing piimanagement"
+      required: true
+      schema:
+       $ref: "../api/piiMasterDetails.yaml#/definitions/TfpmTmPiiMasterDTO"
+   responses:
+    200:
+     description: "Returns updated piimanagement"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "piimanagement"
+   summary: "Retrieves the piimanagement by ID."
+   description:  "Retrieves the piimanagement by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the piimanagement based on given id."
+     schema:
+      $ref: "../api/piiMasterDetails.yaml#/definitions/TfpmTmPiiMasterWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "piimanagement"
+   summary: "Deletes the piimanagement identified by given ID."
+   description:  "Deletes the piimanagement identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the piimanagement maintenance"
+      required: true
+      type: "string"
+    - name: "piimanagement"
+      in: "body"
+      description: Request body contain piimanagement and Modification no of piimanagement maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../piimanagement/xxx/approve
+
+ /piimanagement/{id}/approve:
+  patch:
+   tags:
+    - "piimanagement"
+   summary: "Authorize the piimanagement by given ID."
+   description:  "Authorize the piimanagement identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the piimanagement maintenance"
+      required: true
+      type: "string"
+    - name: "piimanagement"
+      in: "body"
+      description: Request body contain piimanagement and Modification no of piimanagement maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../piimanagement/xxx/close
+ /piimanagement/{id}/close:
+  patch:
+   tags:
+    - "piimanagement"
+   summary: "Close the piimanagement by given ID."
+   description:  "Close the piimanagement identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the piimanagement maintenance"
+      required: true
+      type: "string"
+    - name: "piimanagement"
+      in: "body"
+      description: Request body contain piimanagement and Modification no of piimanagement maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../piimanagement/xxx/reopen
+
+ /piimanagement/{id}/reopen:
+  patch:
+   tags:
+    - "piimanagement"
+   summary: "reopen the piimanagement by given ID."
+   description:  "reopen the piimanagement identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the piimanagement maintenance"
+      required: true
+      type: "string"
+    - name: "piimanagement"
+      in: "body"
+      description: Request body contain piimanagement and Modification no of piimanagement maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../piimanagement/xxx/unauthorized
+
+ /piimanagement/{id}/unauthorized:
+  get:
+   tags:
+    - "piimanagement"
+   summary: "Retrives the piimanagement by given ID."
+   description:  "Retrives the piimanagement identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the piimanagement based on given id."
+     schema:
+       $ref: "../api/piiMasterDetails.yaml#/definitions/TfpmTmPiiMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../piimanagement/xxx/history
+
+ /piimanagement/{id}/history:
+  get:
+   tags:
+    - "piimanagement"
+   summary: "Retrives the piimanagement by given ID."
+   description:  "Retrives the piimanagement by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the piimanagement based on given id."
+     schema:
+       $ref: "../api/piiMasterDetails.yaml#/definitions/TfpmTmPiiMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+ /piimanagement/mask:
+  post:
+   tags:
+    - "piimanagement"
+   operationId: "mask"
+   parameters:
+    - in: "body"
+      name: "unMaskedData"
+      required: false
+      schema:
+       $ref: "../api/piiMasterDetails.yaml#/definitions/unMaskedData"
+   responses:
+    200:
+     description: "successful operation"
+     schema:
+      $ref: "../api/piiMasterDetails.yaml#/definitions/maskedData"     
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ BindingResult:
+  type: object
+ ResponseDtoWrapper:
+  type: object

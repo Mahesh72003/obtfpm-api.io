@@ -1,0 +1,18 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateCommonSummaryModel: 
+    type: "object"
+    properties: 
+      name: 
+        type: string
+      categoryList: 
+        items: 
+          $ref: "./corporateCommonCategoryList.yaml#/definitions/CorporateCommonCategoryModel"
+        type: array

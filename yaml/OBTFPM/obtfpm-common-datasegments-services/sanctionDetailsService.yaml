@@ -1,0 +1,401 @@
+
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+swagger: "2.0"
+info:
+  description: "This is a service that details sanctions check details for a given transaction."
+  version: "1.0.0"
+  title: "Sanctions Check Details Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/sanction/v1"
+tags:
+  - name: "sanctionsCheckMapping"
+    description: "This service maps sanctions check details to a transaction."
+schemes:
+- "http"
+paths:
+  /sanctions:
+    post:
+      tags:
+      - "sanctions"
+      summary: "Adds sanctions details for a transaction."
+      description: "createSanctionsDetails"
+      operationId: "createSanctionsDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Sanctions details that needs to be mapped to a transaction."
+        required: true
+        schema:
+          $ref: "#/definitions/SanctionsDetailModel"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created sanctionmapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "sanctions"
+      summary: "Modifies sanctions details for a transaction."
+      description: "updateMappedSanctionsDetails"
+      operationId: "updateMappedSanctionsDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Sanctions Details that needs to be modified for a transaction."
+        required: true
+        schema:
+          $ref: "#/definitions/SanctionsDetailModel"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "sanctions"
+      summary: "Update sanctions details for a transaction."
+      description: "updateMappedSanctionsDetailFields"
+      operationId: "updateMappedSanctionsDetailFields"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Sanctions Details that needs to be updated for a transaction."
+        required: true
+        schema:
+          $ref: "#/definitions/SanctionsDetailModel"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "sanctions"
+      summary: "Deletes sanctions details for a transaction."
+      description: "deleteMappedSanctionsDetails"
+      operationId: "deleteMappedSanctionsDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Sanctions Details that needs to be deleted for a transaction."
+        required: true
+        schema:
+          $ref: "#/definitions/SanctionsDetailModel"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+  /sanctions/{domainId}:
+    get:
+      tags:
+      - "sanctions"
+      summary: "Retrieve sanctions details for a transaction."
+      description: "getSanctionsDetailsByDomainId"
+      operationId: "getSanctionsDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the sanctions details have to be retrieved"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/SanctionsDetailModel"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /sanctions/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+      - "sanctions"
+      summary: "Submit SanctionDetails."
+      description: "Submit SanctionDetails."
+      operationId: "submitSanctionDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the partyDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the partyDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "oldDomainId for which the partyDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the partyDetails have to be retrieved"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the partyDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /sanctions/delete/{domainId}/:
+    delete:
+      tags:
+        - "sanctions"
+      summary: "Delete SanctionsDetailsByDomainId"
+      description: "Delete SanctionsDetailsByDomainId"
+      operationId: "deleteSanctionsDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the sanctionsDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+definitions:
+  SanctionsDetailModel:
+    $ref: "../api/sanctionDetails.yaml#/definitions/SanctionsDetailModel"
+externalDocs:
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"

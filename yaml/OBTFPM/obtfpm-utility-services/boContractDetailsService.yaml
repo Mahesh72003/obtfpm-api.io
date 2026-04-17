@@ -1,0 +1,435 @@
+
+basePath: /tradeFinance/bocontractdetails-services
+definitions:
+  InlineResponse: 
+    type: object
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Back Office Contract Details Microservice"
+  version: "1.0.0"
+paths: 
+  /bocontractdetails: 
+    get: 
+      description: "Service for getting BackOffice Contract details for an application number"
+      operationId: getBackOfficeContractByApplicationNumber
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/boContractDetails.yaml#/definitions/BOContractDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting BackOffice Contract details for an application number"
+      tags: 
+        - bocontractdetailservice
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving BackOffice Contract details."
+      operationId: createboContractDetails
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/boContractDetails.yaml#/definitions/BOContractDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving BackOffice Contract details."
+      tags: 
+        - bocontractdetailservice
+  /bocontractdetails/final/{applicationNumber}:
+    post: 
+      description: "Submit BackOffice Contract Details."
+      operationId: submitboContractDetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        201: 
+          description: ""
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Submit BackOffice Contract Details."
+      tags: 
+        - bocontractdetailservice
+  /bocontractdetails/{id}:
+    delete: 
+      description: "Deletes the BackOffice Contract details identified by given ID."
+      operationId: deleteboContractDetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Id of the Letter of Credit details that needs to be fetched"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the BackOffice Contract details identified by given ID."
+      tags: 
+        - bocontractdetailservice
+    get: 
+      description: "Service for getting BackOffice Contract details for a specific ID."
+      operationId: getBOContractDetails
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/boContractDetails.yaml#/definitions/BOContractDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting BackOffice Contract details for a specific ID."
+      tags: 
+        - bocontractdetailservice
+    patch: 
+      description: "Service for updating mutliple sub resources of BackOffice Contract Details  ."
+      operationId: updateBOContractDetailFields
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/boContractDetails.yaml#/definitions/BOContractDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of BackOffice Contract Details  ."
+      tags: 
+        - bocontractdetailservice
+    put: 
+      description: "Service for updating mutliple sub resources of BackOffice Contract details."
+      operationId: modifyboContractDetails
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/boContractDetails.yaml#/definitions/BOContractDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of BackOffice Contract details."
+      tags: 
+        - bocontractdetailservice
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: BOContractDetailsService

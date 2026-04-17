@@ -1,0 +1,120 @@
+#  This source is part of the Oracle Banking.
+#  Copyright  2019, Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "API specs of Plato Orchestrator Service."
+  version: "1.0.0"
+  title: "Plato Orchestrator Task Service API"
+basePath: "/"
+
+consumes:
+  - "application/json"
+  - "application/xml"
+  - "application/json;charset=UTF-8"
+produces:
+  - "application/json"
+  - "application/xml"
+  - "application/json;charset=UTF-8"
+
+tags:
+  - name: Task
+    description: "API for human task's operations"
+  - name: User
+    description: "API for user's operations"
+  # platox-hooklet-swagger-tag - DO NOT REMOVE. PlatoX adds sources here.
+
+schemes: [http, https]
+
+paths:
+  /api/v1/extn/custom-actions/queries/tasks:
+    post:
+      tags:
+        - "Task"
+      summary: "Retrieves the list of human tasks"
+      description:  "Retrieves the list of human tasks based on task query type and SCIM filtering expression.
+      This fields are available in query expression (case sensitive): `FUNCTIONAL_CODE, processName, processCode, applicationNumber, taskDefName, startTime, applicationDate, processRefNumber, priority, branch, productCode, amount, currencyCode, operation, customerNumber, stage, contractRefNo, contractRefNo`.
+      Please visit [SCIM filter spec](https://tools.ietf.org/html/draft-ietf-scim-api-14#section-3.2.2.2) for more information.
+      It also supports **IN** and **BETWEEN** SQL operators. Comma separated values **without space** for equal `productCode eq P1,P2,P3` and both greater/less than equals to conditions with **same operand inside brackets** `(startTime gt 2019-09-11T23:28:17.888Z and startTime le 2019-09-22T23:28:17.888Z)` would generate IN and BETWEEN conditions respectively."
+      operationId: "queryHumanTasks"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch"
+          required: true
+          type: "string"
+        - name: "appId"
+          in: "header"
+          description: "appId"
+          required: true
+          type: "string"
+        - name: "taskQuery"
+          in: "body"
+          description: "Request Body that contains data required for filtering tasks"
+          required: true
+          schema:
+            $ref: "#/definitions/TaskQuery"
+        - name: "offset"
+          in: "query"
+          description: "offset"
+          type: "integer"
+          default: 0
+          required: false
+        - name: "limit"
+          in: "query"
+          description: "limit"
+          type: "integer"
+          default: 10
+          required: false
+      responses:
+        200:
+          description: "Successful performs the operation"
+          schema:
+            $ref: "#/definitions/Response"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+definitions:
+  TaskQuery:
+    description: "Task query payload object"
+    type: object
+    properties:
+      queryType:
+        description: "Identify the query type - `AVAILABLE, HOLD, USERS, ACQUIRED, COMPLETED`"
+        type: array
+        items:
+          $ref: "#/definitions/QueryType"
+        minItems: 1
+      q:
+        description: "SCIM query expression e.g. `q: applicationNumber eq '12345'` or `startTime gt 2017-09-11T23:28:17.888Z`"
+        type: "string"
+  QueryType:
+    description: "Task Query Types"
+    type: string
+    enum:
+      - "AVAILABLE"
+      - "HOLD"
+      - "USERS"
+      - "ACQUIRED"
+      - "COMPLETED"
+  Response:
+    allOf:
+      - type: object
+        discriminator: resource_type

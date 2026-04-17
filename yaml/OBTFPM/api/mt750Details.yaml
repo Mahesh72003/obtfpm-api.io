@@ -1,0 +1,34 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  MT750DetailsDTO:
+    type: object
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      recordStat:
+        type: string
+      branchCode:
+        type: string
+      chargesToBeDeducted:
+        type: string
+      chargeToBeAdded:
+        type: string
+      totalAmountToBePaid:
+        type: string
+      totalAmountToBePaidCcy:
+        type: string
+      senderToReceiverInfo:
+        type: string
+      accountWithBank:
+        type: string
+    xml:
+      name: MT750DetailsDTO

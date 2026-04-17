@@ -1,0 +1,97 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfcTmDocumentMasterCollection: 
+    description: "Collection of document."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfcTmDocumentMasterDto"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  TfcTmDocumentMasterDto:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        documentDescription:
+          type: string
+        documentCode:
+          type: string
+        copy:
+          type: number
+        original:
+          type: string
+        documentName:
+          type: string
+        documentTypeCode:
+          type: string
+        validateShippingGuarantee:
+           type: string
+        billOfLadingDoc:
+           type: string
+        TfcTmDocumentMasterDetailDto:
+          type: array
+          items:
+            $ref: '#/definitions/TfcTmDocumentMasterDetailDto'
+  TfcTmDocumentMasterDetailDto:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      clauseDescription:
+        type: string
+      id:
+        type: string
+      clauseCode:
+        type: string
+      documentMasterId:
+        type: string
+      recordStatus:
+        type: string  
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"
+  ResponseDto:
+    type: object
+  TfpmTmDocumentMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfcTmDocumentMasterDto"
+  TfpmTmDocumentClauseMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfpmTmListDocClausesDetailsDTO"
+  TfpmTmListDocClausesDetailsDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:     
+      documentCode:
+        type: string
+        description: ""
+      data:
+        type: array
+        items:
+          $ref: '#/definitions/TfcTmDocumentMasterDetailDto'

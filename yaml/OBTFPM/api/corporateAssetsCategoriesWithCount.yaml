@@ -1,0 +1,32 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateAssetsCategoriesWithCountModel: 
+    type: "object"
+    properties: 
+      assetExpprshpCategoryWithCount: 
+        items: 
+          $ref: "./assetExpprshpCategoryWithCount.yaml#/definitions/AssetExpprshpCategoryWithCountModel"
+        type: array	
+      assetExpposhpCategoryWithCount: 
+        items: 
+          $ref: "./assetExpposhpCategoryWithCount.yaml#/definitions/AssetExpposhpCategoryWithCountModel"
+        type: array	
+      assetImpbdisCategoryWithCount: 
+        items: 
+          $ref: "./assetImpbdisCategoryWithCount.yaml#/definitions/AssetImpbdisCategoryWithCountModel"
+        type: array	
+      assetImpblnCategoryWithCount: 
+        items: 
+          $ref: "./assetImpblnCategoryWithCount.yaml#/definitions/AssetImpblnCategoryWithCountModel"
+        type: array	
+      assetImpbadvCategoryWithCount: 
+        items: 
+          $ref: "./assetImpbadvCategoryWithCount.yaml#/definitions/AssetImpbadvCategoryWithCountModel"
+        type: array	

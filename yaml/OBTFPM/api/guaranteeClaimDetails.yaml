@@ -1,0 +1,213 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: 
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  GuaranteeClaimDTO:
+    properties: 
+      GuaranteeClaim: 
+        $ref: "#/definitions/GuaranteeClaimModel"
+    type: object
+    xml: 
+      name: GuaranteeClaimDTO
+  GuaranteeClaimResponse:
+    properties:
+      guaranteeClaim:
+        $ref: "#/definitions/GuaranteeClaimModel"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+    type: object
+    xml:
+      name: GuaranteeClaimResponse
+  GuaranteeClaimModel: 
+    properties: 
+      claimAmount: 
+        type: number
+      applicationDate: 
+        type: string
+      applicationNumber:
+        description: "Application Number of the Claim guarantee"
+        type: "string"
+      branchCode: 
+        type: string
+      branchName: 
+        type: string
+      contractRefNo: 
+        type: string
+      currency: 
+        type: string
+      id: 
+        type: string  
+      recordStat:
+          type: string
+      priority: 
+        type: string
+      submissionMode: 
+        type: string
+      versionNumber: 
+        format: int32
+        type: integer
+      counterpartyName:
+        type: string
+      counterpartyId:
+        type: string
+      counterpartyReferenceNumber:
+        type: string
+      claimDate:
+        type: string
+      claimExpiryDate:
+        type: string
+      dcn:
+        type: string
+      demandType:
+        type: string
+      newExpiryDate:
+         type: string
+      undertakingReferenceNumber:
+         type: string
+      claimNumber:
+         format: int32
+         type: integer
+      guaranteeType:
+         type: string
+      issueDate:
+          type: string
+      expiryType:
+          type: string
+      dateOfExpiry:
+          type: string
+      outStandingCCY:
+           type: string
+      outStandingAmount:
+           type: number
+      applicableRule:
+           type: string 
+      claimRecievedFrom:
+           type: string
+      guaranteePurpose:
+           type: string
+      additionalAmountInformation:
+           type: string 
+      demandStatement:
+           type: string
+      presentationCompletionDtls:
+           type: string 
+      interMediary:
+           type: string
+      accountWithInstitution:
+           type: string  
+      claimingBankReference:
+           type: string
+      claimTo:
+           type: string 
+      demandDate:
+           type: string 
+      processCode:
+           type: string
+      productCode:
+           type: string
+      claimAdvisedByUs:
+           type: string
+      responseDueDate:
+           type: string 
+      demandIndicator:
+           type: string
+      legalInjunction:
+           type: string
+      applicantOrGuarantorReponse:
+           type: string
+      version:
+           format: int32
+           type: integer
+      issuingBankReference:
+           type: string
+      claimPaymentAmount:
+           type: number 
+      claimPaymentCurrency:
+           type: string
+      claimPaymentDate:
+           type: string     
+      claimStatus:
+           type: string
+      unlinkedFXRate:
+           type: number 
+      advanceByLoan:
+           type: string
+      liquidationUsingCollateral:
+           type: string
+      outstandingCollateralAmount:
+           type: number
+      settleAvailableAmount:
+           type: string
+      guaranteeAmount:
+        type: number
+      counterPartyType:
+        type: string
+      beneficiaryName:
+        type: string
+      guaranteeClaimDate:
+        type: string
+      extendOrPay:
+        type: string
+      latestReplyDate:
+        type: string
+      outstandingCollateralCurrency:
+        type: string
+      isSplitSettlmentReqd:
+        type: string
+      ancillaryMessage:
+        type: string  
+      claimRemarks:
+        type: string
+      beneficiaryReferenceNo:
+        type: string
+      proprietaryMessage:
+        type: "string"
+      senderToReceiverInfo:
+        type: "string"
+      fileIdentification:
+        type: "string"
+      swiftMessageType:
+          type: "string"
+      subMsgType:
+        type: "string"
+      msgIndex:
+        type: "string"
+      operationCode: 
+        type: "string"
+      claimReceivedDate:
+        type: string 
+      guaranteeClaimIndexData:
+        type: object
+        $ref: "./guaranteeClaimIndexData.yaml#/definitions/GuaranteeClaimIndexDataModel" 
+      tracerDtls: 
+        items: 
+          $ref: "./tracerDtls.yaml#/definitions/TracerDtlsModel"
+        type: array
+      guaranteeAdvisedByUs:
+         type: string
+      guaranteeContractAmount:
+         type: number  
+      guaranteeContractCcy:
+         type: string 
+      expiryCond:
+         type: string
+      productDesc:
+         type: string         
+      closureDate:
+         type: string      
+    type: object
+    xml: 
+      name: GuaranteeClaimModel

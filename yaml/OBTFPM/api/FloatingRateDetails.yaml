@@ -1,0 +1,46 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfpmTmFloatingRateDTO:
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object  
+  properties:
+     id:
+      type: string
+      description: ""
+     rateCode:
+      type: string
+      description: ""
+     rateCodeType:
+      type: string
+      description: ""
+     rateDescription:
+      type: string
+      description: ""
+ FloatingRateMasterCollection: 
+  description: "Collection of FloatingRate."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmFloatingRateDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object

@@ -1,0 +1,23 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CommonMessageCodesDTO: 
+    properties: 
+      commonMessageCodes: 
+        items: 
+          $ref: "#/definitions/CommonMessageCodesModel"
+        type: array
+    type: object
+  CommonMessageCodesModel: 
+    type: object
+    properties: 
+      code: 
+        type: string
+      codeDesc: 
+        type: string        

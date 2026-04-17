@@ -1,0 +1,436 @@
+swagger: "2.0"
+info:
+  description: "test "
+  version: "1.0.1"
+  title: "Obtfpm Txn Common Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/loanPreferences/v1"
+tags:
+  - name: "loanPreferences"
+    description: "This service maintains Loans details of a transaction."
+schemes:
+- "http"
+paths:
+  /loanPreferences:
+    post:
+      tags:
+        - "loanPreferences"
+      summary: "Create LoanPreferences."
+      description: "Create LoanPreferences."
+      operationId: "createLoanPreferences"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: false
+        description: Loans Preferences that needs to be mapped to a transaction
+        schema:
+          $ref: "../api/loanPreferences.yaml#/definitions/LoanPreferencesDTO"
+      responses:
+        201:
+          description: "Returns the Id of the newly created bidding"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /loanPreferences/{domainId}:      
+    put:
+      tags:
+      - "loanPreferences"
+      summary: "Service for updating mutliple sub resources of loan preferences."
+      description: "Service for updating mutliple sub resources of  loan preferences."
+      operationId: "modifyLoanPreferences"
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+       - name: "userId"
+         in: "header"
+         description: "User Id"
+         required: true
+         type: "string"
+       - name: "branchCode"
+         in: "header"
+         description: "branchCode"
+         required: true
+         type: "string"
+       - name: "sourceCode"
+         in: "header"
+         description: "Source"
+         required: false
+         type: "string"
+         default: "OBTFPM"
+       - name: "appId"
+         in: "header"
+         type: "string"
+         required: true
+       - name: "tenantId"
+         in: "header"
+         type: "string"
+         required: false
+       - name: "domainId"
+         in: "path"
+         required: true
+         type: "string"
+       - in: "body"
+         name: "body"
+         required: false
+         schema:
+          $ref: "../api/loanPreferences.yaml#/definitions/LoanPreferencesDTO"   
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+      - "loanPreferences"
+      summary: "Service for updating mutliple sub resources of  loan preferences  ."
+      description: "Service for updating mutliple sub resources of loan preferences  ."
+      operationId: "updateLoanPreferencesFields"
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "domainId"
+          in: "path"
+          required: true
+          type: "string"
+        - in: "body"
+          name: "body"
+          required: true
+          schema:
+           $ref: "../api/loanPreferences.yaml#/definitions/LoanPreferencesDTO"  
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+          
+    delete:
+      tags:
+        - "loanPreferences"
+      summary: "Deletes the loan preferences identified by given Domain ID."
+      description:  "Deletes the loan preferences identified by given Domain ID."
+      operationId: "deleteLoanPreferences"
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "domainId"
+          in: "path"
+          description: "Id of the loan preferences that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+    get:
+      tags:
+      - "loanPreferences"
+      summary: "Service for getting Loan preferences."
+      description: "Service for getting Loan preferences ."
+      operationId: "getLoanPreferences"
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+      - name: "domainId"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"  
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/loanPreferences.yaml#/definitions/LoanPreferencesDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"            
+  /loanPreferences/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+        - "loanPreferences"
+      summary: "submit the loan preferences identified by given DomainID."
+      description: "Submit the loan preferences identified by given DomainID."
+      operationId: "submitLoanPreferences"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the LoanDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the LoanDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the LoanDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the LoanDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the LoanDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error" 
+          
+  /loanPreferences/delete/{domainId}:
+    delete:
+      tags:
+        - "loanPreferences"
+      summary: "Delete LoanDetailsByDomainId"
+      description: "Delete LoanDetailsByDomainId"
+      operationId: "deleteLoanDetailsByDomainId"
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the loanDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  LoanPreferencesDTO:
+    $ref: "../api/loanPreferences.yaml#/definitions/LoanPreferencesDTO"
+      
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDtoWrapper:
+    type: object  
+  ResponseResourceSupport:
+    type: object
+  
+#  LoanPreferencesList:
+#    $ref: "../api/loanPreferences.yaml#/definitions/LoanPreferencesList"
+  ApplicationNumberDTO:
+    $ref: "../api/common.yaml#/definitions/ApplicationNumberDTO"
+  PagingDto:
+    type: object

@@ -1,0 +1,820 @@
+#  This source is part of the Oracle Banking. 
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+swagger: "2.0"
+info:
+  description: "This service is used to read SWIFT messages from the corresponding product processor.
+
+It provides API's to,
+
+1) Read SWIFT Messages from product processor.
+2) Initiate Trade Finance transactions in the MID OFFICE."
+  version: "1.0.1"
+  title: "SwiftMessage"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "SwiftMessage"
+    description: "API for Task's Operations"    
+schemes:
+- "https"
+paths:
+  /swift/autopopulate/messages/:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "autoPopulateMessage"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/getMessageCount/:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to get the message count for each status for a message type"
+      operationId: "getMessageCount"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "msgType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "msgDate"
+        in: "query"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/SwiftMessagesCountDto"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/populate/messages/{msgType}:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "populateMessage"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "msgType"
+        in: "path"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/PopulateDcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/getAllUnprocessedMessages/:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "populateMessageCustomized"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        required: false
+        type: "string"
+      - name: "msgType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "status"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "dcn"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "queryBranch"
+        in: "query"
+        required: false
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "./swiftMessageDetails.yaml#/definitions/SwiftGetAllResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/getMessagesbyDCN/:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "getMessagesbyDCN"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        required: false
+        type: "string"      
+      - name: "dcn"
+        in: "query"
+        required: true
+        type: "string"      
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/SwiftMessagesResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"       
+  /swift/uploadMessagebyDCN/{dcn}:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "populateMessagebyDCN"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        required: false
+        type: "string"
+      - name: "dcn"
+        in: "path"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/PopulateDcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/populate/messages:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "populateMessageAll"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"     
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/PopulateDcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"          
+  /swift/messages/{reference}:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate dcnnumber"
+      operationId: "getIncomingMessageByReference"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "reference"
+        in: "path"
+        description: "Reference"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/DcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/messages/msgType/{msgType}:
+    post:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate dcnnumber"
+      operationId: "getConvertedMessage"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - description: "Request Body that contains request message"
+        in: body
+        name: message
+        required: true
+        schema: 
+            $ref: "#/definitions/RequestMessage"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "msgType"
+        in: "path"
+        description: "msgType"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/DcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/messages/applicationNumber/{applicationNumber}:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to populate dcnnumber"
+      operationId: "getIncomingMessageByApplicationNumber"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "applicationNumber"
+        in: "path"
+        description: "applicationNumber"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "./swiftMessageDetails.yaml#/definitions/DcnResponseList"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/swiftMessageResponse/v1/:
+    post:
+      tags:
+      - "SwiftMessage"
+      summary: "Service for saving Letter Of Credit details."
+      description: "Service for saving Letter Of Credit details."
+      operationId: "createBeneficiaryConsentResponse"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:  
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/beneficiaryConsentDetails.yaml#/definitions/BeneficiaryConsentResponseDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: "Returns the Id of the newly created bidding"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"    
+    put:
+      tags:
+      - "SwiftMessage"
+      summary: "Service for updating mutliple sub resources of modifyBeneficiaryConsentReponse details."
+      description: "Service for updating mutliple sub resources of modifyBeneficiaryConsentReponse details."
+      operationId: "modifyBeneficiaryConsentResponse"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:      
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/beneficiaryConsentDetails.yaml#/definitions/BeneficiaryConsentResponseDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "SwiftMessage"
+      summary: "Service for updating mutliple sub resources of updateBeneficiaryConsentReponse Details  ."
+      description: "Service for updating mutliple sub resources of updateBeneficiaryConsentReponse Details  ."
+      operationId: "updateBeneficiaryConsentResponse"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:      
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/beneficiaryConsentDetails.yaml#/definitions/BeneficiaryConsentResponseDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+  /swift/swiftMessageResponse/v1:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: "Service for getting swiftMessageResponsedetails."
+      description: "Service for getting swiftMessageResponsedetails."
+      operationId: "getSwiftMessageResponse"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "messageRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "swiftRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "messageType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "receivedFrom"
+        in: "query"
+        required: false
+        type: "string"        
+      - name: "domainId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "applicationNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "branchCode"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "status"
+        in: "query"
+        required: false
+        type: "string"         
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/beneficiaryConsentDetails.yaml#/definitions/BeneficiaryConsentResponseDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /swift/updateDlyMsgIn:
+    post:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to updateDlyMsgIn table"
+      operationId: "updateDlyMsgIn"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/swiftMessageDetails.yaml#/definitions/UpdateDlyMsgInRequestDTO"        
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/PopulateDcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /swift/messages/applicationNumber/{applicationNumber}/{subMsgType}:
+    get:
+      tags:
+      - "SwiftMessage"
+      summary: ""
+      description: "REST URI to VerifyMt797 for ApplicationNumber"
+      operationId: "verifyStatusByApplicationNumberAndSubMsgType"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        default: "OBTFPM"
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "applicationNumber"
+        in: "path"
+        description: "applicationNumber"
+        required: true
+        type: "string"
+      - name: "subMsgType"
+        in: "path"
+        type: "string"
+        description: "subMsgType"
+        required: true
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/swiftMessageDetails.yaml#/definitions/PopulateDcnResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+definitions:
+  RequestMessage:
+     type: "object"
+     properties:
+      message: 
+         type: "string"
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+
+    

@@ -1,0 +1,100 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ScheduleGeneratorDto:
+    description: "Schedule Generator model"
+    type: "object"
+    properties:
+      scheduleType:
+        description: "Schedule Type for the Schedule. One of the pre-defined enum values"
+        $ref: "#/definitions/ScheduleType"
+      unit:
+        $ref: "#/definitions/ScheduleUnit"        
+      startDate:
+        type: "string" 
+      endDate:
+        type: "string"  
+      numberOfPeriod:
+        type: "number"
+      scheduleData: 
+        type: object
+  LiabilityChangeDetailsModel:
+    description: "Collection of Guarantee."
+    type: "object"
+    properties:
+      schedule:
+        type: "array"
+        items:
+          $ref: "#/definitions/LiabilityScheduleModel"
+      id:
+        type: "string" 
+      changeType:
+        type: "string"
+      standardFlag:
+        type: "string" 
+      additionalDetails:
+        type: "string"                  
+      unit:
+        $ref: "#/definitions/ScheduleUnit"        
+      liabType:
+        type: "string" 
+      period:
+        type: "integer" 
+      currency:
+        type: "string"          
+      amount:
+        type: "number" 
+      percentage:
+        type: "number"                  
+  ScheduleType:
+    type: string
+    enum:
+      - GTELIABSCHEDULE
+  ScheduleUnit:
+    type: string
+    enum:
+      - MO
+      - QT
+      - HY
+      - YE               
+  Schedule:
+    type: object
+    discriminator: "class"
+    properties:
+      sequenceNumber:
+        type: "string"
+      scheduleDate:
+        type: "string"
+      scheduleType:
+        $ref: "#/definitions/ScheduleType"        
+#  Schedule:
+#    type: object  
+  LiabilityScheduleModel:
+    allOf:
+      - $ref: '#/definitions/Schedule'
+      - type: object
+        properties:
+          liabChangeId:
+            type: string
+          type:
+            type: string
+          currency:
+            type: "string"               
+          amount:
+            type: number
+          percentage:
+            type: number                                    
+  ScheduleList: 
+    description: "Collection of Schedule."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/Schedule"
+        type: array
+    type: object

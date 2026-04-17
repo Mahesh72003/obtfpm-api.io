@@ -1,0 +1,416 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the Assignee details of a given Trade Finance Transaction. This Microservice contains API's to,
+
+1) Record the Assignee details of a given Trade Finance Transaction.
+2) Update the Assignee details of a given Trade Finance Transaction. "
+  version: "1.0.0"
+  title: "Assignee Service"
+host: "localhost:7001"
+basePath: "/tradeFinance"
+tags:
+  - name: "Assignee"
+    description: "This is a service used to manage assignee details of a transaction."
+schemes:
+- "http"
+
+paths:
+  /Assignee:
+    post:
+      tags:
+      - "Assignee"
+      summary: "Adds assignee details for a transaction."
+      description: ""
+      operationId: "addAssigneeDtls"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Add assignee details for a transaction."
+        required: true
+        schema:
+          $ref: "#/definitions/AssigneeDetailDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created Assignee Mapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "Assignee"
+      summary: "Modify assignee details for a transaction."
+      description: ""
+      operationId: "modifyAssigneeDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Modify assignee details for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/AssigneeDetailDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+      - "Assignee"
+      summary: "Update assignee details for a transaction."
+      description: ""
+      operationId: "updateAssigneeDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Update assignee details for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/AssigneeDetailDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "Assignee"
+      summary: "Delete assignee details for a transaction."
+      description: ""
+      operationId: "deleteAssigneeDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Deletes assignee details for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/AssigneeDetailDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /Assignee/{domainId}:
+    get:
+      tags:
+      - "Assignee"
+      summary: "Retrieve Assignee details for a given transaction"
+      description: ""
+      operationId: "getAssigneeDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "domainId"
+        in: "path"
+        description: "This retrieves assignee details for a given transaction domainId."
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/AssigneeDetailDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /Assignee/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+        - "Assignee"
+      summary: "Submit AssigneeDetails."
+      description: "Assignee AssigneeDetails."
+      operationId: "submitAssigneeDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the AssigneeDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "latest domainId"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "old domainId"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "version Number for which the AML details have to be retrieved"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the AssigneeDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /Assignee/delete/{domainId}/:
+    delete:
+      tags:
+        - "Assignee"
+      summary: "delete AssigneeDetailsByDomainId"
+      description: "delete AssigneeDetailsByDomainId"
+      operationId: "deleteAssigneeDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the AssigneeDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  AssigneeDetailModel:
+    $ref: "../api/assigneeDtls.yaml#/definitions/AssigneeDetailModel"
+  AssigneeDetailDTO:
+    $ref: "../api/assigneeDtls.yaml#/definitions/AssigneeDetailDTO"
+externalDocs:
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"

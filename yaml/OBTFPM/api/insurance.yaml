@@ -1,0 +1,151 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfpmTmInsuranceCompMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     insuranceCompCode:
+      type: string
+      description: ""
+     insuranceCompName:
+      type: string
+      description: ""
+     TfpmTmInsuranceCompDetDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TfpmTmInsuranceCompDetDTO'
+    required:
+     - insuranceCompCode
+ TfpmTmInsuranceCompDetDTO:
+  type: object
+  properties:
+     addressLine1:
+      type: string
+      description: ""
+     addressLine2:
+      type: string
+      description: ""
+     addressLine3:
+      type: string
+      description: ""
+     addressLine4:
+      type: string
+      description: ""
+     customerId:
+      type: string
+      description: ""
+     faxNo:
+      type: string
+      description: ""
+     id:
+      type: string
+      description: ""
+     insuranceCompMasterId:
+      type: string
+      description: ""
+     insAccount:
+      type: string
+      description: ""
+     insAccBranch:
+      type: string
+      description: ""
+     telephoneNo:
+      type: string
+      description: ""
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ TfpmTmInsuranceCompMasterCollection: 
+  description: "Collection of insurancecomp."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmInsuranceCompMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ TfpmTmInsuranceCompMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfpmTmInsuranceCompMasterDTO"
+ TfpmTmInsuranceMasterResponseDtoWrapper:
+   type: object
+   properties:
+     messages:
+       $ref: "#/definitions/ResponseDto"
+     data:
+       $ref: "#/definitions/TfpmTmInsuranceCompMasterDTO" 

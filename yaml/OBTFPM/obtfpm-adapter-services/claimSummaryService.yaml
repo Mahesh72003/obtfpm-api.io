@@ -1,0 +1,208 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+  - name: "ClaimSummaryService"
+schemes:
+  - "http"
+paths:
+ /service/claimsummary:
+  get:
+    tags:
+    - "Claim Summary Service"
+    summary: "This service retrieves the details for the given contract reference\
+            \ number and Claim Sequence Number."
+    description: "This service retrieves the details for the given contract reference\
+           \ number and Claim Sequence Number."
+    operationId: "fetchGuaranteeClaimSummaryQuery"
+    consumes:
+    - "application/json"
+    produces:
+    - "application/json"
+    parameters:
+    - name: "contractRefNo"
+      in: "query"
+      required: false
+      type: "string"
+    - name: "userId"
+      in: "header"
+      description: "User Id"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "Branch Code"
+      required: true
+      type: "string"
+    - name: "processType"
+      in: "query"
+      required: false
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "Source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    responses:
+        200:
+          description: "Returns the Claim summary Details for given Reference Number and Sequence Number."
+          schema:
+            $ref: "../api/guaranteeClaimSummaryDetails.yaml#/definitions/GuaranteeClaimSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+ /service/guaranteeClaimsummary:
+   get:
+     tags:
+       - "Claim Summary Service"
+     summary: "This service retrieves the List of all the Guarantee Claim."
+     description: "This service retrieves the List of all the Guarantee Claim."
+     operationId: "fetchGuaranteeClaimSummaryRecords"
+     consumes:
+       - "application/json"
+     produces:
+       - "application/json"
+     parameters:
+       - name: "contractRefNo"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "userId"
+         in: "header"
+         description: "User Id"
+         required: true
+         type: "string"
+       - name: "branchCode"
+         in: "header"
+         description: "Branch Code"
+         required: true
+         type: "string"
+       - name: "sourceCode"
+         in: "header"
+         description: "Source"
+         required: false
+         type: "string"
+         default: "OBTFPM"
+       - name: "appId"
+         in: "header"
+         description: "appId"
+         required: true
+         type: "string"
+       - name: "productType"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "process"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "processType"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "product"
+         in: "query"
+         required: false
+         type: "string" 
+       - name: "claimAmount"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "userRefNo"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "counterpartyId"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "contractCCY"
+         in: "query"
+         required: false
+         type: "string"        
+       - name: "processCode"
+         in: "query"
+         required: false
+         type: "string"        
+     responses:
+       200:
+         description: "Returns the Claim summary Details for given Reference Number and Sequence Number."
+         schema:
+           $ref: "../api/guaranteeClaimQuerySummary.yaml#/definitions/GuaranteeClaimQuerySummaryResponseDTO"
+       400:
+         description: "Bad Request"
+       500:
+         description: "Internal Server Error"
+ /service/guaranteeClaimsummary/genClSqNoOrValidateClaim:
+   get:
+     tags:
+       - "Claim Summary Service"
+     summary: "This service retrieves claim Serial Number value from OBRH and validate claim Amount."
+     description: "This service retrieves claim Serial Number value from OBRH and validate claim Amount."
+     operationId: "guaranteeAdvisedbyUsClaimSerialAndValidate"
+     consumes:
+       - "application/json"
+     produces:
+       - "application/json"
+     parameters:
+       - name: "claimSerialNumber"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "userId"
+         in: "header"
+         description: "User Id"
+         required: true
+         type: "string"
+       - name: "branchCode"
+         in: "header"
+         description: "Branch Code"
+         required: true
+         type: "string"
+       - name: "sourceCode"
+         in: "header"
+         description: "Source"
+         required: false
+         type: "string"
+         default: "OBTFPM"
+       - name: "appId"
+         in: "header"
+         description: "appId"
+         required: true
+         type: "string"
+       - name: "customerReferenceNumber"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "partyId"
+         in: "query"
+         required: false
+         type: "string"     
+       - name: "claimAmount"
+         in: "query"
+         required: false
+         type: "string"
+       - name: "claimCCY"
+         in: "query"
+         required: false
+         type: "string"         
+     responses:
+       200:
+         description: "Returns the Claim summary Details for given Reference Number and Sequence Number."
+         schema:
+           $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimResponse"
+       400:
+         description: "Bad Request"
+       500:
+         description: "Internal Server Error"

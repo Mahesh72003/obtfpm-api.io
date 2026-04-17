@@ -1,0 +1,398 @@
+--- 
+definitions: 
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "api-plato.us.oracle.com:8080"
+info: 
+  description: "This is a Facade Service server.  You can find out more about Swagger at [swagger.io](http://swagger.io) and about data types at [Swagger Data Types](https://swagger.io/docs/specification/data-models/data-types/)"
+  title: "Transaction Management Service"
+  version: "1.0.0"
+paths: 
+  /transaction-management-services: 
+    get: 
+      description: "Retrieves Trade Finance data"
+      operationId: get
+      parameters: 
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: processCode
+          required: false
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: dataSegmentCode
+          required: false
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: eventCode
+          required: false
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: groupCode
+          required: false
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: referenceId
+          required: false
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          description: "UI Key of the additional fields E.g Datasegmentcode+stage ID"
+          in: query
+          name: uiKey
+          required: false
+          type: string
+        - 
+          description: "Data reference of the additional fields E.g Application number"
+          in: query
+          name: dataRefKey
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful retrieved the Trade Finance Data"
+          schema: 
+            $ref: "../api/tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves Trade Finance data for given processcode ,reference number , hop_id and stage"
+      tags: 
+        - TransactionManagement
+    post: 
+      description: "Saves TradeFinance Data"
+      operationId: save
+      parameters: 
+        - 
+          description: "Request Body that contains data required for saving Trade Finance Details"
+          in: body
+          name: facade
+          required: true
+          schema: 
+            $ref: "../api/tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Post Trade Finance Data"
+      tags: 
+        - TransactionManagement
+  ? "/transaction-management-services/{source}"
+  :
+    post:
+      description: "Saves the TradeFinance Data"
+      operationId: saveWithoutValidate
+      parameters:
+        - description: "Name of the source module of request"
+          in: path
+          name: source
+          required: true
+          type: string
+        - description: "Request Body that contains data required for saving Trade Finance Details"
+          in: body
+          name: facade
+          required: true
+          schema:
+            $ref: "../api/tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+      responses:
+        200:
+          description: Success
+          schema:
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Post Trade Finance Data"
+      tags:
+        - TransactionManagement
+  ? "/transaction-management-services/delete/{applicationNumber}/{processCode}/"
+  :
+    delete: 
+      description: "Delete TradeFinance Data"
+      operationId: delete
+      parameters:
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: "Process Code"
+          in: path
+          name: processCode
+          required: true
+          type: string 
+          
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Delete Trade Finance Data"
+      tags: 
+        - TransactionManagement      
+  ? "/transaction-management-services/submit/"
+  :
+    post: 
+      description: "Submits TradeFinance Data"
+      operationId: submit
+      parameters: 
+        - 
+          description: "Request Body that contains data required for saving Trade Finance Details"
+          in: body
+          name: facade
+          required: true
+          schema: 
+            $ref: "../api/tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Post Trade Finance Data"
+      tags: 
+        - TransactionManagement
+  ? "/transaction-management-services/processes/{processCode}/stages/{stageCode}/applications/{applicationNumber}"
+  : 
+    get: 
+      description: "Retrieves summary details of a given Trade Finance transaction."
+      operationId: getStageSummary
+      parameters: 
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: "Process Code"
+          in: path
+          name: processCode
+          required: true
+          type: string
+        - 
+          description: "Stage Code"
+          in: path
+          name: stageCode
+          required: true
+          type: string
+      responses: 
+        200: 
+          description: "Successful retrieved the Trade Finance Data"
+          schema: 
+            type: string
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves Trade Finance data for given processcode ,reference number , hop_id and stage"
+      tags: 
+        - TransactionManagement
+  ? "/transaction-management-services/view/processes/{processCode}/applications/{applicationNumber}"
+  : 
+    get: 
+      description: "Retrieves summary details of a given Trade Finance transaction."
+      operationId: getViewDetails
+      parameters: 
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: "Process Code"
+          in: path
+          name: processCode
+          required: true
+          type: string
+      responses: 
+        200: 
+          description: "Successful retrieved the Trade Finance Data"
+          schema: 
+            type: string
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves Trade Finance data for given processcode and reference number to display in query "
+      tags: 
+        - TransactionManagement
+  ? "/transaction-management-services/viewEnquiry/processes/{processCode}/applications/{applicationNumber}"
+  : 
+    get: 
+      description: "Retrieves summary details of a given Trade Finance transaction."
+      operationId: getEnqDetails
+      parameters: 
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: "Process Code"
+          in: path
+          name: processCode
+          required: true
+          type: string
+        - 
+          description: "Record Status"
+          in: query
+          name: recordStat
+          required: false
+          type: string
+          default: W
+      responses: 
+        200: 
+          description: "Successful retrieved the Trade Finance Data"
+          schema: 
+            type: string
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves Trade Finance data for given processcode and reference number to display in query "
+      tags: 
+        - TransactionManagement
+  /getApplicationDetails:
+    get: 
+      description: "Retrieves Trade Finance data"
+      operationId: getApplicationDetails
+      parameters: 
+        - 
+          description: "Process code of the application that needs to be fetched"
+          in: query
+          name: processCode
+          required: true
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: dataSegmentCode
+          required: false
+          type: string
+        - 
+          description: "Stage ID of the application that needs to be fetched"
+          in: query
+          name: stageId
+          required: false
+          type: string
+        - 
+          description: "Reference Number of the application that needs to be fetched"
+          in: query
+          name: recordStat
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful retrieved the Trade Finance Data"
+          schema: 
+            $ref: "#/definitions/TradeFinanceMasterModel"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves Trade Finance data for given processcode ,reference number , hop_id and stage"
+      tags: 
+        - TransactionManagement
+schemes: 
+  - https
+swagger: "2.0"
+tags: 
+  - 
+    description: |-
+        This service caters to providing a configuration to store and retrieve data segments of a given Trade Finance Transaction. This Microservice contains API's to,
+        1) Record the configure data segments for a given hop. 2) Save the data segments for a given hop. 3) Retrieve the data segments for a given hop.
+    name: "OBTFPM Transaction Management Services"

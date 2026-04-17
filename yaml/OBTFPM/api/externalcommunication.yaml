@@ -1,0 +1,229 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  ClarificationDetails: 
+    properties:
+      conversationDetails: 
+        description: ConversationDetails
+        type: object
+        items: 
+         $ref: '#/definitions/ClarificationDetailsList'
+  ClarificationDetailsList: 
+    properties: 
+      clarificationDetails: 
+        description: clarificationDetails
+        type: array
+        items: 
+         $ref: '#/definitions/ClarificationDetailsModel'
+  ClarificationDetailsModel: 
+    properties: 
+      clarificationId:
+        type: string
+        description: ""
+      processCode:
+        type: string
+        description: ""
+      stageCode:
+        type: string
+        description: ""
+      applicationNumber:
+        type: string
+        description: ""
+      customerId:
+        type: string
+        description: ""
+      domainId:
+        type: string
+        description: ""
+      clarificationDate:
+        type: string
+        format: date
+        description: ""
+      clarificationRaisedBy:
+        type: string
+        description: ""
+      status:
+        type: string
+        description: ""
+      remarks:
+        type: string
+        description: ""
+      conversationDetails: 
+        description: ConversationDetails
+        type: array
+        items: 
+         $ref: '#/definitions/ConversationDetailsModel'
+  ConversationDetailsModel: 
+    properties: 
+     conversationId:
+      type: string
+      description: ""
+     clarificationId:
+      type: string
+      description: ""
+     conversationMessage:
+      type: string
+      description: ""
+     conversationDate:
+      type: string
+      format: date
+      description: ""
+     sequenceNumber:
+      type: string
+      format: number
+      description: ""
+     clarificationRaisedBy:
+      type: string
+      description: ""
+     subStatus:
+      type: string
+      description: ""
+     customerResponse:
+      type: string
+      description: ""
+     responsedBy:
+      type: string
+      description: ""
+     responseReceivedDate:
+      type: string
+      format: date
+      description: ""
+     responseType:
+      type: string
+      description: ""
+    xml: 
+      name: ConversationDetailsModel
+  ConversationAuditDetailsList: 
+    properties: 
+      clarificationDetails: 
+        description: ConversationAuditDetailsList
+        type: array
+        items: 
+         $ref: '#/definitions/ConversationAuditDetails'
+  ConversationAuditDetails: 
+    properties: 
+     id:
+        type: string
+        description: ""
+     processCode:
+        type: string
+        description: ""
+     stageCode:
+        type: string
+        description: ""
+     clarificationId:
+        type: string
+        description: ""
+     applicationNumber:
+        type: string
+        description: ""
+     customerId:
+        type: string
+        description: ""
+     domainId:
+        type: string
+        description: ""
+     communicationId:
+      type: string
+      description: ""
+     extSystemId:
+      type: string
+      description: ""
+     communicationDate:
+      type: string
+      format: date
+      description: ""
+     communicationStatus:
+      type: string
+      description: ""
+     request:
+      type: string 
+      description: ""
+     response:
+      type: string 
+      description: ""
+    xml: 
+      name: ConversationAuditDetails
+  
+  ApplicationDetailsDetailsList: 
+    properties: 
+      applicationDetails: 
+        description: applicationDetails
+        type: array
+        items: 
+         $ref: '#/definitions/ApplicationConversationDetails'
+  ApplicationConversationDetails: 
+    properties: 
+     clarificationId:
+        type: string
+        description: ""
+     applicationNumber:
+        type: string
+        description: ""
+     status:
+        type: string
+        description: ""
+     conversationId:
+        type: string
+        description: ""
+     
+    xml: 
+      name: ApplicationConversationDetails
+      
+  GatewayConversationRequest: 
+    properties: 
+      gatewayConversationDetails: 
+        description: gatewayConversationDetails
+        type: object
+        items: 
+         $ref: '#/definitions/GatewayConversationDetails'
+  GatewayConversationDetails: 
+    properties: 
+     clarificationId:
+        type: string
+        description: ""
+     applicationNumber:
+        type: string
+        description: ""
+     conversationId:
+        type: string
+        description: ""
+     customerResponse:
+      type: string
+      description: ""
+     responsedBy:
+      type: string
+      description: ""
+     
+    xml: 
+      name: GatewayConversationDetails 
+  ExternalSysCommunicationDetailsModel:
+    type: object
+    properties:
+      communicationId:
+        type: string
+        description: ""
+      clarificationId:
+        type: string
+        description: ""
+      conversationId:
+        type: string
+        description: ""
+      message:
+        type: string
+        description: ""
+      messageDate:
+        type: string
+        format: date
+        description: ""
+      messageType:
+        type: string
+        description: ""
+    xml: 
+      name: ExternalSysCommunicationDetailsModel    

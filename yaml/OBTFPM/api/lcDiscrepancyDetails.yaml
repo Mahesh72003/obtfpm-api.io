@@ -1,0 +1,56 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LCDiscrepancyDetailsModel: 
+    properties: 
+      discrepancyAdditional: 
+        type: string
+      discrepancyCategory: 
+        type: string
+      discrepancyCode: 
+        type: string
+      discrepancyDescription: 
+        type: string
+      discrepancyId: 
+        type: string
+      discrepancyReceivedDate: 
+        type: string
+      discrepancyResolutionDate: 
+        type: string
+      discrepancyResolutionRemarks: 
+        type: string
+      discrepancyResolved: 
+        type: string
+      discrepancyResolvedBySwift: 
+        type: string
+      discrepant: 
+        type: string
+      domainId: 
+        type: string
+      fieldId: 
+        type: string
+      fieldOrder: 
+        format: int32
+        type: integer
+      id: 
+        type: string
+      lcValue: 
+        type: string
+      receivedValue: 
+        type: string
+      recordStat: 
+        type: string
+      subDomainId: 
+        type: string
+      versionNumber: 
+        format: int32
+        type: integer
+    type: object
+    xml: 
+      name: lcDiscrepancyDetails  

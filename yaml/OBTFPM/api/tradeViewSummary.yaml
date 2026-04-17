@@ -1,0 +1,58 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  TradeViewSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "object"
+        items:
+          $ref: "#/definitions/TradeViewSummaryDTO"
+  TradeViewSummaryDTO:
+    type: "object"
+    properties:
+      customerId:
+        type: "string"
+      shortName:
+        type: "string"
+      fullName:
+        type: "string"
+      collectionImportSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array
+      collectionExportSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array	
+      tradeLoanImportSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array	
+      tradeLoanExportSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array	
+      documentryCreditImportSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array	
+      documentryCreditExportSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array	
+      guaranteeIssuanceSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array	
+      guaranteeAdviceSummary: 
+        items: 
+          $ref: "./tradeCommonSummary.yaml#/definitions/TradeCommonSummaryModel"
+        type: array

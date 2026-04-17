@@ -1,0 +1,745 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the Guarantee details. This Microservice contains API's to,
+
+1) Record the Guarantee details of a given Guarantee Issuance or Guarantee Advise Transaction.
+2) Update the Guarantee details of a given Guarantee Issuance or Guarantee Advise Transaction."
+  version: "1.0.0"
+  title: "Guarantee Service"
+host: "whf00anh:7711"
+basePath: "/guarantee-services"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "GuaranteeAPI"
+    description: "API for Guarantee's Operations"
+
+schemes:
+- "https"
+
+paths:
+  /guarantees:
+    post:
+      tags:
+        - "guaranteeService"
+      summary: "Create a new Guarantee."
+      description: "Create a new Guarantee."
+      operationId: "createGuarantee"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "guarantee"
+          in: "body"
+          description: "Request Body that contains data required for creating a new guarantee"
+          required: true
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+      responses:
+        201:
+          description: "Returns the Id of the newly created guarantee"
+          headers:
+            Location:
+              description: "URL of newly created guarantee"
+              type: "string"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+        - "guaranteeService"
+      summary: "Retrieves the list of existing guarantee."
+      description:  "Retrieves the list of existing guarantee."
+      operationId: "getGuaranteeByAppNo"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "query"
+          required: true
+          description: "Guarantee Application Number that need to be retrieved"
+          type: "string"
+        - name: "recordStat"
+          in: "query"
+          required: false
+          description: "Status"
+          type: "string"
+          default: "W"
+      responses:
+        200:
+          description: "Successful performs the operation"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /guarantees/getAllGAAppNumDetails:
+    get:
+      tags:
+      - "guaranteeService"
+      summary: "Service for getting guarantees details"
+      description: "Service for getting guarantees details"
+      operationId: "getAllGAAppNumDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "branchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "offset"
+        in: "query"
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: "limit"
+        in: "query"
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer        
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDetailsAppNumCollection"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"       
+  /guarantees/checkDuplicate:
+    get:
+      tags:
+      - "guaranteeService"
+      summary: "Service for getting guarantee details."
+      description: "Service for getting guarantee details."
+      operationId: "checkDuplicatebyContactref"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error" 
+  /guarantees/{id}:
+    get:
+      tags:
+        - "guaranteeService"
+      summary: "Retrieves the Guarantee by ID."
+      description:  "Retrieves the Guarantee by ID."
+      operationId: "getGuaranteeById"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          description: "Guarantee that need to be updated"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Returns the Guarantee based on given id."
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+    put:
+      tags:
+        - "guaranteeService"
+      summary: "Update an existing Guarantee."
+      description:  "Update an existing Guarantee."
+      operationId: "updateGuarantee"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          description: "Guarantee that need to be updated"
+          required: true
+          type: "string"
+        - name: "guaranteeDto"
+          in: "body"
+          description: "Guarantee that need to be updated"
+          required: true
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+      responses:
+        200:
+          description: "Returns updated Guarantee"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+        - "guaranteeService"
+      summary: "Update an existing Guarantee."
+      description:  "Update an existing Guarantee."
+      operationId: "updateGuaranteeFields"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          description: "Guarantee that need to be updated"
+          required: true
+          type: "string"
+        - name: "guaranteeDto"
+          in: "body"
+          description: "Guarantee that need to be updated"
+          required: true
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+      responses:
+        200:
+          description: "Returns updated Guarantee"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+        - "guaranteeService"
+      summary: "Deletes the guarantee identified by given ID."
+      description:  "Deletes the guarantee identified by given ID."
+      operationId: "deleteGuarantee"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          description: "Id of the guarantee that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /guarantees/create:
+    post:
+      tags:
+        - "guaranteeService"
+      summary: "Insert an existing Guarantee index data."
+      description:  "Insert an existing Guarantee index data."
+      operationId: "createGuaranteeIndexData"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "guarantee"
+          in: "body"
+          description: "Request Body that contains data required for creating a new guarantee"
+          required: true
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeDto"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /guarantees/final/{applicationNumber}/{actionFlag}:
+    post:
+      tags:
+        - "guaranteeService"
+      summary: "Submit Guarantee."
+      description: "Submit Guarantee."
+      operationId: "submitGuarantee"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          required: true
+          type: "string"
+        - name: "actionFlag"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: "Returns the Id of the newly created guarantee"
+          headers:
+            Location:
+              description: "URL of newly created guarantee"
+              type: "string"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+        - "guaranteeService"
+      summary: "Retrieves the list of existing main guarantee."
+      description:  "Retrieves the list of existing main guarantee."
+      operationId: "getAllMainGuarantee"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "Branch Code"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "query"
+          type: "string"
+          required: false
+      responses:
+        200:
+          description: "Successful performs the operation"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeCollection"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /guarantee-switch:
+    get:
+      tags:
+        - "guaranteeService"
+      summary: "Retrieves the Guarantee Switch Value."
+      description:  "Retrieves the Guarantee Switch value."
+      operationId: "getGuaranteeSwitchValue"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/SwiftSwitchResponseDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+    post:
+      tags:
+        - "guaranteeService"
+      summary: "Change Swift Switch Value"
+      description: "Change Swift Switch Value"
+      operationId: "changeSwiftSwitchValue"
+      parameters:
+        - name: "swiftSwitchDto"
+          in: "body"
+          required: true
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/SwiftSwitchDTO"
+      responses:
+        201:
+          description: "Success"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /guarantees/delete/{applicationNumber}/:
+    delete:
+      tags:
+        - "guaranteeService"
+      summary: "Delete GuaranteeByAppNo after Handoff in Work table."
+      description: "Delete GuaranteeByAppNo after Handoff in Work table"
+      operationId: "deleteGuaranteeByAppNo"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          type: "string"
+          required: true
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"           

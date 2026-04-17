@@ -1,0 +1,55 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfcTmDiscrepancyMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        discrepancyCode:
+          type: string
+          description: ""
+        discrepancyDescription:
+          type: string
+          description: ""
+        languageCode:
+          type: string
+          description: ""
+  TfcTmDiscrepancyMasterCollection: 
+    description: "Collection of discrepancy."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfcTmDiscrepancyMasterDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"  
+  TfcTmDiscrepancyMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfcTmDiscrepancyMasterDTO"            
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"
+  ResponseDto:
+    type: object
+  TfpmTmDiscrepancyMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfcTmDiscrepancyMasterDTO"  

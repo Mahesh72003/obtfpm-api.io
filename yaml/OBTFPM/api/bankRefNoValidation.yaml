@@ -1,0 +1,57 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  BankRefNoValidationResponseDTO:
+    type: object
+    properties:
+      duplicateRefExists:
+        type: boolean
+      duplicateRefNumber:
+        type: string
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+  PartyRefNoSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/PartyRefNoSummaryRecordDTO"
+      status:
+        type: "string"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+  PartyRefNoSummaryRecordDTO:
+    type: "object"
+    properties:
+      contractRefNo:
+       type: "string"
+      partyType:
+        type: "string"
+      bankRefNo:
+        type: "string"
+      docRecvdFlag:
+        type: "string"

@@ -1,0 +1,27 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  MultiTenorDetails: 
+    properties: 
+      MaturityDate: 
+        type: string
+      interestAmount: 
+        type: number
+      serialNo: 
+        type: string
+      startDate: 
+        type: string
+      tenor: 
+        type: string
+      tenorBasis: 
+        type: string
+      tenorDays: 
+        type: string
+    xml: 
+      name: multiTenorDetails      

@@ -1,0 +1,633 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : tfpm.maintenance
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server processsla server." 
+ version: "1.0.0"
+ title: "processsla Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "processsla"
+   description: "A Java method is a collection of statements that are grouped together to perform an operation. When you call the System.out.println() method, for example, the system actually executes several statements in order to display a message on the console."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../processsla
+
+ /processsla:
+  post:
+   tags:
+    - "processsla"
+   summary: "Adds a new processsla."
+   description: "Adds a new processsla. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "processsla" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new processsla" 
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmProcessSlaDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new processsla" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created processsla" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "processsla"
+   summary: "Get all valid processsla."
+   description:  "Get all valid processsla. This endpoints will be used to Get all valid processsla maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: branchCode
+     required: false
+     type: string
+   - in: query
+     name: branchName
+     required: false
+     type: string
+   - in: query
+     name: customerName
+     required: false
+     type: string
+   - in: query
+     name: cutOffTime
+     required: false
+     type: string
+   - in: query
+     name: priority
+     required: false
+     type: string
+   - in: query
+     name: processCode
+     required: false
+     type: string
+   - in: query
+     name: processName
+     required: false
+     type: string
+   - in: query
+     name: slaForHold
+     required: false
+     type: string
+   - in: query
+     name: tat
+     required: false
+     type: integer
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "#/definitions/TfpmTmProcessSlaCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../processsla/xxx
+#   DELETE    .../processsla/xxx
+#   GET       .../processsla/xxx
+#   GET       .../processsla/xxx?version=latestrecord
+#   GET       .../processsla/xxx?version=1
+
+ /processsla/{id}:
+  put:
+   tags:
+    - "processsla"
+   summary: "Update an existing processsla."
+   description:  "Update an existing processsla."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the processsla Maintenance"
+      required: true
+      type: "string"
+    - name: "processsla"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing processsla"
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmProcessSlaDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record processsla" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated processsla"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "processsla"
+   summary: "Retrieves the processsla by ID."
+   description:  "Retrieves the processsla by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the processsla based on given id."
+     schema:
+      $ref: "#/definitions/TfpmTmProcessSlaWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "processsla"
+   summary: "Deletes the processsla identified by given ID."
+   description:  "Deletes the processsla identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the processsla maintenance"
+      required: true
+      type: "string"
+    - name: "processsla"
+      in: "body"
+      description: Request body contain processsla and Modification no of processsla maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../processsla/xxx/approve
+
+ /processsla/{id}/approve:
+  patch:
+   tags:
+    - "processsla"
+   summary: "Authorize the processsla by given ID."
+   description:  "Authorize the processsla identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the processsla maintenance"
+      required: true
+      type: "string"
+    - name: "processsla"
+      in: "body"
+      description: Request body contain processsla and Modification no of processsla maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../processsla/xxx/close
+ /processsla/{id}/close:
+  patch:
+   tags:
+    - "processsla"
+   summary: "Close the processsla by given ID."
+   description:  "Close the processsla identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the processsla maintenance"
+      required: true
+      type: "string"
+    - name: "processsla"
+      in: "body"
+      description: Request body contain processsla and Modification no of processsla maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../processsla/xxx/reopen
+
+ /processsla/{id}/reopen:
+  patch:
+   tags:
+    - "processsla"
+   summary: "reopen the processsla by given ID."
+   description:  "reopen the processsla identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the processsla maintenance"
+      required: true
+      type: "string"
+    - name: "processsla"
+      in: "body"
+      description: Request body contain processsla and Modification no of processsla maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../processsla/xxx/unauthorized
+
+ /processsla/{id}/unauthorized:
+  get:
+   tags:
+    - "processsla"
+   summary: "Retrives the processsla by given ID."
+   description:  "Retrives the processsla identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the processsla based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmProcessSlaCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../processsla/xxx/history
+
+ /processsla/{id}/history:
+  get:
+   tags:
+    - "processsla"
+   summary: "Retrives the processsla by given ID."
+   description:  "Retrives the processsla by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the processsla based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmProcessSlaCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ TfpmTmProcessSlaDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     branchCode:
+      type: string
+      description: ""
+     branchName:
+      type: string
+      description: ""
+     customerId:
+      type: string
+      description: ""
+     customerName:
+      type: string
+      description: ""
+     cutOffTime:
+      type: string
+      description: ""
+     priority:
+      type: string
+      description: ""
+     processCode:
+      type: string
+      description: ""
+     processName:
+      type: string
+      description: ""
+     slaForHold:
+      type: string
+      description: ""
+     tat:
+      type: number
+      description: ""
+     TfpmTmProcessSlaDtlsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TfpmTmProcessSlaDtlsDTO'
+ TfpmTmProcessSlaDtlsDTO:
+  type: object
+  properties:
+     id:
+      type: string
+      description: ""
+     parallelStage:
+      type: string
+      description: ""
+     processSlaId:
+      type: string
+      description: ""
+     slaApplicable:
+      type: number
+      description: ""
+     slaMin:
+      type: number
+      description: ""
+     slaReqd:
+      type: string
+      description: ""
+     slaStd:
+      type: number
+      description: ""
+     seqOrder:
+      type: number
+      description: "" 
+     refereTime:
+      type: string
+      description: ""  
+     stageId:
+      type: string
+      description: ""
+     stageName:
+      type: string
+      description: ""
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ TfpmTmProcessSlaCollection: 
+  description: "Collection of processsla."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmProcessSlaDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ TfpmTmProcessSlaWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfpmTmProcessSlaDTO"

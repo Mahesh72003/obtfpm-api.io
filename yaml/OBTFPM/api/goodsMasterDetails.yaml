@@ -1,0 +1,65 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmGoodsMasterCollection: 
+    description: "Collection of goods."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CmcTmGoodsMasterDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  CmcTmGoodsMasterDTO:
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object  
+    properties: 
+      goodsClassification: 
+        description: ""
+        type: string
+      goodsCode: 
+        description: ""
+        type: string
+      goodsDescription: 
+        description: ""
+        type: string
+      goodsShortDescription: 
+        description: ""
+        type: string
+      allowIslamicTrade: 
+        description: ""
+        type: string
+      languageCode: 
+        description: ""
+        type: string
+    type: object
+    
+  CmcTmGoodsMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CmcTmGoodsMasterDTO"    
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"
+  ResponseDto:
+    type: object
+  TfpmTmGoodsMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmGoodsMasterDTO"         

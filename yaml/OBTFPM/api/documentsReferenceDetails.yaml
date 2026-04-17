@@ -1,0 +1,95 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DocumentReferenceCollection: 
+    description: "Collection of Documents references."
+    properties: 
+      DocumentsMasterModelList: 
+        items: 
+          $ref: "#/definitions/DocumentsReferenceModel"
+        type: array
+    type: object
+  DocumentsReferenceModel: 
+    properties: 
+      applicationRefNo: 
+        type: string
+      createdBy: 
+        type: string
+      createdDate: 
+        format: date-time
+        type: string
+      documentId: 
+        format: int64
+        type: integer
+      documentRefId: 
+        type: string
+      documentRefIds: 
+        items: 
+          type: string
+        type: array
+      entityRefNo: 
+        type: string
+      id: 
+        type: string
+      outcome: 
+        type: string
+      processId: 
+        type: string
+      recordStat: 
+        type: string
+      remarks: 
+        type: string
+      stageId: 
+        type: string
+      updatedBy: 
+        type: string
+      updatedDate: 
+        format: date-time
+        type: string
+      customerId: 
+        type: string
+      documentAcceptanceDate:
+        type: string
+        format: date-time
+      documentCatId: 
+        type: string
+      documentDescription: 
+        type: string
+      documentExpiryDate: 
+        type: string
+        format: date-time
+      documentGeneratedDate: 
+        type: string
+        format: date-time
+      documentNature: 
+        type: string
+      documentReceivedBy: 
+        type: string
+      documentTitle: 
+        type: string
+      documentTypeId: 
+        type: string
+      documentUploadedDate: 
+        type: string
+        format: date-time
+      documentReceivedDate: 
+        type: string
+        format: date-time
+      documentAuthor: 
+        type: string
+      documentAccount: 
+        type: string
+      documentContent: 
+        type: string
+      versionNo: 
+        format: int64
+        type: integer
+    type: object
+    xml: 
+      name: DocumentsReferenceModel

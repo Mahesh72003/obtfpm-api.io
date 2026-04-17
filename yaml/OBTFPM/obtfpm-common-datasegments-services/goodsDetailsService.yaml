@@ -1,0 +1,495 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "Goods Mapping REST service"
+  version: "1.0.0"
+  title: "Goods Mapping REST service"
+host: "localhost:7001"
+basePath: "/tradeFinance/goods/v1"
+tags:
+  - name: "Goods MappingServiceAPI"
+    description: "API for Goods Mapping service Operations"
+schemes:
+- "https"
+paths:
+  /goods:
+    post:
+      tags:
+        - goods
+      summary: Adds goods for a transaction.
+      description: ''
+      operationId: addGoods
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: body
+        name: body
+        description: Goods that needs to be mapped to a transaction.
+        required: true
+        schema:
+          $ref: '#/definitions/GoodDTO'
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created collateral"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+  /goods/{domainId}:
+    put:
+      tags:
+        - goods
+      summary: Modify goods for a transaction.
+      description: ''
+      operationId: modifyGoods
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: Goods that needs to be modified for a transaction.
+          required: true
+          schema:
+            $ref: '#/definitions/GoodDTO'
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+        - goods
+      summary: Update Goods for this transaction.
+      description: ''
+      operationId: updateGoods
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: Goods that needs to be updated for a transaction.
+          required: true
+          schema:
+            $ref: '#/definitions/GoodDTO'
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+        - goods
+      summary: Delete goods for a transaction.
+      description: ''
+      operationId: deleteGoods
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+        - goods
+      summary: Retrieve goods for a given transaction
+      description: ''
+      operationId: getGoodsByDomainId
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "recordStat"
+          in: "query"
+          type: "string"
+          required: false
+          default: "W"
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: '#/definitions/GoodDTO'
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /goods/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+        - "goods"
+      summary: "Submit goodsMapping."
+      description: "Submit goodsMapping."
+      operationId: "submitGoodDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the goodsMapping have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the partyDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "oldDomainId for which the partyDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the partyDetails have to be retrieved"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the partyDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /goods/validateGoods:
+    post:
+      tags:
+        - goods
+      summary: Validates goodsMapping for a transaction.
+      description: ''
+      operationId: validateGoods
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+          - name: "userId"
+            in: "header"
+            description: "User Id"
+            required: true
+            type: "string"
+          - name: "branchCode"
+            in: "header"
+            description: "branchCode"
+            required: true
+            type: "string"
+          - name: "sourceCode"
+            in: "header"
+            description: "Source"
+            required: false
+            type: "string"
+            default: "OBTFPM"
+          - name: "appId"
+            in: "header"
+            type: "string"
+            required: true
+          - name: "tenantId"
+            in: "header"
+            type: "string"
+            required: false
+          - in: body
+            name: body
+            description: GoodDTO that needs to be mapped to a transaction.
+            required: true
+            schema:
+              $ref: '#/definitions/GoodDTO'
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created parties"
+              type: "string"
+          schema:
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Malformed syntax."
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /goods/delete/{domainId}/:
+    delete:
+      tags:
+        - "goods"
+      summary: "Delete GoodsByDomainId"
+      description: "Delete GoodsByDomainId"
+      operationId: "deleteGoodsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the goods have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"       
+           
+definitions:
+  GoodModel:
+    $ref: "../api/goodsDetails.yaml#/definitions/GoodModel"
+  GoodDTO:
+    $ref: "../api/goodsDetails.yaml#/definitions/GoodDTO"
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object
+externalDocs:
+  description: Find out more about Swagger
+  url: 'http://swagger.io'

@@ -1,0 +1,100 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ AmendmentGoodDetailModel: 
+    properties: 
+      amendmentStatus: 
+        type: string
+      initialAvailableAmount: 
+        type: number
+      initialAvailableQuantity: 
+        type: number
+      initialDiscrepant: 
+        type: string
+      initialDomainType: 
+        type: string
+      initialGoodsCode: 
+        type: string
+      initialGoodsDescription: 
+        type: string
+      initialGoodsType: 
+        type: string
+      initialIssuingAuthority: 
+        type: string
+      initialLicenseCurrencyCode: 
+        type: string
+      initialLicenseEffectiveDate: 
+        type: string
+      initialLicenseExpiryDate: 
+        type: string
+      initialLicenseIssueDate: 
+        type: string
+      initialLicenseNumber: 
+        type: string
+      initialLicenseType: 
+        type: string
+      initialReceivedDescription: 
+        type: string
+      initialReferenceNumber: 
+        type: string
+      initialResponseMessage: 
+        type: string
+      initialUtilizedAmount: 
+        type: number
+      initialUtilizedQuantity: 
+        type: number
+      initialNoOfUnits:
+        type: integer
+      initialPricePerUnit:
+        type: number  
+      latestAvailableAmount: 
+        type: number
+      latestAvailableQuantity: 
+        type: number
+      latestDiscrepant: 
+        type: string
+      latestDomainType: 
+        type: string
+      latestGoodsCode: 
+        type: string
+      latestGoodsDescription: 
+        type: string
+      latestGoodsType: 
+        type: string
+      latestIssuingAuthority: 
+        type: string
+      latestLicenseCurrencyCode: 
+        type: string
+      latestLicenseEffectiveDate: 
+        type: string
+      latestLicenseExpiryDate: 
+        type: string
+      latestLicenseIssueDate: 
+        type: string
+      latestLicenseNumber: 
+        type: string
+      latestLicenseType: 
+        type: string
+      latestReceivedDescription: 
+        type: string
+      latestReferenceNumber: 
+        type: string
+      latestResponseMessage: 
+        type: string
+      latestUtilizedAmount: 
+        type: number
+      latestUtilizedQuantity: 
+        type: number
+      latestNoOfUnits:
+        type: integer
+      latestPricePerUnit:
+        type: number    
+    type: object
+    xml: 
+      name: amendmentGoodsDetailsSummary

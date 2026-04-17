@@ -1,0 +1,201 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmBoContractsCollection: 
+    description: "Collection of Contract."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfpmTmBoContractsDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  TfpmTmBoContractsDTO:
+    description: "TfpmTmBoContractsDTO."
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+     advanceByLoan:
+      type: string
+      description: ""
+     authStatus:
+      type: string
+      description: ""
+     autoLiqFlag:
+      type: string
+      description: ""
+     billAmt:
+      type: number
+      description: ""
+     billAmtLcy:
+      type: number
+      description: ""
+     billAmtLiqd:
+      type: number
+      description: ""
+     billCcy:
+      type: string
+      description: ""
+     billDueAmt:
+      type: number
+      description: ""
+     bookDate:
+      type: string
+      format: date
+      description: ""
+     branch:
+      type: string
+      description: ""
+     collateralAmtLcy:
+      type: number
+      description: ""
+     collectionRef:
+      type: string
+      description: ""
+     contractRefNo:
+      type: string
+      description: ""
+     contractStatus:
+      type: string
+      description: ""
+     counterparty:
+      type: string
+      description: ""
+     customerId:
+      type: string
+      description: ""
+     customerPartyType:
+      type: string
+      description: ""
+     docFlag:
+      type: string
+      description: ""
+     eventCode:
+      type: string
+      description: ""
+     eventSeqNo:
+      type: number
+      description: ""
+     externalRefNo:
+      type: string
+      description: ""
+     fromCalcDate:
+      type: string
+      format: date
+      description: ""
+     graceDays:
+      type: number
+      description: ""
+     internalRemarks:
+      type: string
+      description: ""
+     lcFlag:
+      type: string
+      description: ""
+     lcIssueDate:
+      type: string
+      format: date
+      description: ""
+     liquidationDate:
+      type: string
+      format: date
+      description: ""
+     loanRefNo:
+      type: string
+      description: ""
+     maturityDate:
+      type: string
+      format: date
+      description: ""
+     operation:
+      type: string
+      description: ""
+     ourlcApplicant:
+      type: string
+      description: ""
+     ourLcRef:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+     productType:
+      type: string
+      description: ""
+     source:
+      type: string
+      description: ""
+     stage:
+      type: string
+      description: ""
+     stageAsofDate:
+      type: string
+      format: date
+      description: ""
+     statusChkReqd:
+      type: string
+      description: ""
+     tenorCode:
+      type: string
+      description: ""
+     tenorDays:
+      type: number
+      description: ""
+     theirLcRef:
+      type: string
+      description: ""
+     toCalcDate:
+      type: string
+      format: date
+      description: ""
+     transitDays:
+      type: number
+      description: ""
+     txnDate:
+      type: string
+      format: date
+      description: ""
+     userDefinedStatus:
+      type: string
+      description: ""
+     userRefNo:
+      type: string
+      description: ""
+     valueDate:
+      type: string
+      format: date
+      description: ""
+     versionNo:
+      type: number
+      description: ""
+    
+  TfpmTmBoContractsWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmBoContractsDTO"     
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"
+  ResponseDto:
+    type: object
+  TfpmTmBoContractResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfpmTmBoContractsDTO"          

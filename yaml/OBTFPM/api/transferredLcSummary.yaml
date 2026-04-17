@@ -1,0 +1,54 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  TransferredLcSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/TransferredLcSummaryRecordDTO"
+  TransferredLcSummaryRecordDTO:
+    type: "object"
+    properties:
+      authStatus: 
+        type: string
+      branchCode: 
+        type: string
+      secondBeneficiary: 
+        type: string
+      contractAmt: 
+        type: number
+      contractCcy: 
+        type: string
+      contractRefNo: 
+        type: string
+      contractStatus: 
+        type: string
+      expiryDate: 
+        type: string
+      extRefNo: 
+        type: string
+      frmRef: 
+        type: string
+      issueDate: 
+        type: string
+      operationCode: 
+        type: string
+      firstBeneficiary: 
+        type: string
+      productCode: 
+        type: string
+      productType: 
+        type: string
+      substnOfDoc: 
+        type: string
+      userRefNo: 
+        type: string

@@ -1,0 +1,97 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: "1.0.0"
+paths: {}
+definitions:
+  DepositLinkageDetailsDTO: 
+    properties: 
+      depositLinkageDetails: 
+        items: 
+          $ref: "#/definitions/DepositLinkageDetailsModel"
+        type: array
+      domainId: 
+        type: string    
+    type: object
+    xml: 
+      name: DepositLinkageDetailsDTO
+  DepositLinkageDetailsModel: 
+    properties: 
+      depositBranch: 
+        type: string
+      depositCurrency: 
+        type: string      
+      depositAccount: 
+        type: string
+      depositRefNo: 
+        type: string  
+      depositAvailableAmount: 
+        type: number
+      depositMaturityDate:
+        type: string
+      domainId: 
+        type: string
+      exchangeRate: 
+        type: number
+      id: 
+        type: string
+      transactionCurrency: 
+        type: string
+      depositAvailableInTransactionCcy: 
+        type: number
+      recordStat: 
+        type: string
+      linkagePercentage: 
+        type: number
+      linkageAmountInTransactionCcy: 
+        type: number
+      versionNum: 
+        type: integer
+      depositLinkStatus:
+        type: string
+    type: object
+    xml: 
+      name: DepositLinkageDetailsModel
+  DepositLinkageDetailsResponse: 
+    properties: 
+      accountNumber:
+        type: "string"
+      branch:
+        type: "string"      
+      currency:
+        type: "string"
+      accType:
+        type: "string"
+      accountStatus:
+        type: "string"
+      accountBalance:
+        type: "string"
+      availableAmount:
+        type: "string"
+      maturityDate:
+        type: "string" 
+      status:
+        type: "string"
+    type: object
+    xml: 
+      name: DepositLinkageDetailsResponse
+  DepositLinkageDetailsResponseDTO:
+    type: "object"
+    properties:     
+      depositLinkageDetails: 
+        items: 
+          $ref: "#/definitions/DepositLinkageDetailsResponse"
+        type: array            
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"

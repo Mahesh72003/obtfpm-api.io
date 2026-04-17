@@ -1,0 +1,37 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmSystemDatesCollection: 
+    description: "Collection of systemdates."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CmcTmSystemDatesDto"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  CmcTmSystemDatesDto: 
+    properties: 
+      branchCode: 
+        maxLength: 3
+        minLength: 0
+        type: string
+      nextWorkingDay: 
+        type: string
+      prevWorkingDay: 
+        type: string
+      today: 
+        type: string
+    required: 
+      - branchCode 
+  GenericDto:
+    type: "object"                 
+  PagingDto:
+    type: "object"       

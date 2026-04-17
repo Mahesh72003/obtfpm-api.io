@@ -1,0 +1,67 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ClassCodeModel: 
+    description: "Class Code model"
+    properties: 
+      businessProcessStageId: 
+        description: businessProcessStageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      businessProductList: 
+        description: "business Product List"
+        items: 
+          $ref: "./businessProcessStage.yaml#/definitions/BusinessProductModel"
+        type: array
+      classCode: 
+        description: classCode
+        maxLength: 60
+        minLength: 0
+        type: string
+      classDesc: 
+        description: classDesc
+        maxLength: 60
+        minLength: 0
+        type: string
+      classId: 
+        description: classId
+        type: string
+      className: 
+        description: className
+        type: string
+      datasegment: 
+        description: datasegment
+        items: 
+          $ref: "./businessProcessStage.yaml#/definitions/BusinessProcessStageDsModel"
+        type: array
+      domain: 
+        description: "Domain Name"
+        maxLength: 36
+        minLength: 0
+        type: string
+      editFlag: 
+        default: false
+        description: mandatory
+        type: boolean
+      id: 
+        description: id
+        type: string
+      mandatory: 
+        default: false
+        description: mandatory
+        type: boolean
+      sequence: 
+        description: sequence
+        format: int64
+        type: integer
+    required: 
+      - processCode
+      - processDesc
+    type: object

@@ -1,0 +1,165 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DataSegmentModel: 
+    description: "data segment model"
+    properties: 
+      classCode: 
+        description: classCode
+        maxLength: 60
+        minLength: 0
+        type: string
+      dataSegmentCode: 
+        description: "data segment code name"
+        type: string
+      dataSegmentName: 
+        description: dataSegmentName
+        type: string
+      domain: 
+        description: "Domain Name"
+        maxLength: 36
+        minLength: 0
+        type: string
+      editFlag: 
+        default: false
+        description: mandatory
+        type: boolean
+      eventId: 
+        description: eventId
+        maxLength: 36
+        minLength: 0
+        type: string
+      groupCode: 
+        description: groupCode
+        maxLength: 60
+        minLength: 0
+        type: string
+      mandatory: 
+        default: false
+        description: mandatory
+        type: boolean
+      sequence: 
+        description: sequence
+        format: int64
+        type: integer
+      status: 
+        $ref: "./transactionControllerDetails.yaml#/definitions/TransactionControllerStatus"
+    required: 
+      - dataSegmentCode
+      - sequence
+      - editFlag
+    type: object      
+    
+  DataSegmentsMappingDTO: 
+    properties: 
+      dataSegments: 
+        items: 
+          $ref: "#/definitions/DataSegmentsMappingModel"
+        type: array
+    type: object
+    xml: 
+      name: DataSegmentsMappingDTO
+  DataSegmentsMappingModel: 
+    properties: 
+      dataSegmentCode: 
+        type: string
+      dataSegmentHandler: 
+        type: string
+      id: 
+        type: string
+      processCode: 
+        type: string
+      rootEntity: 
+        type: string
+    type: object
+    xml: 
+      name: DataSegmentsMappingModel    
+      
+  DataSegmentsDTO: 
+    properties: 
+      dataSegments: 
+        items: 
+          $ref: "#/definitions/DataSegmentsModel"
+        type: array
+    type: object
+    xml: 
+      name: DataSegmentsDTO
+  DataSegmentsModel: 
+    properties: 
+      dataSegmentCode: 
+        type: string
+      dataSegmentDescription: 
+        type: string
+      dataSegmentName: 
+        type: string
+      tag: 
+        type: string
+      domain: 
+        type: string
+      id:
+        type: string
+      processCode:
+        type: string
+      groupCode: 
+        type: string
+      visibleFlag: 
+        type: string
+      summaryFlag: 
+        type: string
+      sequence: 
+        type: integer        
+    type: object
+    xml: 
+      name: DataSegmentsModel
+  OverridesMappingDTO: 
+    properties: 
+      overrides: 
+        items: 
+          $ref: "#/definitions/OverridesMappingModel"
+        type: array
+    type: object
+    xml: 
+      name: OverridesMappingDTO
+  OverridesMappingModel: 
+    properties: 
+      overrideCode: 
+        type: string
+      overrideDesc: 
+        type: string
+      boOverrideCode: 
+        type: string
+      processCode: 
+        type: string
+    type: object
+    xml: 
+      name: OverridesMappingModel      
+  DataSegmentsMappingDTO: 
+    properties: 
+      dataSegments: 
+        items: 
+          $ref: "#/definitions/DataSegmentsMappingModel"
+        type: array
+    type: object
+    xml: 
+      name: DataSegmentsMappingDTO
+  DataSegmentsMappingModel: 
+    properties: 
+      dataSegmentCode: 
+        type: string
+      dataSegmentHandler: 
+        type: string
+      id: 
+        type: string
+      rootEntity: 
+        type: string
+      processCode: 
+        type: string        
+    type: object
+    xml: 
+      name: DataSegmentsMappingModel      

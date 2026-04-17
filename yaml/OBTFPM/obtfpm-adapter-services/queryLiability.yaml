@@ -1,0 +1,177 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/earmark-services"
+tags:
+- name: "Earmark Service"
+schemes:
+- "http"
+paths:
+  /service/liabilityLimitVerify:
+    get:
+      tags:
+      - "LiabilityEarmarkService"
+      summary: "Service to validate liability earmark."
+      description: "Service to validate liability earmark."
+      operationId: "validateLiabilityEarmark"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "operation"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "serviceName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "appBranchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "blockAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "customerNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "liabId"
+        in: "query"
+        required: false
+        type: integer
+      - name: "liabNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"        
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+        default: "OBTFPM"  
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: offset
+        in: query
+        required: false
+        type: integer
+      - name: limit
+        in: query
+        required: false
+        type: integer        
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/common.yaml#/definitions/LiabilityInlineResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/liabilityEarmark:
+    get:
+      tags:
+      - "LiabilityEarmarkService"
+      summary: "Service to check Liability limit details."
+      description: "Service to query Liability limit details."
+      operationId: "performLiabilityLimitSimulation"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "operation"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "serviceName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "appBranchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "blockAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "customerNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "liabId"
+        in: "query"
+        required: false
+        type: "integer"
+      - name: "liabNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/liabilitiesEarmark.yaml#/definitions/QueryLiabilitiesResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+          

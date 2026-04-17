@@ -1,0 +1,55 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ResendMessageDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      versionNumber:
+        type: integer
+      recordStat:
+        type: string
+      dcn:
+        type: "string"
+      eventSeqNo:
+        type: integer
+      contractRefNo:
+        type: "string"
+      eventCode:
+        type: "string"
+      eventDescription:
+        type: "string"
+      eventDate:
+        type: "string"
+      adviceName:
+        type: "string"
+      emailId1:
+        type: "string"
+      emailId2:
+        type: "string"
+      resendMail:
+        type: "string"
+      message:
+        type: "string"
+    xml:
+      name: "ResendMessageDetailsModel"
+  ResendMessageDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      ResendMessage:
+        type: array
+        items:
+          $ref: "#/definitions/ResendMessageDetailsModel"
+    xml:
+      name: "ResendMessageDTO"

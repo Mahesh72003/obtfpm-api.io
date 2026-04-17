@@ -1,0 +1,126 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ChargeDetails: 
+    properties: 
+      accrual: 
+        type: string
+      accrualRequired: 
+        type: string
+      amount: 
+        type: number
+      applicationNumber: 
+        type: string
+      arApFlag: 
+        type: string
+      blockNum: 
+        type: string
+      blockStatus: 
+        type: string
+      branchCode: 
+        type: string
+      chargeComp: 
+        type: string
+      chargeRatePct: 
+        type: number
+      chargeType: 
+        type: string
+      cmnAppRate: 
+        type: string
+      cmnCalcMethod: 
+        type: string
+      cmnCollPerd: 
+        type: integer
+      cmnCommissionCalBasis: 
+        type: number
+      cmnEvent: 
+        type: string
+      cmnEventDesc: 
+        type: string
+      cmnGoodDate: 
+        type: string
+      cmnParty: 
+        type: string
+      cmnPayType: 
+        type: string
+      cmnPickEventSeqNo: 
+        type: integer
+      cmnRate: 
+        type: number
+      cmnRatePercentage: 
+        type: number
+      cmnRndPer: 
+        type: integer
+      cmnStartDate: 
+        type: string
+      commissionBorneBy: 
+        type: string
+      contractReferenceNo: 
+        type: string
+      createEventSeqNo: 
+        type: integer
+      currency: 
+        type: string
+      defer: 
+        type: string
+      discAccAppl: 
+        type: string
+      eventSeqNo: 
+        type: integer
+      exchangeRate: 
+        type: number
+      externalPricingRequired: 
+        type: string
+      latestEventSeqNo: 
+        type: integer
+      liqdInd: 
+        type: string
+      liquidationStat: 
+        type: string
+      modified: 
+        type: string
+      modifiedAmount: 
+        type: number
+      modifiedRate: 
+        type: number
+      rule: 
+        type: string
+      rate:
+        type: number
+      ratePercentage:
+        type: number
+      settlementAccount: 
+        type: string
+      settlementAccountBranch: 
+        type: string
+      settlementAccountCurrency: 
+        type: string
+      tagAmount: 
+        type: number
+      tagCcy: 
+        type: string
+      waive: 
+        type: string
+      billingRequiredFlag:
+        type: string
+      appChargeAmount:
+        type: number
+      appArapFlag:
+        type: string
+      appWaiver:
+        type: string
+      appDisAccrAppl:
+        type: string
+      compDesc:
+        type: string
+      splitEnable:
+        type: string
+    type: object
+    xml: 
+      name: chargeDetails

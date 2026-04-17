@@ -1,0 +1,53 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CashCollateralResponseDetailDTO:
+    type: "object"
+    properties:
+     data:
+      type: "array"
+      items:
+       $ref: "#/definitions/CashCollateralResponseDetailModel"
+    xml:
+      name: "CashCollateralResponseDetailDTO"   
+  CashCollateralResponseDetailModel:
+    type: "object"
+    properties:
+      customerNo:
+        type: "string"
+      lcCollateralPct:
+        type: "number"
+      taxGroup:
+        type: "string"
+      customerCategory:
+        type: "string"
+      chargeGroup:
+        type: "string"
+      arApTracking:
+        type: "string"
+      recordStat:
+        type: "string"
+      authStat:
+        type: "string"
+      modNo:
+        type: "integer"
+      makerId:
+        type: "string"
+      makerDtStamp:
+        type: "string"
+      checkerId:
+        type: "string"
+      checkerDtStamp:
+        type: "string"
+      onceAuth:
+        type: "string"
+      revenueSharingPct:
+        type: "number"
+    xml:
+      name: "CashCollateralResponseDetailModel"

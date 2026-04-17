@@ -1,0 +1,558 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/letterofcredit-services"
+tags:
+- name: "LetterOfCreditWeb"
+schemes:
+- "http"
+paths:
+  /web/letterofcredit-services/v1/:
+    post:
+      tags:
+      - "LetterOfCreditWeb"
+      summary: "Service for saving Letter Of Credit details."
+      description: "Service for saving Letter Of Credit details."
+      operationId: "saveLetterOfCreditDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:  
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "#/definitions/LetterOfCreditDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: true
+      responses:
+        201:
+          description: "Returns the Id of the newly created bidding"
+          headers:
+            Location:
+              description: "URL of newly created bidding"
+              type: "string"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /web/letterofcredit-services/v1/{id}:
+    get:
+      tags:
+      - "LetterOfCreditWeb"
+      summary: "Service for getting Letter of Credit details."
+      description: "Service for getting Letter of Credit details."
+      operationId: "getLetterOfCreditDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: true
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/LetterOfCreditDetailsDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"  
+    put:
+      tags:
+      - "LetterOfCreditWeb"
+      summary: "Service for updating mutliple sub resources of Letter Of Credit details."
+      description: "Service for updating mutliple sub resources of Letter Of Credit details."
+      operationId: "modifyLetterOfCreditDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "#/definitions/LetterOfCreditDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: true
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "LetterOfCreditWeb"
+      summary: "Service for updating mutliple sub resources of Letter Of Credit Details  ."
+      description: "Service for updating mutliple sub resources of Letter Of Credit Details  ."
+      operationId: "updateLetterOfCreditDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/LetterOfCreditDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: true
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Deletes the Letter of Credit details identified by given ID."
+      description:  "Deletes the Letter of Credit details identified by given ID."
+      operationId: "deleteLetterOfCreditDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "id"
+          in: "path"
+          description: "Id of the Letter of Credit details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+definitions:
+  InlineResponse:
+    type: "object"
+    description: "Response of the newly created resource"
+    properties:
+      message:
+       type: "string"
+  PaymentDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      parentId:
+        type: "string"
+      percentage:
+        type: "number"
+      currency:
+        type: "string"
+      amount:
+        type: "number"
+      tenor:
+        type: "integer"
+        format: "int32"
+      paymentType:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "string"
+      tenorBasis:
+        type: "string"
+    xml:
+      name: "PaymentDetails"
+  LetterOfCreditDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      applicationNumber:
+        type: "string"
+      branchCode:
+        type: "string"
+      amount:
+        type: "number"
+      applicableRule:
+        type: "string"
+      applicationCategoryCode:
+        type: "string"
+      applicationDate:
+        type: "string"
+      processCode:
+        type: "string"
+      applicationSource:
+        type: "string"
+      submissionMode:
+        type: "string"
+      counterpartyReferenceNumber:
+        type: "string"
+      formOfDocumentaryCredit:
+        type: "string"
+      documentaryCreditNumber:
+        type: "string"
+      maximumCreditCurrency:
+        type: "string"
+      documentaryCreditAmount:
+        type: "number"
+      appSubmittedVia:
+        type: "string"
+      branchName:
+        type: "string"
+      contractRefNo:
+        type: "string"
+      currencyCode:
+        type: "string"
+      counterpartyId:
+        type: "string"
+      counterpartyName:
+        type: "string"
+      counterpartyType:
+        type: "string"
+      effectiveDate:
+        type: "string"
+      expiryDate:
+        type: "string"
+      confirmationExpiryDate:
+        type: "string"
+      expiryEvent:
+        type: "string"
+      externalSource:
+        type: "string"
+      extSrcRefNo:
+        type: "string"
+      outstandingAmount:
+        type: "number"
+      issueDate:
+        type: "string"
+      languageCode:
+        type: "string"
+      media:
+        type: "string"
+      postDate:
+        type: "string"
+      chargeClaimDate:
+        type: "string"
+      chargeClaimAmount:
+        type: "number"
+      chargeClaimCCY:
+        type: "string" 
+      chargesFromBEN:
+        type: "string"
+      chargesFromISB:
+        type: "string"
+      amendmentChargePayableBy:
+        type: "string"
+      charegsNarrative:
+        type: "string"        
+      chargeClaimAccountInst:
+        type: "string"        
+      priority:
+        type: "string"
+      processType:
+        type: "string"
+      productCode:
+        type: "string"
+      productDesc:
+        type: "string"
+      productType:
+        type: "string"
+      remarks:
+        type: "string"
+      stage:
+        type: "string"
+      swiftMessageType:
+        type: "string"
+      taskId:
+        type: "string"
+      txnSourceBranchCode:
+        type: "string"
+      userRefNo:
+        type: "string"
+      makerId:
+        type: "string"
+      amountBlockExceptionRemarks:
+        type: "string"
+      additionalAmountCovered:
+        type: "string"
+      versionNumber:
+        type: "integer"
+        format: "int32"
+        xml:
+          name: "versionNo"
+      templateName:
+        type: "string"
+      incoTerms:
+        type: "string"
+      incoTermsDesc:
+        type: "string"
+      tenor:
+        type: "string"
+      portOfLoading:
+        type: "string"
+      draweeType:
+        type: "string"
+      payDetails:
+        type: "string"
+      paymentDetails:
+        type: "array"
+        items:
+          $ref: "#/definitions/PaymentDetailsModel"
+      draweeDetails:
+        type: "array"
+        items:
+          $ref: "#/definitions/DraweeDetailsModel"
+      lcType:
+        type: "string"
+      referenceToPreAdvice:
+        type: "string"
+      lcApplicableRule:
+        type: "string"
+      positiveTolerance:
+        type: "number"
+      negativeTolerance:
+        type: "number"
+      revolvingDetails:
+        $ref: "../api/revolvingDetails.yaml#/definitions/RevolvingDetailsModel"        
+        type: "object"
+      baseCurrency:
+        type: "string"
+      confirmationInstruction:
+        type: "string"
+      extendConfirmation:
+        type: "string"
+      drawee:
+        type: "string"
+      partialShipment:
+        type: "string"
+      preadvice:
+        type: "string"
+      placeOfTakingCharge:
+        type: "string"
+      additionalCondition:
+        type: "string"
+      applicantBank:
+        type: "string"
+      latestDateOfShipment:
+        type: "string"
+      placeOfExpiry:
+        type: "string"
+      periodOfPresentation:
+        type: "number"
+      partialConfirmationAllowed:
+        type: "string"
+      confirmationPercentage:
+        type: "number"
+      confirmationAmount:
+        type: "number"
+      portOfDischarge:
+        type: "string"
+      reimbursingBank:
+        type: "string"
+      shipmentPeriod:
+        type: "string"
+      advisingBank:
+        type: "string"
+      registrationReference:
+        type: "string"
+      previewOfIlcMessage:
+        type: "string"
+      ilcLanguage:
+        type: "string"
+      availableBy:
+        type: "string"
+      availableWith:
+        type: "string"
+      documentRequired:
+        type: "string"
+      amountInBaseCCY:
+        type: "string"
+      transShipment:
+        type: "string"
+      placeOfFinalDestination:
+        type: "string"
+      instructionsToBank:
+        type: "string"
+      adviseThroughBank:
+        type: "string" 
+      maximumCreditAmount:
+        type: "number"
+      docRequired:
+        type: "string" 
+      tolerence:
+        type: "string" 
+      lcPurpose:
+        type: "string" 
+      channel:
+        type: "string" 
+      country:
+        type: "string" 
+      licenseNumber:
+        type: "string" 
+      issuingBank:
+        type: "string" 
+      percCreditAmountTolerance:
+        type: "string" 
+      documentConditions:
+        type: "string" 
+      swiftGoodsDesc:
+        type: "string" 
+      incomingMessageFromLC:
+        type: "string" 
+      recordStat:
+        type: "string"
+      periodOfPresentationFrequency:
+        type: "string"
+      specialPayCondForBeneficiary:
+        type: "string"
+      specialPayCondForReceivingBank:
+        type: "string"
+      isPricingDetailDefaulted:
+        type: "string"
+      isDraftMessageGenerated:
+        type: "string"
+      receivedFromApplicantBank:
+        type: "string"
+      maximumCreditCurrencyCode:
+        type: "string"
+      draftsAt: 
+        type: "string"
+      adviceConfirmation:
+        type: "string"
+      beneficiaryConsent:
+        type: "string"
+      amendmentNumber:
+        type: "integer"
+      financialAmendment:
+        type: "string"
+      internalAmend:
+        type: "string"
+      txnBranchBIC:
+        type: "string"
+      operationCode:              
+        type: "string"
+      senderReferenceNo:
+        type: "string" 
+      ruleNarrative:
+        type: "string"
+      formOfDocumentaryCreditDetails:
+        type: "string"    
+      backToBackLc:
+        type: "string"
+      exportLcRef:
+        type: "string"
+      exportLcCcy:
+        type: "string"
+      exportLcAvlAmt:
+        type: "number"
+      exportLcExpDate:
+        type: "string" 
+      exportLcShipDate:
+        type: "string" 
+      exportLcApplicant:
+        type: "string"  
+    xml:
+      name: "LetterOfCreditDetailsModel"
+  DraweeDetailsModel:
+     type: object
+     properties:
+      id:
+        type: "string"
+      parentId:
+        type: "string"
+      drawee:
+        type: "string"
+      draweeName:
+        type: "string"
+      draweeAddress1:
+        type: "string"
+      draweeAddress2:
+        type: "string"
+      draweeAddress3:
+        type: "string"
+      draweeAddress4:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "string"
+    
+  LetterOfCreditDetailsDTO:
+    type: "object"
+    properties:
+      importlc:
+        $ref: "#/definitions/LetterOfCreditDetailsModel"
+    xml:
+      name: "LetterOfCreditDetailsDTO"

@@ -1,0 +1,103 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: "Widget rest API"
+  title: "Widget API"
+  version: ""
+paths: {}
+definitions:
+ DsWidgetDTO:
+  type: object
+  allOf:
+  - type: object
+    properties:
+     dataSegmentCode:
+      type: string
+      description: ""
+     widgetModel:
+      $ref: "#/definitions/WidgetDTO"
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ WidgetDTO:
+   type: object
+   properties:
+    widget:
+      type: array
+      items:
+       $ref: "#/definitions/WidgetModel"
+ WidgetModel:
+   type: object
+   properties:
+    rmId:
+      type: string
+    customerId:
+      type: string
+    customerName:
+      type: string
+    widgetName:
+      type: string
+    pinned:
+      type: string
+    id:
+      type: string
+    recordStat:
+      type: string
+    

@@ -1,0 +1,188 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+swagger: "2.0"
+info:
+  description: "This service provides the SINGLE POINT OF ENTRY to the external systems for consuming Trade Finance API's."
+  version: "1.0.0"
+  title: "OBTFPM Gateway Service"
+host: "localhost:7001"
+tags:
+  - name: "Extracted Application Details Service"
+    description: "This is a service for Application Details Extracted using NLP."
+schemes:
+- "http"
+
+paths:
+  /extractedDetails:
+    post:
+      tags:
+      - "extractedApplicationDetails"
+      summary: "API to gateway interface of OBTFPM mid-office"
+      description: ""
+      operationId: "saveExtractedDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/nlp.yaml#/definitions/NlpInput"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/gateway.yaml#/definitions/gatewayOutput"
+        405:
+          description: "Invalid input"
+  /extractedDetails/{applicationNumber}:
+    get: 
+      description: "Service for getting Customer Clarification details for an application number"
+      operationId: getExtractedDetailsByApplicationNumber
+      parameters: 
+        - 
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: source
+          in: header
+          name: source
+          required: false
+          type: string
+        - 
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema:
+            $ref: "../api/nlp.yaml#/definitions/ExtractedDataResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting customer Clarification details for an application number"
+      tags: 
+        - "extractedApplicationDetails"
+  /nlpProcessing:
+    post:
+      tags:
+      - "extractedApplicationDetails"
+      summary: "API to gateway interface of OBTFPM mid-office"
+      description: ""
+      operationId: "nlpProcessing"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/nlp.yaml#/definitions/NLPProcessingRequest"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/nlp.yaml#/definitions/NLPProcessingResponse"
+        405:
+          description: "Invalid input"

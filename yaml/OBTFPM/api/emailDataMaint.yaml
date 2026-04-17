@@ -1,0 +1,113 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  EmailDataMaint: 
+    properties: 
+      advisingBankId: 
+        type: string
+      advisingBankName: 
+        type: string
+      amount: 
+        type: number
+      applicantBankId: 
+        type: string
+      applicantBankName: 
+        type: string
+      applicantId: 
+        type: string
+      applicantName: 
+        type: string
+      applicationBrn: 
+        type: string
+      applicationNum: 
+        type: string
+      applicationStatus: 
+        type: string
+      beneficiaryId: 
+        type: string
+      beneficiaryName: 
+        type: string
+      categoryId: 
+        type: string
+      currency: 
+        type: string
+      custNotifyCCAddress: 
+        type: string
+      custNotifyTOAddress: 
+        type: string
+      domainId: 
+        type: string
+      effectiveDate: 
+        type: string
+      expiryDate: 
+        type: string
+      guaranteeType: 
+        type: string
+      issueDate: 
+        type: string
+      issuingBankId: 
+        type: string
+      issuingBankName: 
+        type: string
+      processcode: 
+        type: string
+      processname: 
+        type: string
+      productCode: 
+        type: string
+      stageId: 
+        type: string
+    required: 
+      - applicationNum
+      - applicationBrn
+      - processcode
+      - stageId
+      - amount
+      - currency
+    type: object 
+    
+  AckMailNotify: 
+    properties: 
+      action: 
+        type: string
+      applicationNum: 
+        type: string
+      branchCode: 
+        type: string
+      ccList: 
+        type: string
+      operation: 
+        type: string
+      processCode: 
+        type: string
+      stageId: 
+        type: string
+      toList: 
+        type: string
+      user: 
+        type: string
+    required: 
+      - applicationNum
+      - processCode
+      - branchCode
+      - action
+      - stageId
+      - operation
+    type: object    
+    
+  mailResponse:
+     type: "object"
+     properties:
+      status:
+         type: "string"
+  MailNotificationDetailsModel:
+     type: "object"
+     properties:
+      status:
+         type: "string"    

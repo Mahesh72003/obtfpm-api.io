@@ -1,0 +1,148 @@
+swagger: "2.0"
+info:
+  description: "This service maintains overrides details of a transaction."
+  version: "1.0.0"
+  title: "overrides Details Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/overrides/v1"
+tags:
+  - name: "overrideDetails"
+    description: "This service maintains overrides details of a transaction."
+schemes:
+- "http"
+paths: 
+  /overrides:
+    get:
+      summary: "Retrieve override Details for a given processcode"
+      tags: 
+        - override    
+      description: ""
+      operationId: getOverridesByProcessCode
+      parameters:
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          name: sourceCode
+          in: header
+          description: Source
+          required: false
+          type: string
+          default: "OBTFPM"
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: query
+          name: processCode
+          required: true
+          type: string         
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "../api/dataSegmentDetails.yaml#/definitions/OverridesMappingDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+  /overrides/{processCode}/{applicationNumber}/{dataSegmentCode}:
+    post:
+      summary: "Retrieve override Details for a given transaction"
+      tags: 
+        - override    
+      description: ""
+      operationId: getBoOverrides
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          name: sourceCode
+          in: header
+          description: Source
+          required: false
+          type: string
+          default: "OBTFPM"
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: path
+          name: processCode
+          required: true
+          type: string
+        - 
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          in: path
+          name: dataSegmentCode
+          required: true
+          type: string          
+        - 
+          in: body
+          name: body
+          required: true
+          schema:
+            $ref: "../api/common.yaml#/definitions/WarningCodeDetails"
+                    
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+definitions: 
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object            

@@ -1,0 +1,58 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "CustomerDispatch"
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "CustomerDispatch"
+schemes:
+- "http"
+paths:
+  /service/customerdispatch:
+    get:
+      tags:
+      - "CustomerDispatch"
+      summary: "Service to fetch Customer Dispatch details."
+      description: "Service to fetch Customer Dispatch details."
+      operationId: "getCustomerDispatchDetails"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+        default: "OBTFPM"  
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"      
+      responses:
+        200:
+          description: "Success"
+          schema:           
+            $ref: "#/definitions/CustomerQueryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

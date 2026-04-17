@@ -1,0 +1,53 @@
+swagger: '2.0'
+basePath: /api/1.0
+info:
+  description: ''
+  title: ''
+  version: ''
+paths: {}
+definitions:
+  AmendmentTracerDetailModel:
+    properties:
+      amendmentStatus:
+        type: string
+      tracerType:
+        type: string        
+      initialFrequency:
+        type: integer
+      initialMedium:
+        type: string
+      initialNextDate:
+        type: string
+      initialNumberOfTracers:
+        type: integer
+      initialPreviousDate:
+        type: string
+      initialReceiverPartyType:
+        type: string
+      initialRequired:
+        type: string
+      initialStartDate:
+        type: string
+      initialStartDay:
+        type: integer
+      latestFrequency:
+        type: integer
+      latestMedium:
+        type: string
+      latestNextDate:
+        type: string
+      latestNumberOfTracers:
+        type: integer
+      latestPreviousDate:
+        type: string
+      latestReceiverPartyType:
+        type: string
+      latestRequired:
+        type: string
+      latestStartDate:
+        type: string
+      latestStartDay:
+        type: integer
+    type: object
+    xml:
+      name: amendmentTracerDetailsSummary

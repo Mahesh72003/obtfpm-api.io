@@ -1,0 +1,106 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  PreShipmentCreditLinkageModel:
+    type: "object"
+    required:
+    - "laonAccountNumber"
+    properties:
+      laonAccountNumber:
+        type: "string"  
+      currency:
+        type: "string"  
+      id:
+        type: string
+      domainId:
+        type: string
+      versionNum:
+        type: integer
+      recordStat:
+        type: string 
+      outstandingAmt:
+        type: "number"         
+    xml:
+      name: "PreShipmentCreditLinkageModel"
+  PreShipmentCreditLinkageDTO:
+    type: "object"
+    properties:     
+      domainId:
+        type: "string"
+      preShipmentCreditLinkageDetails:
+        type: array
+        items:
+          $ref: "#/definitions/PreShipmentCreditLinkageModel"
+    xml:
+      name: "PreShipmentCreditLinkageDTO"  
+  SettledLoanDetailsModel:
+    type: "object"
+    required:
+    - "laonAccountNumber"
+    properties:
+      laonAccountNumber:
+        type: "string"
+      seqNumber:
+        type: integer
+      currency:
+        type: "string"  
+      id:
+        type: string
+      domainId:
+        type: string
+      versionNum:
+        type: integer
+      recordStat:
+        type: string 
+      outstandingAmt:
+        type: "number" 
+      settledAmount:
+        type: "number"
+      event:
+        type: string 
+    xml:
+      name: "SettledLoanDetailsModel"
+  SettledLoanDetailsDTO:
+    type: "object"
+    properties:     
+      domainId:
+        type: "string"
+      settledLoanDetails:
+        type: array
+        items:
+          $ref: "#/definitions/SettledLoanDetailsModel"
+    xml:
+      name: "SettledLoanDetailsDTO"  
+  PreShipCreditLinkageSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "PRe Shipment credit linkage List"
+        type: "array"
+        items:
+          $ref: "#/definitions/PreShipCreditLinkageSummaryRecordDTO"
+  PreShipCreditLinkageSummaryRecordDTO:
+    type: "object"
+    properties:
+      recordNo:
+        type: "string"
+      customerId:
+        type: "string"
+      loanAccountNumber:
+        type: "string"
+      outstandingAmount:
+        type: "string"
+      currency:
+        type: "string"
+      authStat:
+        type: "string"
+      contractStatus:
+        type: "string"
+      autoLiquidation:
+        type: "string"

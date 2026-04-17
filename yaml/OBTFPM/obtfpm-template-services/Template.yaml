@@ -1,0 +1,521 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : obtfpm
+#  **
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  **
+#  **
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  **
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :
+#  Changed By         :
+#  Change Description :
+#  Change On          :
+#  Search String      :
+#
+#  -------------------------------------------------------------------------------------------------------
+
+
+swagger: "2.0"
+info:
+ description: "This service is used to create / update templates.
+
+Exposes API's to,
+
+1) Create a template.
+2) Update a template.
+3) View a template"
+ version: "1.0.0"
+ title: "obtfpmtemplateservices Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "obtfpmtemplateservices"
+   description: "This service is used to maintain templates of OBTFPM. This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM.This service is used to maintain templates of OBTFPM."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../obtfpmtemplateservices
+
+ /obtfpmtemplateservices:
+  post:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Adds a new obtfpmtemplateservices."
+   description: "Adds a new obtfpmtemplateservices. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "obtfpmtemplateservices"
+      in: "body"
+      description: "Request Body that contains data required for creating a new obtfpmtemplateservices"
+      required: true
+      schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TfcTmTemplateMasterDTO"
+    - name: "bindingResult"
+      in: "body"
+      description: "Request Body that contains data required for creating a new obtfpmtemplateservices"
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201:
+     description: "Returns message of succes or failure "
+     headers:
+      Location:
+       description: "URL of newly created obtfpmtemplateservices"
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Get all valid obtfpmtemplateservices."
+   description:  "Get all valid obtfpmtemplateservices. This endpoints will be used to Get all valid obtfpmtemplateservices maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: name
+     required: false
+     type: string
+   - in: query
+     name: type
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers:
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TfcTmTemplateMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../obtfpmtemplateservices/xxx
+#   DELETE    .../obtfpmtemplateservices/xxx
+#   GET       .../obtfpmtemplateservices/xxx
+#   GET       .../obtfpmtemplateservices/xxx?version=latestrecord
+#   GET       .../obtfpmtemplateservices/xxx?version=1
+
+ /obtfpmtemplateservices/{id}:
+  put:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Update an existing obtfpmtemplateservices."
+   description:  "Update an existing obtfpmtemplateservices."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the obtfpmtemplateservices Maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpmtemplateservices"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing obtfpmtemplateservices"
+      required: true
+      schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TfcTmTemplateMasterDTO"
+    - name: "bindingResult"
+      in: "body"
+      description: "Request Body that contains data required for modify an existing record obtfpmtemplateservices"
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated obtfpmtemplateservices"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Retrieves the obtfpmtemplateservices by ID."
+   description:  "Retrieves the obtfpmtemplateservices by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the obtfpmtemplateservices based on given id."
+     schema:
+      $ref: "../api/templateMaster.yaml#/definitions/TfcTmTemplateMasterWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Deletes the obtfpmtemplateservices identified by given ID."
+   description:  "Deletes the obtfpmtemplateservices identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpmtemplateservices maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpmtemplateservices"
+      in: "body"
+      description: Request body contain obtfpmtemplateservices and Modification no of obtfpmtemplateservices maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../obtfpmtemplateservices/xxx/approve
+
+ /obtfpmtemplateservices/{id}/approve:
+  patch:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Authorize the obtfpmtemplateservices by given ID."
+   description:  "Authorize the obtfpmtemplateservices identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpmtemplateservices maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpmtemplateservices"
+      in: "body"
+      description: Request body contain obtfpmtemplateservices and Modification no of obtfpmtemplateservices maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../obtfpmtemplateservices/xxx/close
+ /obtfpmtemplateservices/{id}/close:
+  patch:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Close the obtfpmtemplateservices by given ID."
+   description:  "Close the obtfpmtemplateservices identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpmtemplateservices maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpmtemplateservices"
+      in: "body"
+      description: Request body contain obtfpmtemplateservices and Modification no of obtfpmtemplateservices maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../obtfpmtemplateservices/xxx/reopen
+
+ /obtfpmtemplateservices/{id}/reopen:
+  patch:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "reopen the obtfpmtemplateservices by given ID."
+   description:  "reopen the obtfpmtemplateservices identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpmtemplateservices maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpmtemplateservices"
+      in: "body"
+      description: Request body contain obtfpmtemplateservices and Modification no of obtfpmtemplateservices maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../obtfpmtemplateservices/xxx/unauthorized
+
+ /obtfpmtemplateservices/{id}/unauthorized:
+  get:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Retrives the obtfpmtemplateservices by given ID."
+   description:  "Retrives the obtfpmtemplateservices identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the obtfpmtemplateservices based on given id."
+     schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TfcTmTemplateMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../obtfpmtemplateservices/xxx/history
+
+ /obtfpmtemplateservices/{id}/history:
+  get:
+   tags:
+    - "obtfpmtemplateservices"
+   summary: "Retrives the obtfpmtemplateservices by given ID."
+   description:  "Retrives the obtfpmtemplateservices by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the obtfpmtemplateservices based on given id."
+     schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TfcTmTemplateMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+ /obtfpmtemplateservices/applyTemplate:
+    post:
+      tags:
+      - "obtfpmtemplateservices"
+      summary: "API to template service of OBTFPM mid-office"
+      description: ""
+      operationId: "post"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/templateMaster.yaml#/definitions/input"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/templateMaster.yaml#/definitions/output"
+        405:
+          description: "Invalid input"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ PagingDto:
+  type: object
+ ResponseDtoWrapper:
+  type: object

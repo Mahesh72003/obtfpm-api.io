@@ -1,0 +1,87 @@
+swagger: '2.0'
+info:
+  description: You can find out more about Swagger at [swagger.io](http://swagger.io) and about data types at [Swagger Data Types](https://swagger.io/docs/specification/data-models/data-types/)
+  version: 1.0.0
+  title: Alerts Services
+host: 10.184.157.121:9000
+basePath: /obtfpm-alert-services
+tags:
+- name: AlertdefinitionAggregateWeb
+  description: API for data segment crud operations for UI
+- name: AlertdefinitionAggregateService
+  description: API for data segment crud operations for Services
+schemes:
+- http
+paths:
+  /web/v1/alertgenerator/send:
+    post:
+      consumes:
+      - application/json
+      - application/xml
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - AlertGeneratorWeb
+      summary: Adds a new datasegment details.
+      description: Adds a new datasegment details.
+      operationId: send
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "Application Id"
+        type: "string"
+        required: true
+      - name: eventDetailsModel
+        in: body
+        description: Request Body that contains data required for creating a new datasegment
+        required: true
+        schema:
+         $ref: '#/definitions/EventDetailsModel'
+      responses:
+        201:
+          description: Returns the Id of the newly created datasegment
+          headers:
+            Location:
+              description: URL of newly created datasegment
+              type: string
+          schema:
+            $ref: '#/definitions/ResponseDtoWrapper'              
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error                         
+definitions:
+  EventDetailsModel:
+    description: EventDetailsModel
+    type: object
+    properties:
+      alertCategory:
+        description: alertCategory
+        type: string
+      eventCode:
+        description: eventCode
+        type: string
+      data:
+        description: data
+        type: string
+    required:
+        - alertCategory
+        - eventCode
+        - data

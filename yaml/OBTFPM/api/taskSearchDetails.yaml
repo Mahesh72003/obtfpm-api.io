@@ -1,0 +1,89 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TaskSearchDto: 
+    properties: 
+      amountCondition: 
+        $ref: "#/definitions/NumCondition"
+      branchCodeCondition: 
+        $ref: "#/definitions/STRCondition"
+      ccycondition: 
+        $ref: "#/definitions/STRCondition"
+      contractTypeCond: 
+        $ref: "#/definitions/STRCondition"
+      customerCondition: 
+        $ref: "#/definitions/STRCondition"
+      initByCondition: 
+        $ref: "#/definitions/STRCondition"
+      initDateCondition: 
+        $ref: "#/definitions/DtCondition"
+      pcodeCondition: 
+        $ref: "#/definitions/STRCondition"
+      priority: 
+        $ref: "#/definitions/STRCondition"
+      processRefNo: 
+        $ref: "#/definitions/STRCondition"
+      productCodeCondition: 
+        $ref: "#/definitions/STRCondition"
+      stgCondition: 
+        $ref: "#/definitions/STRCondition"
+      taskStatus: 
+        items: 
+          type: string
+        type: array
+      userId: 
+        type: string
+    type: object
+    xml: 
+      name: TaskSearchDto
+  TaskSearchResult: 
+    allOf: 
+      - 
+        $ref: "#/definitions/ResourceSupport"
+      - 
+        properties: 
+          TaskListResponse: 
+            items: 
+              $ref: "#/definitions/TaskListResDto"
+            type: array
+          status: 
+            description: status
+            type: string
+        type: object
+    description: "StageQueue Response"
+  ResourceSupport:
+    type: object     
+    
+  NumCondition: 
+    properties: 
+      operantList: 
+        items: 
+          $ref: number
+        type: array
+      operator: 
+        type: string
+    type: object
+    
+  STRCondition: 
+    properties: 
+      operantList: 
+        items: 
+          type: string
+        type: array
+      operator: 
+        type: string
+    type: object 
+    
+  DtCondition: 
+    properties: 
+      initDate: 
+        type: string
+      operator: 
+        type: string
+    type: object            

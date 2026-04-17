@@ -1,0 +1,333 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CommonGroupMessageDetailsDTO:
+    properties: 
+      commonGroupMessageDetails: 
+        $ref: "#/definitions/CommonGroupMessageDetailsModel"
+    type: object
+    xml: 
+      name: CommonGroupMessageDetailsDTO
+  CommonGroupMessageDetailsModel: 
+    properties: 
+     id:
+        type: string
+     customerId: 
+        type: string
+     referenceNumber: 
+        type: string
+     branchDate: 
+        type: string
+     swiftMessageType: 
+        type: string
+     transactionReferenceNumber: 
+        type: string
+     relatedReferenceNumber: 
+        type: string
+     versionNumber: 
+        format: int32
+        type: integer
+     recordStat:
+        type: string
+     makerId:
+        type: string
+     makerDate:
+        type: string
+     narrative: 
+        type: string
+     submissionMode: 
+        type: string
+     priority: 
+        type: string
+     branchCode: 
+        type: string
+     applicationDate: 
+        type: string
+     customerName:
+        type: string
+     hostCode: 
+        type: string
+     countryCode: 
+        type: string
+     commonGroupMessageTagDetails: 
+          $ref: "#/definitions/CommonGroupMessageTagDetailsModel"
+    type: object
+    xml: 
+      name: CommonGroupMessageDetailsModel
+  CommonGroupMessageDetailsModelDTO:
+    type: "array"
+    items:
+      $ref: "#/definitions/CommonGroupMessageDetailsModel"    
+  CommonGroupMessageAppNumCollection:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/CommonGroupMessageDetailsModel"
+      paging:
+        $ref: "#/definitions/PagingDto"    
+        
+   
+
+  
+  CommonGroupMessageTagDetailsDTO:
+    properties: 
+      commonGroupMessageDetails: 
+        $ref: "#/definitions/CommonGroupMessageTagDetailsModel"
+    type: object
+    xml: 
+      name: CommonGroupMessageTagDetailsDTO
+  CommonGroupMessageTagDetailsModel: 
+    properties: 
+     id:
+        type: string
+     domainId:
+        type: string
+     referenceNumber: 
+        type: string
+     tag20: 
+        type: string
+     tag21: 
+        type: string
+     tag25: 
+        type: string
+     tag32Date: 
+        type: string
+     tag32ccy: 
+        type: string
+     tag32Amount: 
+        type: number
+        format: double
+     tag32Opt:
+        type: string
+     tag52PartyId:
+        type: string
+     tag52BicOrNa:
+        type: string
+     tag52Bic:
+        type: string
+     tag52Name:
+        type: string
+     tag52Address1:
+        type: string
+     tag52Address2:
+        type: string
+     tag52Address3:
+        type: string
+     tag52Opt: 
+        type: string
+     tag71bLine1: 
+        type: string
+     tag71bLine2: 
+        type: string
+     tag71bLine3: 
+        type: string
+     tag71bLine4: 
+        type: string
+     tag71bLine5: 
+        type: string
+     tag71bLine6: 
+        type: string
+     tag72Line1: 
+        type: string
+     tag72Line2: 
+        type: string
+     tag72Line3: 
+        type: string
+     tag72Line4: 
+        type: string
+     tag72Line5: 
+        type: string
+     tag72Line6:
+        type: string
+     tag57PartyId: 
+        type: string
+     tag57BicOrLocOrNa:
+        type: string
+     tag57Opt: 
+        type: string 
+     tag57Bic:
+        type: string
+     tag57Name:
+        type: string
+     tag57Address1:
+        type: string
+     tag57Address2:
+        type: string
+     tag57Address3:
+        type: string        
+     tag11MtNo:
+        format: int32
+        type: integer
+     tag11Date:
+        type: string
+     tag11SessionNo: 
+        format: int32
+        type: integer
+     tag11Isn: 
+        format: int32
+        type: integer
+     tag11Opt: 
+        type: string
+     tag75Line1: 
+        type: string
+     tag75Line2: 
+        type: string
+     tag75Line3: 
+        type: string
+     tag75Line4: 
+        type: string
+     tag75Line5:
+        type: string
+     tag75Line6:
+        type: string
+     tag77aNarrative:
+        type: string
+     tag79Narrative: 
+        type: string
+     tag76Line1: 
+        type: string
+     tag76Line2: 
+        type: string
+     tag76Line3: 
+        type: string
+     tag76Line4: 
+        type: string
+     tag76Line5: 
+        type: string
+     tag76Line6: 
+        type: string
+     tag77eText1: 
+        type: string
+     tag77eText2: 
+        type: string
+     tagCopy: 
+        type: string
+     tag12SubMsgType: 
+        format: int32
+        type: integer
+     templateId: 
+        type: string
+     tag23H:
+        type: string
+     tag45dText1: 
+        type: string
+     tag45dText2:
+        type: string
+     tag45dText3: 
+        type: string  
+     tag79Narrative2: 
+        type: string
+     tag79Narrative3:
+        type: string
+     tag79Narrative4: 
+        type: string
+     tag79Narrative5:
+        type: string        
+    type: object
+    xml: 
+      name: CommonGroupMessageTagDetailsModel       
+      
+
+
+
+      
+  CommonGroupMessageTransactionDetailsDTO:
+    properties: 
+      commonGroupMessageDetails: 
+        $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+    type: object
+    xml: 
+      name: CommonGroupMessageTransactionDetailsDTO
+  CommonGroupMessageTransactionDetailsModel: 
+    properties: 
+     id:
+        type: string
+     domainId:
+        type: string
+     customerId: 
+        type: string
+     referenceNumber: 
+        type: string
+     branchDate: 
+        type: string
+     swiftMessageType: 
+        type: string
+     transactionReferenceNumber: 
+        type: string
+     relatedReferenceNumber: 
+        type: string
+     versionNumber: 
+        format: int32
+        type: integer
+     recordStat:
+        type: string
+     makerId:
+        type: string
+     makerDate:
+        type: string
+     narrative: 
+        type: string
+     narrative1: 
+        type: string
+     narrative2: 
+        type: string
+     narrative3: 
+        type: string
+     narrative4: 
+        type: string
+     narrative5: 
+        type: string
+     submissionMode: 
+        type: string
+     priority: 
+        type: string
+     branchCode: 
+        type: string
+     hostCode: 
+        type: string
+     countryCode: 
+        type: string
+     applicationDate: 
+        type: string
+     customerName:
+        type: string
+     partyType: 
+        type: string
+     swiftAddress:
+        type: string
+     isRMACompliant: 
+        type: string
+     commonGroupMessageTagDetails: 
+          $ref: "#/definitions/CommonGroupMessageTagDetailsModel"       
+    type: object
+    xml: 
+      name: CommonGroupMessageTransactionDetailsModel 
+  CommonGroupMsgRefNoResponseDTO: 
+    properties:
+     customerId: 
+        type: string
+     referenceNumber: 
+        type: string
+     warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+     errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"      
+    type: object
+    xml: 
+      name: CommonGroupMsgRefNoResponseDTO                  
+  PagingDto:
+    type: "object"    

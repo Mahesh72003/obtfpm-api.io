@@ -1,0 +1,313 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+swagger: "2.0"
+info:
+  description: "This service provides the SINGLE POINT OF ENTRY to the external systems for consuming Trade Finance API's.
+
+This Microservice contains API's to, 
+
+1) Create a Import LC Issuance transaction 
+2) Create a Guarantee Issuance Transaction"
+  version: "1.0.0"
+  title: "OBTFPM Gateway Service"
+host: "localhost:7001"
+tags:
+  - name: "OBTFPM Gateway Service"
+    description: "This is the gateway service of OBTFPM."
+schemes:
+- "http"
+
+paths:
+  /:
+    post:
+      tags:
+      - "gateway"
+      summary: "API to gateway interface of OBTFPM mid-office"
+      description: ""
+      operationId: "post"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/gateway.yaml#/definitions/gatewayInput"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/gateway.yaml#/definitions/gatewayOutput"
+        405:
+          description: "Invalid input"
+  /customerClarification:
+    post:
+      tags:
+      - "gateway"
+      summary: "API to gateway interface of OBTFPM mid-office"
+      description: ""
+      operationId: "postCommunicationResponse"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "source"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/externalcommunication.yaml#/definitions/GatewayConversationDetails"
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+  /customerClarification/applicationNumber/{applicationNumber}: 
+    get: 
+      description: "Service for getting Customer Clarification details for an application number"
+      operationId: getCustomerClarificationByApplicationNumber
+      parameters: 
+        - 
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: source
+          in: header
+          name: source
+          required: false
+          type: string
+        - 
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema:
+            $ref: "../api/externalcommunication.yaml#/definitions/ClarificationDetails"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting customer Clarification details for an application number"
+      tags: 
+        - gateway
+ 
+  /customerClarification/customerId/{customerId}: 
+    get: 
+      description: "Service for getting Customer Clarification details for an customer id"
+      operationId: getCustomerClarificationByCustomerId
+      parameters: 
+        - 
+          in: path
+          name: customerId
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: source
+          in: header
+          name: source
+          required: false
+          type: string
+        - 
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ApplicationDetailsDetailsList"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Customer Clarification details for an customer id"
+      tags: 
+        - gateway
+  /nlp/process:
+    post:
+      description: "Service for processing NLP Processed Document Request"
+      operationId: "processNLPRequest"
+      parameters:
+        - description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - description: source
+          in: header
+          name: source
+          required: false
+          type: string
+        - description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - description: nlpInput
+          name: body
+          in: body
+          required: false
+          schema:
+            $ref: "../api/nlp.yaml#/definitions/NlpInput"
+      produces:
+        - application/json
+        - application/xml
+      responses:
+        200:
+          description: Success
+          schema:
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Service for getting Customer Clarification details for an customer id"
+      tags:
+        - gateway

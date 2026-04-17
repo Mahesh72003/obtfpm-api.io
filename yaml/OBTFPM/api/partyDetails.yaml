@@ -1,0 +1,183 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  PartyDetails: 
+    properties: 
+      accountNo: 
+        type: string
+      address1: 
+        type: string
+      address2: 
+        type: string
+      address3: 
+        type: string
+      address4: 
+        type: string
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      city: 
+        type: string
+      country: 
+        type: string
+      custRefNo: 
+        type: string
+      key: 
+        type: object
+      kycCheckStatus: 
+        type: string
+      kycValidTill: 
+        type: string
+      kycVerifiedOn: 
+        type: string
+      language: 
+        type: string
+      mediumAddress: 
+        type: string
+      mediumType: 
+        type: string
+      partyId: 
+        type: string
+      partyName: 
+        type: string
+      partyType: 
+        type: string
+      swiftCode: 
+        type: string
+      zipCode: 
+        type: string
+    type: object
+  PartyLimits: 
+    properties: 
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      contributionAmount: 
+        type: number
+      contributionPct: 
+        type: string
+      creditExceptionApproved: 
+        type: string
+      creditRemarks: 
+        type: string
+      earmarkingReference: 
+        type: string
+      earmarkingRequired: 
+        type: string
+      earmarkingResponse: 
+        type: string
+      facilityId: 
+        format: int32
+        type: integer
+      key: 
+        type: object
+      liabId: 
+        format: int32
+        type: integer
+      liabilityNo: 
+        type: string
+      limitAmount: 
+        type: number
+      limitAvlAmount: 
+        type: number
+      limitAvlCheckStatus: 
+        type: string
+      limitCcy: 
+        type: string
+      lineCode: 
+        type: string
+      lineDescription: 
+        type: string
+      lineSerial: 
+        format: int32
+        type: integer
+      linkageRefNo: 
+        type: string
+      linkageType: 
+        type: string
+      partyId: 
+        type: string
+      status: 
+        type: string
+      verify: 
+        type: string
+    type: object
+    xml: 
+      name: partyLimit          
+    
+  Party: 
+    properties: 
+      partyId: 
+        type: string
+    type: object       
+    
+  PartyModel:
+    type: object
+    properties:
+      partyType:
+        type: string
+      partyId:
+        type: string
+      partyName:
+        type: string
+      addressLine1:
+        type: string
+      addressLine2:
+        type: string
+      addressLine3:
+        type: string
+      addressLine4:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      zipCode:
+        type: string
+      swiftCode:
+        type: string
+      customerReferenceNumber:
+        type: string
+      customerType:
+        type: string
+      versionNum:
+        type: integer
+      id:
+        type: string
+      domainType:
+        type: string
+      recordStat:
+        type: string
+      mediumType:
+        type: string
+      mediumAddress:
+        type: string
+      accountNo:
+        type: string
+      isPartyBlacklisted:
+        type: string
+    xml:
+      name: Party
+  PartyDTO:
+    type: object
+    required:
+      - domainId
+    properties:
+      domainId:
+        type: string
+      branchCode:
+        type: string
+      parties:
+        type: array
+        items:
+          $ref: '#/definitions/PartyModel'
+    xml:
+      name: PartyDTO    

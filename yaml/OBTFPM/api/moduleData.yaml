@@ -1,0 +1,56 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  moduleData: 
+    properties: 
+      KYCCheckStatus: 
+        type: string
+      LegalApprovalRequired: 
+        type: string
+      LimitEarmarkStatus: 
+        type: string
+      SightBill: 
+        type: string
+      amount: 
+        type: number
+      autoLiquidate: 
+        type: string
+      branchName: 
+        type: string
+      contractRefNo: 
+        type: string
+      currency: 
+        type: string
+      customerId: 
+        type: string
+      customerName: 
+        type: string
+      discrepantFlag: 
+        type: string
+      documentDiscrepancy: 
+        type: string
+      duplicateDocumentFlag: 
+        type: string
+      isDraftConfirmationRequired: 
+        type: string
+      isPreAdviceRequired: 
+        type: string
+      isReimbClaimAvl: 
+        type: string
+      lcCancelFlag: 
+        type: string
+      limitTrackingRequired: 
+        type: string
+      otherRefNo: 
+        type: string
+      outstandingAmount: 
+        type: number
+      taskPrioirty: 
+        type: string
+    type: object

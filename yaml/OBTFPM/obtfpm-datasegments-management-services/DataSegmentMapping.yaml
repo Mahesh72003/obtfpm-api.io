@@ -1,0 +1,174 @@
+definitions: 
+  InlineResponse: 
+    description: "Response of the newly created resource"
+    properties: 
+      message: 
+        type: string
+    type: object
+externalDocs: 
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"
+host: "localhost:7001"
+info: 
+  description: "This is a service that maintains verification details of a transaction."
+  title: "Data Segment Configuration Services"
+  version: "1.0.0"
+paths: 
+  /datasegments-maintenance-services/datasegmentmapping: 
+    get: 
+      description: ""
+      operationId: getMappingByDataSegmentCode
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          name: sourceCode
+          in: header
+          description: Source
+          required: false
+          type: string
+          default: "OBTFPM"
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: query
+          name: dataSegmentCode
+          required: false
+          type: string
+        - 
+          in: query
+          name: processCode
+          required: true
+          type: string          
+          
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "../api/dataSegmentDetails.yaml#/definitions/DataSegmentsMappingDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve verification Details for a given transaction"
+      tags: 
+        - DataSegment
+  /datasegments-maintenance-services/datasegmentmaintenance: 
+    get: 
+      description: ""
+      operationId: getDataSegments
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          name: sourceCode
+          in: header
+          description: Source
+          required: false
+          type: string
+          default: "OBTFPM"
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: query
+          name: processCode
+          required: true
+          type: string             
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "../api/dataSegmentDetails.yaml#/definitions/DataSegmentsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve verification Details for a given transaction"
+      tags: 
+        - DataSegment
+  /swift-stage-update:
+    get:
+      tags:
+        - "DataSegment"
+      summary: "Updates stage of Guarantees for Swift"
+      description:  "Updates stage of Guarantees for Swift"
+      operationId: "updateSwiftStage"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          type: "string"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"         
+      responses:
+        201:
+          description: "Success"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"      
+        
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    description: "This service will be used to get the static maintenance of the data segment code against the data segment handler. The API comprises of a get method which will be used to get the relevant data segment handler by providing the data segment code as a path parameter. "
+    name: DataSegment

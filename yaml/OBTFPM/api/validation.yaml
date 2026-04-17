@@ -1,0 +1,57 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ValidationModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      functionId:
+        type: "string"
+      ruleValidation:
+        type: "string"
+      factKey:
+        type: "string"
+      ruleParameters:
+        type: "string"
+      ruleDescription:
+        type: "string"
+      ruleVersion:
+        type: "integer"
+      validationOrder:
+        type: "integer"
+      type:
+        type: "string"
+      classMethodName:
+        type: "string"
+      onFail:
+        type: "string"
+      regularExpression:
+        type: "string"
+      errorCode:
+        type: "string"
+      errorArgs:
+        type: "string"
+      endpointUrl:
+        type: "string"
+      endpointAppId:
+        type: "string"
+    xml:
+      name: "ValidationModel"
+  ValidationModelDTO:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/ValidationModel"
+      paging:
+        $ref: "#/definitions/PagingDto"
+    xml:
+      name: "ValidationModelDTO"

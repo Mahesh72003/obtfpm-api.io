@@ -1,0 +1,59 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DrawingPreferencesDTO: 
+    properties: 
+      branchCode: 
+        type: string
+      domainId: 
+        type: string
+      drawingPreferenceDetails: 
+        $ref: "#/definitions/DrawingPreferencesModel"
+    required: 
+      - domainId
+    type: object
+  DrawingPreferencesModel: 
+    properties: 
+      ccyMismatch: 
+        type: string
+      creditLine: 
+        type: string
+      domainId: 
+        type: string
+      exchangeRate: 
+        type: number
+      fxLinkageAvailable: 
+        type: string
+      fxReferenceNumber: 
+        type: string
+      id: 
+        type: string
+      liquidationContract: 
+        type: string
+      loanAmount: 
+        type: number
+      loanAmountRequired: 
+        type: number
+      loanCcy: 
+        type: string
+      loanMaturityDate: 
+        type: string
+      loanProductCode: 
+        type: string
+      loanValueDate: 
+        type: string
+      rateType: 
+        type: string
+      recordStat: 
+        type: string
+      tenor: 
+        type: string
+    type: object
+    xml: 
+      name: drawingPreferences      

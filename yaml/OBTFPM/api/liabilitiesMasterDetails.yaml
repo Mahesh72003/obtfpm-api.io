@@ -1,0 +1,49 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmLiabilitiesMasterCollection: 
+    description: "Collection of Liabilities."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CmcTmLiabilitiesMasterDTO"
+        type: array
+    type: object
+  CmcTmLiabilitiesMasterDTO: 
+    properties: 
+     customerNo:
+      type: string
+      description: ""    
+     defaultLiab:
+      type: string     
+     overallLimit:
+      type: number
+      description: ""
+     utilAmount:
+      type: number
+      description: ""
+     blockAmount:
+      type: number
+      description: "" 
+     liabId:
+      type: number            
+     liabNo:
+      type: string
+      description: ""
+     liabCurrency:
+      type: string
+      description: ""
+     availabilityFlag:
+      type: string
+      description: ""   
+     liabExpiryDate:
+      type: string
+      format: date
+      description: ""      
+    type: object

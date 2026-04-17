@@ -1,0 +1,47 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ShippingGuaranteeLinkageModel:
+    type: object
+    properties:
+      id:
+        type: string
+      domainType:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      shippingGuaranteeReference:
+        type: string
+      transportDocumentDate:
+        type: string
+      transportDocumentRef:
+        type: string  
+      shippingGuaranteeAmount: 
+        type: number      
+      shippingGuaranteeCcy:
+        type: string    
+    xml:
+      name: ShippingGuaranteeLinkageModel
+  ShippingGuaranteeLinkageDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      branchCode:
+        type: string
+      shippingGuaranteeLinkage:
+        type: array
+        items:
+          $ref: '#/definitions/ShippingGuaranteeLinkageModel'
+    xml:
+      name: ShippingGuaranteeLinkageDTO
+      
+     

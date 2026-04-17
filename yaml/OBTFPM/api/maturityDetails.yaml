@@ -1,0 +1,76 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  MaturityDetailsModel: 
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string" 
+      acceptanceFromDate: 
+        type: string
+      acceptanceToDate: 
+        type: string
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      interestAmount: 
+        type: number
+      interestCcy: 
+        type: string
+      interestFromDate: 
+        type: string
+      interestRate: 
+        type: number
+      interestToDate: 
+        type: string
+      maturityDate: 
+        type: string
+      startDate: 
+        type: string
+      tenorBasis: 
+        type: string
+      tenorDays: 
+        type: string
+      transitDays: 
+        format: int32
+        type: integer
+      recordStat: 
+        type: string
+      versionNum: 
+        format: int32
+        type: integer
+      otherBankChargeCCY1:
+        type: string
+      otherBankChargeAmount1:
+        type: number
+      otherBankChargeAmount2:
+        type: number
+      otherBankChargeCCY2:
+        type: string
+      otherBankChargeAmount3:
+        type: number
+      otherBankChargeCCY3:
+       type: string
+      valueDate:
+       type: string
+      debitValueDate:
+       type: string
+      creditValueDate:
+       type: string
+      otherBankChargeDesc1:
+       type: string
+      otherBankChargeDesc2:
+       type: string 
+      otherBankChargeDesc3:
+       type: string 
+    type: object
+    xml: 
+      name: MaturityDetailsModel

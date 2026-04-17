@@ -1,0 +1,385 @@
+#----------------------------- OFSS-COPYRIGHT-BEGIN ----------------------------- 
+#
+#  This source is part of the Oracle Banking Corporate Lending Process Management.
+#  Copyright  2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+# ------------------------------- OFSS-COPYRIGHT-END -----------------------------
+#
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : businessoverrides.yaml
+#  **
+#  ** Module     : 
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+swagger: '2.0'
+info:
+  description: You can find out more about Swagger at [swagger.io](http://swagger.io) and about data types at [Swagger Data Types](https://swagger.io/docs/specification/data-models/data-types/)
+  version: 1.0.0
+  title: Application Transaction Service
+host: 10.184.157.121:9000
+basePath: /businessoverrides-services
+tags:
+- name: ApplicationTransaction
+  description: API for Loan application Stage submit and application submit
+schemes:
+- http
+paths:
+  /web/v1/businessoverrides:
+    post:
+      consumes:
+      - application/json
+      - application/xml
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - BusinessOverrides
+      summary: Based on the application Number, posts the override available for the application number in a particular stage and particular datasegment
+      description: Based on the application Number, posts the override available for the application number in a particular stage and particular datasegment
+      operationId: saveBusinessOverrides
+      parameters:
+      - name: businessOverridesModel
+        in: body
+        description: Request Body that contains data required for posting override record
+        required: true
+        schema:
+          $ref: '#/definitions/BusinessOverridesModel'
+      responses:
+        201:
+          description: Returns the Id of the Override Log Record
+          headers:
+            Location:
+              description: URL of newly created Override Log Record
+              type: string
+          schema:
+            $ref: '#/definitions/ResponseDtoWrapper'
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error
+  /web/v1/businessoverrides/{referenceNumber}:         
+    get:
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - BusinessOverrides
+      summary: Get the override record for the given appication number
+      description: Get the override record for the given appication number
+      operationId: getBusinessOverrides
+      parameters:
+      - name: referenceNumber
+        in: path
+        description: Application number for which application data needs to be fetched
+        required: true
+        type: string
+      - name: eventCode
+        in: query
+        description: Stage Code for which the overrides needs to be filtered
+        required: false
+        type: string
+      - name: status
+        in: query
+        description: status for which the overrides needs to be filtered
+        required: false
+        type: string
+      responses:
+        200:
+          description: Returns Override Record for the application number
+          schema:
+            $ref: '#/definitions/BusinessOverridesCollectionModel'
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error
+  /web/v1/businessoverrides/{referenceNumber}/authquery:         
+    get:
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - BusinessOverrides
+      summary: Get the override record for the given appication number
+      description: Get the override record for the given appication number
+      operationId: getAuthQuery
+      parameters:
+      - name: referenceNumber
+        in: path
+        description: Application number for which application data needs to be fetched
+        required: true
+        type: string
+      responses:
+        200:
+          description: Returns Override Record for the application number
+          schema:
+            $ref: '#/definitions/BusinessOverridesCollectionModel'
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error
+  /web/v1/businessoverrides/{id}:
+    put:
+      consumes:
+      - application/json
+      - application/xml
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - BusinessOverrides
+      summary: Based on the overrideId, modifies the Override Log Record.
+      description: Based on the overrideId, modifies the Override Log Record.
+      operationId: updateBusinessOverrides
+      parameters:
+      - name: id
+        in: path
+        description: Id for which application data needs to be updated
+        required: true
+        type: string
+      - name: businessOverridesModel
+        in: body
+        description: Request Body that contains data required for modifying Override Record.
+        required: true
+        schema:
+          $ref: '#/definitions/BusinessOverridesModel'
+      responses:
+        201:
+          description: Returns the Id of the stage movement
+          schema:
+           $ref: '#/definitions/ResponseDtoWrapper'
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error
+  /web/v1/businessoverrides/{referenceNumber}/accept:
+    put:
+      consumes:
+      - application/json
+      - application/xml
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - BusinessOverrides
+      summary: Based on the overrideId, modifies the Override Log Record.
+      description: Based on the overrideId, modifies the Override Log Record.
+      operationId: acceptBusinessOverrideCodes
+      parameters:
+      - name: referenceNumber
+        in: path
+        description: referenceNumber for which application data needs to be updated
+        required: true
+        type: string
+      - name: businessOverridesCollectionModel
+        in: body
+        description: Request Body that contains data required for modifying Override Record.
+        required: true
+        schema:
+          $ref: '#/definitions/BusinessOverridesCollectionModel'
+      responses:
+        201:
+          description: Returns the Id of the stage movement
+          schema:
+           $ref: '#/definitions/ResponseDtoWrapper'
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error
+  /web/v1/businessoverrides/{referenceNumber}/approve:
+    patch:
+      consumes:
+      - application/json
+      - application/xml
+      produces:
+      - application/json
+      - application/xml
+      tags:
+      - BusinessOverrides
+      summary: Based on the overrideId, modifies the Override Log Record.
+      description: Based on the overrideId, modifies the Override Log Record.
+      operationId: authorizeBusinessOverrides
+      parameters:
+      - name: referenceNumber
+        in: path
+        description: referenceNumber for which application data needs to be updated
+        required: true
+        type: string
+      - name: businessOverridesCollectionModel
+        in: body
+        description: Request Body that contains data required for modifying Override Record.
+        required: true
+        schema:
+          $ref: '#/definitions/BusinessOverridesCollectionModel'
+      responses:
+        201:
+          description: Returns the Id of the stage movement
+          schema:
+           $ref: '#/definitions/ResponseDtoWrapper'
+        400:
+          description: Malformed syntax.
+        401:
+          description: Request does not have sufficient credentials.
+        403:
+          description: Request is not authorized.
+        405:
+          description: Invalid input
+        500:
+          description: Internal error
+definitions:
+  BusinessOverridesModel:
+    description: BusinessOverride model
+    type: object
+    required:
+    - datasegmentCode
+    properties:
+      id:
+        description: Id of the Remarks
+        type: string
+      referenceNumber:
+        description: Application Number
+        type: string
+      eventCode:
+        description: Data segment id
+        type: string
+      datasegmentCode:
+        description: Data segment Code
+        type: string
+      datasegmentName:
+        description: Data segment Name
+        type: string
+      makerId:
+        description: Maker Id
+        type: string
+      makerDateStamp:
+        description: Maker Date Stamp
+        type: string
+      microserviceName:
+        description: Micro Service name
+        type: string
+      domain:
+        description: Domain
+        type: string
+      txnbrnch:
+        description: Transaction Branch
+        type: string
+      version:
+        description: Version
+        type: integer
+      overrideCodes: 
+        description: Override Codes
+        type: array
+        items: 
+         $ref: '#/definitions/BusinessOverrideCodesModel'
+  BusinessOverrideCodesModel:
+    description: BusinessOverrideCodesModel
+    type: object
+    properties:
+      id:
+        description: Id of the Remarks
+        type: string
+      overrideLogId:
+        description: OverrideLogId
+        type: string
+      overrideMessage:
+        description: Override Message
+        type: string
+      overrideStatus:
+        description: Override Status
+        type: string
+      overrideCode:
+        description: Override Code
+        type: string
+      datasegmentCode:
+        description: Data segment Code
+        type: string
+      overrideAuthLevelsReqd:
+        description: Override Authorization Levels Required
+        type: number
+      currentAuthLevel:
+        description: currentAuthLevel
+        type: number
+      overrideCodesAuth: 
+        description: Override Codes Authorization Model
+        type: array
+        items: 
+         $ref: '#/definitions/BusinessOverrideCodesAuthModel'
+  BusinessOverrideCodesAuthModel:
+    description: BusinessOverrideCodesAuthModel
+    type: object
+    properties:
+      id:
+        description: Id of the Remarks
+        type: string  
+      overrideCodesId:
+        description: Override Codes Id
+        type: string  
+      checkerDtStamp:
+        description: Checker Date Stamp
+        type: string  
+      checkerId:
+        description: Checker Id
+        type: string  
+      checkerRemarks:
+        description: Checker Remarks
+        type: string  
+  BusinessOverridesCollectionModel:
+    description: BusinessOverridesCollectionModel
+    type: object
+    properties:
+      data: 
+        description: BusinessOverridesCollectionModel
+        type: array
+        items: 
+         $ref: '#/definitions/BusinessOverridesModel'
+      

@@ -1,0 +1,109 @@
+#  This source is part of the Oracle Banking.
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to providing the list of customers which are replicated from the back-office system."
+  version: "1.0.0"
+  title: "OBTFPMAssigneeCustomers"
+host: "ofss220206:8080"
+basePath: "/api/1.0"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "OBTFPMAssigneeCustomers"
+    description: "API for OBTFPMAssigneeCustomers"
+
+schemes:
+- "https"
+
+paths:
+  /AssigneeCustomers:
+    get:
+      tags:
+      - "OBTFPMAssigneeCustomers"
+      summary: ""
+      description: "REST URI for getting all the customers"
+      operationId: "getAllAssigneeCustomer"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: offset
+        in: query
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: limit
+        in: query
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer
+      - name: "appId"
+        in: "header"
+        description: "app Id"
+        required: true
+        type: "string"
+      - name: "thirdPtyId"
+        in: "query"
+        type: "string"
+        required: false
+      - name: "thirdptyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "addressLine1"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "addressLine2"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "addressLine3"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "addressLine4"
+        in: "query"
+        required: false
+        type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/assigneeCustomers.yaml#/definitions/AssigneeCustomersCollection"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

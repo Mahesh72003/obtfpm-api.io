@@ -1,0 +1,127 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ CustomerInstructionDetailsDTO:
+    properties:
+      customerInstructionDetails:
+        items:
+          $ref: "#/definitions/CustomerInstructionDetailsModel"
+        type: array
+      domainId:
+        type: string
+    required:
+      - domainId
+    type: object
+ CustomerInstructionDetailsModel:
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      instruction:
+        type: string
+      instructionType:
+        type: string
+      instructionCode:
+        type: string
+      instructionStartDate:
+        type: string
+      instructionExpiryDate:
+        type: string
+      recordStat:
+        type: string
+      customerInstructionKey:
+        type: string  
+      versionNumber:
+        type: integer
+      serialNumber:
+        type: integer
+    type: object
+ CustomerInstructionDetailsResponse:
+    type: object
+    properties:
+      status:
+        type: string
+      remarks:
+        type: string
+ StandardInstrMasterDTO:
+    type: object
+    properties:
+     customerId:
+      type: string
+      description: ""
+     customerName:
+      type: string
+      description: ""
+     moduleCode:
+      type: string
+      description: ""
+     moduleDesc:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+     productDesc:
+      type: string
+      description: ""
+     productType:
+      type: string
+      description: ""
+     productTypeDesc:
+      type: string
+      description: ""
+     underLc:
+      type: string
+      description: ""
+     StandardInstrDetDTO:
+      type: array
+      items:
+       $ref: '#/definitions/StandardInstrDetDTO'
+     warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+     errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+ StandardInstrDetDTO:
+  type: object
+  properties:
+     custInstrMasterId:
+      type: string
+      description: ""
+     id:
+      type: string
+      description: ""
+     instDesc:
+      type: string
+      description: ""
+     instExpiryDate:
+      type: string
+      format: date
+      description: ""
+     instStartDate:
+      type: string
+      format: date
+      description: ""
+     instType:
+      type: string
+      description: ""
+ StandardInstructionsResponseDTO: 
+  description: "Collection of custinstr."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/StandardInstrMasterDTO"

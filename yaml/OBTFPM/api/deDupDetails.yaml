@@ -1,0 +1,33 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DedupModel:
+    type: "object"
+    properties:
+      id:
+       type: string
+      entityId:
+        type: string
+      entityName:
+        type: string
+      processCode:
+        type: string
+      applicationNumber:
+        type: string
+      contractReferenceNumber:
+        type: string
+      amendNumber:
+        type: integer
+      status:
+        type: string
+      ruleName:
+        type: string
+      
+    xml:
+      name: "DedupModel"

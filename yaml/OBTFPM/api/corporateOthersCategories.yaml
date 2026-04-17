@@ -1,0 +1,28 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateOthersCategoriesModel: 
+    type: "object"
+    properties: 
+      otherImpcolCategory: 
+        items: 
+          $ref: "./otherImpcolCategory.yaml#/definitions/OtherImpcolCategoryModel"
+        type: array	
+      otherExpcolCategory: 
+        items: 
+          $ref: "./otherExpcolCategory.yaml#/definitions/OtherExpcolCategoryModel"
+        type: array	
+      otherExpnfnCategory: 
+        items: 
+          $ref: "./otherExpnfnCategory.yaml#/definitions/OtherExpnfnCategoryModel"
+        type: array	
+      otherImpcncaCategory: 
+        items: 
+          $ref: "./otherImpcncaCategory.yaml#/definitions/OtherImpcncaCategoryModel"
+        type: array	

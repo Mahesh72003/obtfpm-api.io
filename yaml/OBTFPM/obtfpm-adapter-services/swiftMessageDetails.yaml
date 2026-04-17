@@ -1,0 +1,132 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  MessagesCountDto:
+    type: "object"
+    properties:
+      messagesCounts:
+        type: "array"
+        items:
+            $ref: "#/definitions/MessagesCountModel"
+  MessagesCountModel:
+    type: "object"
+    properties:
+      msgStatus:
+        type: "string"
+      msgsCount:
+        type: "integer"
+  SwiftMessageDetailsModel: 
+    properties: 
+      accountWithBank: 
+        type: string
+      additionalAmount: 
+        type: string
+      additionalAmountCcy: 
+        type: string
+      branchCode: 
+        type: string
+      chargeToBeAdded: 
+        type: string
+      chargeToBeAddedCcy: 
+        type: string
+      chargesToBeDeducted: 
+        type: string
+      chargesToBeDeductedCcy: 
+        type: string
+      contractReferenceNo: 
+        type: string
+      discrepancies: 
+        type: string
+      issuingBank: 
+        type: string
+      messageBody: 
+        type: string
+      presentingBankReferenceNo: 
+        type: string
+      principalAmount: 
+        type: string
+      principalAmountCcy: 
+        type: string
+      processCode: 
+        type: string
+      senderToReceiver: 
+        type: string
+      submissionMode: 
+        type: string
+      totalAmountToBePaid: 
+        type: string
+      totalAmountToBePaidCcy: 
+        type: string
+    type: object
+    xml: 
+      name: SwiftMessageDetailsModel  
+  CoreSwiftAddressDTO:
+    type: array
+    items:
+       $ref: '#/definitions/CoreSwiftAddressDTO'
+    required:
+     - sourceBranchCode
+     - branchLcy
+     - branchName
+     - hostCode
+     - branchCode      
+  DcnResponseList:
+    type: "object"
+    properties:
+      messages:
+        type: "array"
+        items:
+          type: string   
+  DcnResponse:
+     type: "object"
+     properties:
+      message: 
+         type: "string"     
+  PopulateDcnResponse:
+     type: "object"
+     properties:
+      status: 
+         type: "string"
+  RequestMessage:
+     type: "object"
+     properties:
+      message: 
+         type: "string"  
+  SwiftGetAllResponseDTO:
+    type: "object"
+    properties:
+      messages:
+        type: "array"
+        items:
+            $ref: "#/definitions/SwiftResponseDTO"
+           
+  SwiftResponseDTO:
+    type: "object"
+    properties:
+      branch:
+        type: "string"
+      dcn:
+        type: "string"
+      recordNo:
+        type: "string"
+      swiftMsgType:
+        type: "string"
+      referenceNo:
+        type: "string"
+      message:
+        type: "string"
+      processStatus:
+        type: "string"
+      messageStatus:
+        type: "string"
+      receiver:
+        type: "string"
+      valueDate:
+        type: "string"
+        

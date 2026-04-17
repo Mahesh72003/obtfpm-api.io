@@ -1,0 +1,139 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ResendMessageMasterModel: 
+    description: "Resend Message Master Model"
+    properties:
+      id: 
+        type: string
+      applicationNumber:
+        type: string
+      versionNum:
+        type: integer
+      customerNo: 
+        type: string 
+      customerName:
+        type: string
+      branchCode:
+        type: string
+      module:
+        type: string    
+      productType: 
+        type: string
+      contractRefNo:
+        type: string
+      eventCode:
+        type: string
+      eventDescription:
+        type: string
+      eventDate:
+        type: string
+      applicationDate:
+        type: string
+      makerId:
+        type: string
+      makerDtStamp:
+        type: string
+      checkerId:
+        type: string 
+      checkerDtStamp:
+        type: string
+      recordStat:
+        type: string
+      authStat:
+        type: string
+      onceAuth:
+        type: string 
+      modNo:
+        type: integer
+      resendMessageDetails: 
+        items: 
+          $ref: "./resendMessageDetails.yaml#/definitions/ResendMessageDetailsModel"
+        type: array
+      priceMappingDetails: 
+        $ref: "./pricingDetails.yaml#/definitions/PricingDetailDTO"
+        type: object
+    xml:
+      name: ResendMessageMasterModel      
+      
+  ResendMessageMasterDTO:
+    type: "object"
+    properties:
+      ResendMessageMasterModel:
+        type: "array"
+        items:
+            $ref: "#/definitions/ResendMessageMasterModel"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"  
+    xml:
+      name: "ResendMessageMasterDTO"  
+  
+  ResendMailMessageModel: 
+    allOf: 
+      - 
+        $ref: "#/definitions/GenericDto"
+      - 
+        properties: 
+          applicationNumber: 
+            description: applicationNumber
+            maxLength: 16
+            minLength: 0
+            type: string
+          customerNo: 
+            description: customerNo
+            maxLength: 60
+            minLength: 0
+            type: string
+          customerName: 
+            description: customerName
+            maxLength: 16
+            minLength: 0
+            type: string
+          contractRefNo: 
+            description: contractRefNo
+            type: string
+          ResendMessageMasterModel: 
+            description: "ResendMessageMasterModel entries"
+            items: 
+              $ref: "#/definitions/ResendMessageMasterModel"
+            type: array
+        required: 
+          - customerNo
+          - customerName
+          - contractRefNo
+          - applicationNumber
+        type: object
+    description: "Resend Message model"
+    type: object       
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object" 
+
+  ResendMessageCollection: 
+    description: "Collection of Resend Message."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/ResendMailMessageModel"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object

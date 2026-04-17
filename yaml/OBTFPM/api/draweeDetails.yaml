@@ -1,0 +1,41 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DraweeDetailsDTO:
+    type: "object"
+    properties:
+      draweeDetails:
+        type: "array"
+        items:
+            $ref: "#/definitions/DraweeDetailsModel"
+    xml:
+      name: "DraweeDetailsDTO"      
+  DraweeDetailsModel:
+     type: object
+     properties:
+      id:
+        type: "string"
+      parentId:
+        type: "string"
+      drawee:
+        type: "string"
+      draweeName:
+        type: "string"
+      draweeAddress1:
+        type: "string"
+      draweeAddress2:
+        type: "string"
+      draweeAddress3:
+        type: "string"
+      draweeAddress4:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "string"      

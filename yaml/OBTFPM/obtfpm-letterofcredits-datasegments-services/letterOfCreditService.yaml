@@ -1,0 +1,1430 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "Letter Of Credit Microservice"
+host: "localhost:7001"
+basePath: "/tradeFinance"
+tags:
+- name: "LetterOfCreditService"
+schemes:
+- "http"
+paths:
+  /letterofcredits/:
+    post:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for saving Letter Of Credit details."
+      description: "This service caters to tracking the Letter of Credit details. This Microservice contains API's to, 
+
+1) Record the Letter of Credit details of a given Letter of Credit Transaction. 
+2) Update the Letter of Credit details of a given Letter of Credit Transaction. "
+      operationId: "createLetterOfCreditDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:  
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: "Returns the Id of the newly created bidding"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting All Letter of Credit Application Number details."
+      description: "Service for getting All Letter of Credit Application Number  details."
+      operationId: "getAllLcAppNumDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "branchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "offset"
+        in: "query"
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: "limit"
+        in: "query"
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer        
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditAppNumCollection"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error" 
+  /letterofcredits:
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting Letter of Credit details."
+      description: "Service for getting Letter of Credit details."
+      operationId: "getLetterOfCreditDetailsByApplicationNumber"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+  /letterofcredits/checkDuplicate:
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting Letter of Credit details."
+      description: "Service for getting Letter of Credit details."
+      operationId: "checkDuplicatebyContactref"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "amendmentNumber"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+  /letterofcredits/{id}:
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting Letter of Credit details."
+      description: "Service for getting Letter of Credit details."
+      operationId: "getLetterOfCreditDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+    put:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of Letter Of Credit details."
+      description: "Service for updating mutliple sub resources of Letter Of Credit details."
+      operationId: "modifyLetterOfCreditDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of Letter Of Credit Details  ."
+      description: "Service for updating mutliple sub resources of Letter Of Credit Details  ."
+      operationId: "updateLetterOfCreditDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/lcDetails.yaml#/definitions/LetterOfCreditDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Deletes the Letter of Credit details identified by given ID."
+      description:  "Deletes the Letter of Credit details identified by given ID."
+      operationId: "deleteLetterOfCreditDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          description: "Id of the Letter of Credit details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /letterofcredits/delete/{applicationNumber}/:
+    delete:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Delete LetterOfCreditDetails after Handoff in Work table."
+      description: "Delete LetterOfCreditDetails after Handoff in Work table"
+      operationId: "deleteLetterOfCreditDetailsByAppNo"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          type: "string"
+          required: true
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"            
+  /letterofcredits/final/{applicationNumber}/{actionFlag}:
+    post:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Submit LetterOfCreditDetails."
+      description: "Submit LetterOfCreditDetails."
+      operationId: "submitLetterOfCreditDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          required: true
+          type: "string"
+        - name: "actionFlag"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /letterofcredits/payments/{parentId}:
+    post:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Create PaymentDetails."
+      description: "Create PaymentDetails."
+      operationId: "createPaymentDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+        - in: "body"
+          name: "body"
+          required: false
+          schema:
+            $ref: "../api/paymentDetails.yaml#/definitions/PaymentDetailsDTO"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting Payment details."
+      description: "Service for getting Payment details."
+      operationId: "getPaymentDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"      
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/paymentDetails.yaml#/definitions/PaymentDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+    put:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of Payment details."
+      description: "Service for updating mutliple sub resources of Payment details."
+      operationId: "modifyPaymentDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/paymentDetails.yaml#/definitions/PaymentDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of Payment Details  ."
+      description: "Service for updating mutliple sub resources of Payment Details  ."
+      operationId: "updatePaymentDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/paymentDetails.yaml#/definitions/PaymentDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Deletes the Payment details identified by given ParentID."
+      description:  "Deletes the PaymentDetails identified by given ParentID."
+      operationId: "deletePaymentDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "Id of the Payment details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  
+  /letterofcredits/payments/final/{parentId}:
+    post:
+      tags:
+          - "LetterOfCreditService"
+      summary: "submit the Payment details identified by given ParentID."
+      description: "Submit the PaymentDetails identified by given ParentID."
+      operationId: "submitPaymentDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "parentId of the Payment details that needs to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /letterofcredits/draweeDetails/{parentId}:
+    post:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Create DraweeDetails."
+      description: "Create DraweeDetails."
+      operationId: "createDraweeDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+        - in: "body"
+          name: "body"
+          required: false
+          schema:
+            $ref: "../api/draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting Drawee details."
+      description: "Service for getting Drawee details."
+      operationId: "getDraweeDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+    put:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of Payment details."
+      description: "Service for updating mutliple sub resources of Payment details."
+      operationId: "modifyDraweeDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of Drawee Details ."
+      description: "Service for updating mutliple sub resources of Drawee Details  ."
+      operationId: "updateDraweeDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/draweeDetails.yaml#/definitions/DraweeDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Deletes the Drawee Details identified by given ParentID."
+      description:  "Deletes the Drawee Details identified by given ParentID."
+      operationId: "deleteDraweeDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "Id of the Payment details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  
+  /letterofcredits/deleteDetails/final/{parentId}:
+    post:
+      tags:
+          - "LetterOfCreditService"
+      summary: "submit the Drawee Details identified by given ParentID."
+      description: "Submit the Drawee Details identified by given ParentID."
+      operationId: "submitDraweeDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "parentId of the Payment details that needs to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /letterofcredits/revolvingDetails/{parentId}:
+    post:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Create RevolvingDetails."
+      description: "Create RevolvingDetails."
+      operationId: "createRevolvingDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+        - name: "parentId"
+          in: "path"
+          required: true
+          type: "string"
+        - in: "body"
+          name: "body"
+          required: false
+          schema:
+            $ref: "../api/revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+      responses:
+        201:
+          description: "Returns the Id of the newly created bidding"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for getting revolving details."
+      description: "Service for getting revolving details."
+      operationId: "getRevolvingDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+    put:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of revolving details."
+      description: "Service for updating mutliple sub resources of revolving details."
+      operationId: "modifyRevolvingDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "LetterOfCreditService"
+      summary: "Service for updating mutliple sub resources of revolving Details  ."
+      description: "Service for updating mutliple sub resources of revolving Details  ."
+      operationId: "updateRevolvingDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "LetterOfCreditService"
+      summary: "Deletes the revolving details identified by given ParentID."
+      description:  "Deletes the revolving Details identified by given ParentID."
+      operationId: "deleteRevolvingDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "Id of the revolving details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  
+  /letterofcredits/revolvingDetails/final/{parentId}:
+    post:
+      tags:
+          - "LetterOfCreditService"
+      summary: "submit the revolving details identified by given ParentID."
+      description: "Submit the revolvingDetails identified by given ParentID."
+      operationId: "submitRevolvingDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "parentId of the revolving details that needs to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"       
+definitions:
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object

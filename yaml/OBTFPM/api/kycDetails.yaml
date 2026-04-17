@@ -1,0 +1,49 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  KYCDetailsModel:
+    type: "object"
+    properties:
+      kycVerifiedOn:
+        type: "string"
+      kycValidTill:
+        type: "string"
+      kycCheckStatus:
+        type: "string"
+      kycExceptionApproved:
+        type: "string"
+      kycExceptionRemarks:
+        type: "string"
+      kycVerificationRequiredFlag:
+        type: "string"
+      id:
+        type: string
+      domainType:
+        type: string
+      partyId:
+        type: string
+      versionNum:
+        type: integer
+      recordStat:
+        type: string
+    xml:
+      name: "KYCDetails"
+  KYCDetailsDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"
+      parties:
+        type: array
+        items:
+          $ref: "#/definitions/KYCDetailsModel"
+    xml:
+      name: "KYCDetailsDTO"

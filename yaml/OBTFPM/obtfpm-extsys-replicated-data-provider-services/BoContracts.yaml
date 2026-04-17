@@ -1,0 +1,527 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : ContractBO
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server contractbo server." 
+ version: "1.0.0"
+ title: "contractbo Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+ - "application/xml"
+produces:
+ - "application/json"
+ - "application/xml"
+tags:
+ - name: "contractbo"
+   description: "This service caters to providing the list of BO Contract replicated from the back-office system.This service caters to providing the list of BO Contract replicated from the back-office system.This service caters to providing the list of BO Contract replicated from the back-office system.This service caters to providing the list of BO Contract replicated from the back-office system.This service caters to providing the list of BO Contract replicated from the back-office system.This service caters to providing the list of BO Contract replicated from the back-office system."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../contractbo
+
+ /contracts:
+  post:
+   tags:
+    - "contractbo"
+   summary: "Adds a new contractbo."
+   description: "Adds a new contractbo. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "contractbo" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new contractbo" 
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmBoContractsDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new contractbo" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created contractbo" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "contractbo"
+   summary: "Get all valid contractbo."
+   description:  "Get all valid contractbo. This endpoints will be used to Get all valid contractbo maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: branch
+     in: query
+     description: branch
+     required: false
+     type: string 
+   - name: contractRefNo
+     in: query
+     description: contractRefNo
+     required: false
+     type: string 
+   - name: liquidationDate
+     in: query
+     description: liquidationDate
+     required: false
+     type: string
+   - name: customerId
+     in: query
+     description: customerId
+     required: false
+     type: string
+   - name: productType
+     in: query
+     description: productType
+     required: false
+     type: string
+   - name: customerPartyType
+     in: query
+     description: customerPartyType
+     required: false
+     type: string
+   - name: autoLiqFlag
+     in: query
+     description: autoLiqFlag
+     required: false
+     type: string
+   - name: lcFlag
+     in: query
+     description: lcFlag
+     required: false
+     type: string
+   - name: operationType
+     in: query
+     description: operationType
+     required: false
+     default: "eq"
+     type: string
+   - name: tenorCode
+     in: query
+     description: tenorCode
+     required: false
+     type: string
+   - name: billAmt
+     in: query
+     description: billAmt
+     required: false
+     type: number 
+   - name: billCcy
+     in: query
+     description: billCcy
+     required: false
+     type: string   
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "#/definitions/TfpmTmBoContractsCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../contractbo/xxx
+#   DELETE    .../contractbo/xxx
+#   GET       .../contractbo/xxx
+#   GET       .../contractbo/xxx?version=latestrecord
+#   GET       .../contractbo/xxx?version=1
+
+ /contracts/{id}:
+  put:
+   tags:
+    - "contractbo"
+   summary: "Update an existing contractbo."
+   description:  "Update an existing contractbo."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the contractbo Maintenance"
+      required: true
+      type: "string"
+    - name: "contractbo"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing contractbo"
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmBoContractsDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record contractbo" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated contractbo"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "contractbo"
+   summary: "Retrieves the contractbo by ID."
+   description:  "Retrieves the contractbo by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the contractbo based on given id."
+     schema:
+      $ref: "#/definitions/TfpmTmBoContractsWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "contractbo"
+   summary: "Deletes the contractbo identified by given ID."
+   description:  "Deletes the contractbo identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the contractbo maintenance"
+      required: true
+      type: "string"
+    - name: "contractbo"
+      in: "body"
+      description: Request body contain contractbo and Modification no of contractbo maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../contractbo/xxx/approve
+
+ /contracts/{id}/approve:
+  patch:
+   tags:
+    - "contractbo"
+   summary: "Authorize the contractbo by given ID."
+   description:  "Authorize the contractbo identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the contractbo maintenance"
+      required: true
+      type: "string"
+    - name: "contractbo"
+      in: "body"
+      description: Request body contain contractbo and Modification no of contractbo maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../contractbo/xxx/close
+ /contracts/{id}/close:
+  patch:
+   tags:
+    - "contractbo"
+   summary: "Close the contractbo by given ID."
+   description:  "Close the contractbo identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the contractbo maintenance"
+      required: true
+      type: "string"
+    - name: "contractbo"
+      in: "body"
+      description: Request body contain contractbo and Modification no of contractbo maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../contractbo/xxx/reopen
+
+ /contracts/{id}/reopen:
+  patch:
+   tags:
+    - "contractbo"
+   summary: "reopen the contractbo by given ID."
+   description:  "reopen the contractbo identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the contractbo maintenance"
+      required: true
+      type: "string"
+    - name: "contractbo"
+      in: "body"
+      description: Request body contain contractbo and Modification no of contractbo maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../contractbo/xxx/unauthorized
+
+ /contracts/{id}/unauthorized:
+  get:
+   tags:
+    - "contractbo"
+   summary: "Retrives the contractbo by given ID."
+   description:  "Retrives the contractbo identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the contractbo based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmBoContractsCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../contractbo/xxx/history
+
+ /contracts/{id}/history:
+  get:
+   tags:
+    - "contractbo"
+   summary: "Retrives the contractbo by given ID."
+   description:  "Retrives the contractbo by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the contractbo based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmBoContractsCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object
+ TfpmTmBoContractsDTO:
+   $ref: "../api/contractBODetails.yaml#/definitions/TfpmTmBoContractsDTO"
+ TfpmTmBoContractsCollection:
+   $ref: "../api/contractBODetails.yaml#/definitions/TfpmTmBoContractsCollection"
+ TfpmTmBoContractsWrapperDTO:  
+   $ref: "../api/contractBODetails.yaml#/definitions/TfpmTmBoContractsWrapperDTO"  

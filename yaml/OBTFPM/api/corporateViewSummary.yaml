@@ -1,0 +1,36 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  CorporateViewSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "object"
+        items:
+          $ref: "#/definitions/CorporateViewSummaryDTO"
+  CorporateViewSummaryDTO:
+    properties:
+      contingentLiabilities: 
+        items: 
+          $ref: "./corporateContingentSummary.yaml#/definitions/CorporateContingentSummaryModel"
+        type: object
+      bankersAcceptance: 
+        items: 
+          $ref: "./corporateBankersAcceptSummary.yaml#/definitions/CorporateBankersAcceptSummaryModel"
+        type: object
+      assets: 
+        items: 
+          $ref: "./corporateAssetsSummary.yaml#/definitions/CorporateAssetsSummaryModel"
+        type: object
+      others: 
+        items: 
+          $ref: "./corporateOthersSummary.yaml#/definitions/CorporateOthersSummaryModel"
+        type: object
+    type: object

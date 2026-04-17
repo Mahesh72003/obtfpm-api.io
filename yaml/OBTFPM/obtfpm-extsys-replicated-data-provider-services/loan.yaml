@@ -1,0 +1,58 @@
+swagger: "2.0"
+info:
+ description: "This is a sample loanAccount lov." 
+ version: "1.0.0"
+ title: "loanAccount Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "loanAccount"
+   description: "Maintenance service for loanAccount lov"
+
+schemes:
+- "https"
+
+paths:
+ /loanAccount:
+  get:
+   tags:
+    - "loanAccount"
+   summary: "Get all valid loanAccount."
+   description:  "Get all valid loanAccount. This endpoints will be used to Get all valid loanAccount maintenance records."
+   operationId: "getAll"
+   parameters:
+   - in: query
+     name: customerId
+     required: true
+     type: string
+   - in: query
+     name: autoLiquidation
+     required: false
+     type: string
+   - in: query
+     name: loanAccountStatus
+     required: false
+     type: string          
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/loanPreferences.yaml#/definitions/TfpmTmLoanAccountCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"

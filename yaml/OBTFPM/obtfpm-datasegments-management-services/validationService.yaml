@@ -1,0 +1,111 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "ValidationService Microservice"
+host: "localhost:7001"
+basePath: "/tradeFinance"
+tags:
+- name: "ValidationService"
+schemes:
+- "http"
+paths:
+  /validation/:
+    get:
+      tags:
+      - "ValidationService"
+      summary: "Service for getting All Letter of Credit Application Number details."
+      description: "Service for getting All Letter of Credit Application Number  details."
+      operationId: "getValidations"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "functionId"
+        in: "query"
+        required: false
+        type: "string"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/ValidationModelDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object
+  PagingDto:
+    type: "object"  
+  ValidationModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      functionId:
+        type: "string"
+      ruleValidation:
+        type: "string"
+      factKey:
+        type: "string"
+      ruleParameters:
+        type: "string"
+      ruleDescription:
+        type: "string"
+      ruleVersion:
+        type: "integer"
+      validationOrder:
+        type: "integer"
+      type:
+        type: "string"
+      classMethodName:
+        type: "string"
+      onFail:
+        type: "string"
+      regularExpression:
+        type: "string"
+      errorCode:
+        type: "string"
+      errorArgs:
+        type: "string"
+      endpointUrl:
+        type: "string"
+      endpointAppId:
+        type: "string"
+    xml:
+      name: "ValidationModel"
+  ValidationModelDTO:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/ValidationModel"
+      paging:
+        $ref: "#/definitions/PagingDto"
+    xml:
+      name: "ValidationModelDTO"

@@ -1,0 +1,63 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  DrawingSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/DrawingSummaryRecordDTO"       
+          
+  DrawingSummaryRecordDTO:
+    type: "object"
+    properties:
+      recordNo:
+        type: "string"
+      authStat:
+        type: "string"
+      contractStatus:
+        type: "string"
+      contractRefNo:
+        type: "string" 
+      productCode:
+        type: "string"
+      customerId:
+        type: "string"
+      blCurrency:
+        type: "string" 
+      blAmount:
+        type: "number" 
+      rebtAmount:
+        type: "number"
+      transactionDate:
+        type: "string" 
+      valDate:
+        type: "string" 
+      maturityDate:
+        type: "string"
+      tenor:
+        type: "string" 
+      blDueAmount:
+        type: "number" 
+      status:
+        type: "string"
+      eventCode:
+        type: "string"
+      partyType:
+        type: "string" 
+      beneficiary:
+        type: "string" 
+      branch:
+        type: "string"
+      extRefNo:
+        type: "string"  
+      lcRefNo:
+        type: "string"            

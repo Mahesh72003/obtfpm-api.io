@@ -1,0 +1,102 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ClausesModel:
+    type: object
+    properties:
+      parentId:
+        type: string
+      clauseCode:
+        type: string
+      clauseDescription:
+        type: string
+      documentCode:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      id:
+        type: string
+  ClauseDetails: 
+    properties: 
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      clauseCode: 
+        type: string
+      clauseDescription: 
+        type: string
+      docRequiredDetails: 
+        type: string
+      documentCode: 
+        type: string
+      links: 
+        type: string
+    type: object
+    xml: 
+      name: clauseDetails
+  ClauseModel: 
+    description: "Clause model"
+    properties: 
+      id: 
+        description: "id of the clause"
+        maxLength: 36
+        minLength: 0
+        type: string    
+      clauseCode: 
+        description: clauseCode
+        maxLength: 20
+        minLength: 0
+        type: string
+      clauseDesc: 
+        description: clauseDesc
+        type: string
+      clauseName: 
+        description: clauseName
+        maxLength: 20
+        minLength: 0
+        type: string
+      eventId: 
+        description: eventId
+        maxLength: 36
+        minLength: 0
+        type: string
+      status: 
+        $ref: "./transactionControllerDetails.yaml#/definitions/TransactionControllerStatus"
+      businessProcessStageId: 
+        description: businessProcessStageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      businessProductList: 
+        description: "business Product List"
+        items: 
+          $ref: "./businessProcessStage.yaml#/definitions/BusinessProductModel"
+        type: array        
+    required: 
+      - clauseCode
+      - clauseName
+      - businessProductList
+    type: object        
+    
+  ClauseCollection: 
+    description: "Collection of advices."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/ClauseModel"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object     
+    
+  PagingDto:
+    type: object      

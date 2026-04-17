@@ -1,0 +1,64 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TracerExceptionDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+        format: "int32"
+      tracerExceptionType:
+        type: string
+      tracerExceptionDesc:
+        type: string
+      tracerReqdFlag:
+        type: string
+      tracerMedium:
+        type: string
+      tracerFrequency:
+        type: string
+      numTracersToBeSent:
+        type: integer
+      tracerStartDate:
+        type: string
+      previousTracerDate:
+        type: string
+      nextTracerDate:
+        type: string
+      numTracersSent:
+        type: integer
+      nonMsgDate:
+        type: string
+      protestFlag:
+        type: string
+      exceptionFlag:
+        type: string
+      tracerReceiverPartyType:
+        type: string
+      dateOfProtest:
+        type: string
+      msgDate:
+        type: string
+      manuallyGenerateFlag:
+        type: string
+    xml:
+      name: "TracerExceptionDetailsModel"
+  TracerExceptionDetailsDTO:
+    type: "object"
+    properties:
+      tracerExceptionDetails:
+        $ref: "#/definitions/TracerExceptionDetailsModel"
+    xml:
+      name: "TracerExceptionDetailsDTO"

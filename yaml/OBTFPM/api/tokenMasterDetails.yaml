@@ -1,0 +1,86 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfcTmTokenMasterCollection: 
+  description: "Collection of token."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfcTmTokenMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ TfcTmTokenMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfcTmTokenMasterDTO"
+ tokenGeneratorInput:
+    type: "object"
+    required:
+    - entity
+    properties:     
+      entityCode:
+        type: "string"
+      token:
+        type: "string"            
+      entityData:
+        type: array
+        items:      
+         $ref: "#/definitions/keyData"
+    xml:
+      name: "tokenGeneratorInput"
+ keyData:
+    type: "object"
+    properties:     
+      identifier:
+        type: "string"
+      value:
+        type: "string"
+    xml:
+      name: "keyData"      
+ tokenGeneratorOutput:
+    type: "object"
+    required:
+    - entity
+    properties:     
+      validToken:
+        type: boolean
+      token:
+        type: "string"
+    xml:
+      name: "tokenGeneratorOutput"   
+      
+ TfcTmTokenMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+     algorithm:
+      type: string
+      description: ""
+     entityCode:
+      type: string
+      description: ""
+     entityDesc:
+      type: string
+      description: ""
+    required:
+     - algorithm
+     - entityCode
+     - entityDesc      
+ GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+ PagingDto:
+  type: "object"      

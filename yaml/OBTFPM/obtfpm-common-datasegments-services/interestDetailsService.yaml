@@ -1,0 +1,365 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the interest details of a given Trade Finance Transaction. This Microservice contains API's to,
+
+1) Record the interest data segment of a given Trade Finance Transaction.
+2) Update the interest data segment of a given Trade Finance Transaction.
+3) View the interest data segment of a given Trade Finance Transaction."
+  version: "1.0.0"
+  title: "Interest Details API"
+host: "localhost:7001"
+basePath: "/tradeFinance"
+tags:
+  - name: "interestDetails"
+    description: "This service maps interest details to a transaction."
+schemes:
+- "http"
+paths:
+  /interestDetails:
+    post:
+      tags:
+      - "interest"
+      summary: "Add interest details for a transaction."
+      description: ""
+      operationId: "createinterestDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "interest Details that needs to be mapped to a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/interestDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created interest"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "interest"
+      summary: "Modify interest details for a transaction."
+      description: ""
+      operationId: "updateinterestDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "interest Details that needs to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/interestDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+      - "interest"
+      summary: "Update interest Details for this transaction."
+      description: ""
+      operationId: "updateinterestDetailsFields"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "interest Details that needs to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/interestDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "interest"
+      summary: "Delete interest Details for a transaction."
+      description: ""
+      operationId: "deleteinterestDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "interest Details that needs to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/interestDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /interestDetails/{domainId}:
+    get:
+      tags:
+      - "interest"
+      summary: "Retrieve interest Details for a given transaction"
+      description: ""
+      operationId: "getinterestDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/interestDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /interestDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "interest"
+      summary: "Submit interest."
+      description: "Submit interest."
+      operationId: "submitinterestDetails"
+      parameters:
+        - name: "domainId"
+          in: "path"
+          description: "domainId for which the interestDetails have to be submitted"
+          required: true
+          type: "string"
+        - name: "latestDomainId"
+          in: "path"
+          description: "domainId for which the interestDetails have to be submitted"
+          required: true
+          type: "string"
+        - name: "oldDomainId"
+          in: "path"
+          description: "domainId for which the interestDetails have to be submitted"
+          required: true
+          type: "string"
+        - name: "versionNumber"
+          in: "path"
+          description: "versionNumber for which the interestDetails have to be submitted"
+          required: true
+          type: "integer"
+          format: "int32"
+        - name: "actionFlag"
+          in: "path"
+          description: "actionFlag for which the interestDetails have to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+
+definitions:
+  InterestDetailsModel:
+    $ref: "../api/interestDetails.yaml#/definitions/InterestDetailsModel"
+  InterestDetailsDTO:
+    $ref: "../api/interestDetails.yaml#/definitions/InterestDetailsDTO"
+externalDocs:
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"

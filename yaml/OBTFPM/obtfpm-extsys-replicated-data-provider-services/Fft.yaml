@@ -1,0 +1,506 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : common
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service caters to providing the list of FFT Codes which are replicated from the back-office system." 
+ version: "1.0.0"
+ title: "fftservices Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "fftservices"
+   description: "This service caters to providing the list of FFT Codes which are replicated from the back-office system."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../fft
+
+ /fft:
+  post:
+   tags:
+    - "fft"
+   summary: "Adds a new fftservices."
+   description: "Adds a new fftservices. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "fftservices" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new fftservices" 
+      required: true
+      schema:
+       $ref: "../api/fftMasterDetails.yaml#/definitions/CmcTmFftMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new fftservices" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created fftservices" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "fft"
+   summary: "Get all valid fftservices."
+   description:  "Get all valid fftservices. This endpoints will be used to Get all valid fftservices maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: fftCode
+     required: false
+     type: string
+   - in: query
+     name: fftDesc
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/fftMasterDetails.yaml#/definitions/CmcTmFftMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../fft/xxx
+#   DELETE    .../fft/xxx
+#   GET       .../fft/xxx
+#   GET       .../fft/xxx?version=latestrecord
+#   GET       .../fft/xxx?version=1
+
+ /fft/{id}:
+  put:
+   tags:
+    - "fft"
+   summary: "Update an existing fftservices."
+   description:  "Update an existing fftservices."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the fftservices Maintenance"
+      required: true
+      type: "string"
+    - name: "fftservices"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing fftservices"
+      required: true
+      schema:
+       $ref: "../api/fftMasterDetails.yaml#/definitions/CmcTmFftMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record fftservices" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated fftservices"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "fft"
+   summary: "Retrieves the fftservices by ID."
+   description:  "Retrieves the fftservices by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the fftservices based on given id."
+     schema:
+      $ref: "../api/fftMasterDetails.yaml#/definitions/CmcTmFftMasterDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "fft"
+   summary: "Deletes the fftservices identified by given ID."
+   description:  "Deletes the fftservices identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the fftservices maintenance"
+      required: true
+      type: "string"
+    - name: "fftservices"
+      in: "body"
+      description: Request body contain fftservices and Modification no of fftservices maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../fft/xxx/approve
+
+ /fft/{id}/approve:
+  patch:
+   tags:
+    - "fft"
+   summary: "Authorize the fftservices by given ID."
+   description:  "Authorize the fftservices identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the fftservices maintenance"
+      required: true
+      type: "string"
+    - name: "fftservices"
+      in: "body"
+      description: Request body contain fftservices and Modification no of fftservices maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../fft/xxx/close
+ /fft/{id}/close:
+  patch:
+   tags:
+    - "fft"
+   summary: "Close the fftservices by given ID."
+   description:  "Close the fftservices identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the fftservices maintenance"
+      required: true
+      type: "string"
+    - name: "fftservices"
+      in: "body"
+      description: Request body contain fftservices and Modification no of fftservices maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../fft/xxx/reopen
+
+ /fft/{id}/reopen:
+  patch:
+   tags:
+    - "fft"
+   summary: "reopen the fftservices by given ID."
+   description:  "reopen the fftservices identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the fftservices maintenance"
+      required: true
+      type: "string"
+    - name: "fftservices"
+      in: "body"
+      description: Request body contain fftservices and Modification no of fftservices maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../fft/xxx/unauthorized
+
+ /fft/{id}/unauthorized:
+  get:
+   tags:
+    - "fft"
+   summary: "Retrives the fftservices by given ID."
+   description:  "Retrives the fftservices identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the fftservices based on given id."
+     schema:
+       $ref: "../api/fftMasterDetails.yaml#/definitions/CmcTmFftMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../fft/xxx/history
+
+ /fft/{id}/history:
+  get:
+   tags:
+    - "fft"
+   summary: "Retrives the fftservices by given ID."
+   description:  "Retrives the fftservices by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the fftservices based on given id."
+     schema:
+       $ref: "../api/fftMasterDetails.yaml#/definitions/CmcTmFftMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+ /fft/fftCodeWithTemplateValues:
+  get:
+   tags:
+    - "fft"
+   summary: "Returns the template with values applied from the transaction."
+   description:  "Returns the template with values applied from the transaction."
+   operationId: "getFFTCodeWithTemplateValues"
+   parameters:
+    - name: "fftCode"
+      in: "query"
+      description: "FFT Code"
+      required: true
+      type: "string"
+    - name: "entityName"
+      in: "query"
+      description: "Entity Name"
+      required: true
+      type: "string"    
+    - name: "entityValue"
+      in: "query"
+      description: "Entity Value"
+      required: true
+      type: "string"         
+   responses:
+    200:
+     description: "Returns the template with values applied from the transaction."
+     schema:
+       $ref: "#/definitions/output"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"     
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object
+ output:
+    type: "object"
+    properties:     
+      message:
+        type: "object"    
+    xml:
+      name: "output"           

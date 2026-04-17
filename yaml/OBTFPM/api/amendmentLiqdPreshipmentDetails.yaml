@@ -1,0 +1,49 @@
+swagger: '2.0'
+basePath: /api/1.0
+info:
+  description: ''
+  title: ''
+  version: ''
+paths: {}
+definitions:
+  AmendmentLiqdPreshipmentDetailModel:
+    properties:
+      amendmentStatus:
+        type: string
+      initialPreshipmentCredit:
+        type: string
+      initialPreshipmentCreditNo:
+        type: string
+      initialPreshipmentCreditRepay:
+        type: string
+      initialPreshipmentCrOutstandingCurrency:
+        type: string
+      initialPreshipmentCrOutstandingAmount:
+        type: integer
+      initialPreshipmentCrRepayCurrency:
+        type: string
+      initialPreshipmentCrRepayAmount:
+        type: integer
+      initialVersionNum:
+        type: integer
+        format: int32
+      latestPreshipmentCredit:
+        type: string
+      latestPreshipmentCreditNo:
+        type: string
+      latestPreshipmentCreditRepay:
+        type: string
+      latestPreshipmentCrOutstandingCurrency:
+        type: string
+      latestPreshipmentCrOutstandingAmount:
+        type: integer
+      latestPreshipmentCrRepayCurrency:
+        type: string
+      latestPreshipmentCrRepayAmount:
+        type: integer
+      latestVersionNum:
+        type: integer
+        format: int32
+    type: object
+    xml:
+      name: amendmentLiqdPreshipmentDetailsSummary

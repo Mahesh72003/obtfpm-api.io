@@ -1,0 +1,49 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LiqdPreshipmentDetailsModel:
+    type: "object"
+    properties:
+     id:
+      type: "string" 
+     preshipmentCredit:
+      type: string
+      description: ""
+     preshipmentCreditNo:
+      type: string
+      description: ""
+     preShipmentCreditRepay:
+        type: string
+     preshipmentCrOutstandingCurrency:
+        type: string
+     preshipmentCrOutstandingAmount:
+        type: integer
+     preshipmentCrRepayCurrency:
+        type: string
+     preshipmentCrRepayAmount:
+        type: integer
+     versionNum:
+        type: "integer"
+        format: "int32"
+     recordStat:
+        type: "string"
+    xml:
+      name: "LiqdPreshipmentDetails"
+  LiqdPreshipmentDetailsDTO:
+    type: "object"
+    properties:
+     domainId:
+      type: string
+      description: ""
+     liqdPreshipmentDetails:
+      type: array
+      items:
+       $ref: "#/definitions/LiqdPreshipmentDetailsModel"
+    xml:
+      name: "LiqdPreshipmentDetailsDTO"

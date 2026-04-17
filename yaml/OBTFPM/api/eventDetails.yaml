@@ -1,0 +1,45 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  EventDetailsModel:
+    description: EventDetailsModel
+    type: object
+    properties:
+      alertCategory:
+        description: alertCategory
+        type: string
+      eventCode:
+        description: eventCode
+        type: string
+      data:
+        description: data
+        type: string
+    required:
+        - alertCategory
+        - eventCode
+        - data
+  AlertEventModel:
+    description: EventDetailsModel
+    type: object
+    properties:
+      alertUserID:
+        description: alertUserID
+        type: string
+      applicationId:
+        description: applicationId
+        type: string
+      domainId:
+        description: domainId
+        type: string
+      clarificationNo:
+        description: clarificationNo
+        type: string
+      mailAttachmentRequired:
+        description: mailAttachmentRequired
+        type: string

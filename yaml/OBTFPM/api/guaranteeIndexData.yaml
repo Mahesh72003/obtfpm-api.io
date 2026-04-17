@@ -1,0 +1,115 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  GuaranteeIndexModelDTO:
+    type: "object"
+    $ref: "#/definitions/GuaranteeIndexDataModel"
+  GuaranteeIndexDataModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"  
+      msgIndex:
+        type: "string"
+      draftTextVersion:
+        type: "integer"
+        format: "int32"  
+      approvalForIssuance:  
+        type: "string"
+      commentsOnDraftUndertaking: 
+        type: "string"         
+      customerReferenceNumber:  
+        type: "string"
+      customerBusinessReference: 
+        type: "string"
+      undertakingNo:
+        type: "string"
+      msgCreationDt:
+        type: "string"
+      customerContact:
+        type: "string"
+      methodOfIssue:
+        type: "string"
+      splAgreements:
+        type: "string"
+      corporateToBankInfo:
+        type: "string"
+      fileIdentification:
+        type: "string"
+      noOfAmendment:
+        type: "integer"
+        format: "int32" 
+      customerIdentifier:
+        type: "string"
+      processingBankIdentifier:
+        type: "string"
+      leadBankIdentifier:
+        type: "string"
+      textPurpose:
+        type: "string"
+      bankReferenceNo:
+        type: "string"
+      bankBusinessReference:
+        type: "string"
+      typeOfUndertaking:
+        type: "string"
+      wordingOfUndertaking:
+        type: "string"
+      specialTerms:
+        type: "string"
+      langStandardWording:
+        type: "string"
+      approximateExpiryDate:
+        type: "string"
+      liabilityAccount:
+         type: "string"
+      chargeAccount:
+        type: "string"
+      reference:
+        type: "string"
+      referenceDate:
+        type: "string"
+      totalContractCurrency:
+        type: "string"
+      totalContractAmount:
+        type: "number"
+      undertakingValuePer:
+        type: "string"
+      beneficiaryContact:
+        type: "string"
+      localBenificiaryContact:
+        type: "string"
+      amountReducedOrReleased:
+        type: "number"
+      reasonForReductionRelease:
+        type: "string"
+      otherReasonForReductionRelease:
+        type: "string"
+      amendDate:
+        type: "string"
+      issueDate:
+        type: "string"
+    xml:
+      name: "GuaranteeIndexDetailsModel"
+      
+  GuaranteeIndexDataDTO:
+    type: "object"
+    properties:
+      guaranteeIndexData:
+        $ref: "#/definitions/GuaranteeIndexDataModel"
+    xml:
+      name: "GuaranteeIndexDataDTO"    
+

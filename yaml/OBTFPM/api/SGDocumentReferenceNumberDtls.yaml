@@ -1,0 +1,44 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  SGDocRefDetailsResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/SGDocRefDetailsRecordDTO"
+  SGDocRefDetailsRecordDTO:
+    type: "object"
+    properties:
+      branch:
+        type: "string"
+      contractRefNo:
+        type: "string"
+      counterParty:
+        type: "string"
+      productType:
+        type: "string"
+      docCode:
+        type: "string"
+      docReference:
+        type: "string"
+      docType:
+        type: "string"
+      docDate:
+        type: "string"
+      validateShippingGuarantee:
+        type: "string"
+      billOfLadingDoc:
+        type: "string"
+      shippingGuaranteeAmount: 
+        type: number
+      shippingGuaranteeCcy:
+        type: string   

@@ -1,0 +1,64 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  FinanceNegotiationDetailsModel:
+    type: "object"
+    properties:
+     id:
+      type: "string" 
+     acceptanceComsnStDate:
+      type: string
+      description: ""
+     acceptanceComsnToDate:
+      type: string
+      description: ""
+     allowIntPrepmnt:
+      type: string
+      description: ""
+     creditValuedate:
+      type: string
+      description: ""
+     debitValuedate:
+      type: string
+      description: ""
+     linkToLoan:
+      type: string
+      description: ""
+     refundInt:
+      type: string
+      description: ""
+     theirChgAmt:
+      type: number
+      description: ""
+     theirChgCcy:
+      type: string
+      description: ""
+     transferCollatFromLc:
+      type: string
+      description: ""
+     txnDate:
+      type: string
+      description: ""
+     valuedate:
+      type: string
+      description: ""
+    xml:
+      name: "FinanceNegotiationDetails"
+  FinanceNegotiationDetailsDTO:
+    type: "object"
+    properties:
+     domainId:
+      type: string
+      description: ""
+     financeNegotiationDetails:
+      type: array
+      items:
+       $ref: "#/definitions/FinanceNegotiationDetailsModel"
+    xml:
+      name: "FinanceNegotiationDetailsDTO"

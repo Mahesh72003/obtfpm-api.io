@@ -1,0 +1,96 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmPolicyMasterCollection: 
+    description: "Collection of policy."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/TfpmTmPolicyMasterDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  TfpmTmPolicyMasterDTO:
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object  
+    properties: 
+      customerId: 
+        description: ""
+        type: string
+      customerName: 
+        description: ""
+        type: string
+      companyCode: 
+        description: ""
+        type: string
+      companyName: 
+        description: ""
+        type: string
+      policyNumber: 
+        description: ""
+        type: string
+      policyType: 
+        description: ""
+        type: string
+      openPolicy: 
+        description: ""
+        type: string  
+      currency: 
+        description: ""
+        type: string
+      goodsCode: 
+        description: ""
+        type: string
+      incoTerms: 
+        description: ""
+        type: string
+      incoTermsDesc: 
+        description: ""
+        type: string
+      issueDate: 
+        description: ""
+        type: string
+        format: date
+      effectiveDate: 
+        description: ""
+        type: string
+        format: date
+      coverDate: 
+        description: ""
+        type: string
+        format: date
+      expiryDate: 
+        description: ""
+        type: string
+        format: date
+      availableAmount: 
+        description: ""
+        type: number
+      insuranceAmount: 
+        description: ""
+        type: number
+      utilizationAmount: 
+        description: ""
+        type: number
+    type: object
+    
+  TfpmTmPolicyMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmPolicyMasterDTO"    
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"         

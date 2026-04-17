@@ -1,0 +1,234 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  FacilityEarmarkDTO: 
+    properties: 
+      appBranchCode: 
+        type: string
+      applicationNumber: 
+        type: string
+      blkCccy: 
+        type: string
+      blockAmount: 
+        type: string
+      blockNo: 
+        type: string
+      customerNumber: 
+        type: string
+      effectiveDate: 
+        format: date-time
+        type: string
+      expiryDate: 
+        format: date-time
+        type: string
+      facilityId: 
+        type: string
+      liabNo: 
+        type: string
+      liabilityId: 
+        type: string
+      lineCode: 
+        type: string
+      lineSerial: 
+        type: string
+      linkageRefNo: 
+        type: string
+      linkageType: 
+        type: string
+      operation: 
+        type: string
+      serviceName: 
+        type: string
+      contractRefNo:
+        type: string
+      productCode: 
+        type: string
+      defaultLiab: 
+        type: string  
+    type: object
+  FacilityEarmarkMasterDTO: 
+    properties: 
+      earmarkDTOLs: 
+        items: 
+          $ref: "#/definitions/FacilityEarmarkDTO"
+        type: array
+      tolerance: 
+        type: string
+    type: object
+  FacilityEarmarkMasterResponseDTO: 
+    properties: 
+      earmarkStatus: 
+        type: string
+      facilityEarmarkResponseDTO: 
+        items: 
+          $ref: "#/definitions/FacilityEarmarkResponseDTO"
+        type: array
+    type: object
+  FacilityEarmarkResponseDTO: 
+    properties: 
+      applicationNumber: 
+        type: string
+      avlAmount: 
+        type: string
+      blkCccy: 
+        type: string
+      blockAmount: 
+        type: string
+      branchCode: 
+        type: string
+      currency: 
+        type: string
+      errorCode: 
+        description: "Error Code List"
+        items: 
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+        type: array
+      facilityId: 
+        type: string
+      liabNo: 
+        type: string
+      liabilityId: 
+        type: string
+      lineCode: 
+        type: string
+      lineSerial: 
+        type: string
+      linkageRefNo: 
+        type: string
+      linkageType: 
+        type: string
+      partyId: 
+        type: string
+      referenceNo: 
+        type: string
+      status: 
+        type: string
+      warningCode: 
+        description: "Warning Code List"
+        items: 
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+        type: array
+    type: object
+  QueryFacilityResponseDTO:
+    type: "object"
+    properties:
+      currency:
+        type: "string"
+      approvedAmount:
+        type: "string"
+      blockAmount:
+        type: "string"
+      availableAmount:
+        type: "string"
+      laibNo:
+        type: "string"
+      branch:
+        type: "string"
+      liabName:
+        type: "string"
+      mainLine:
+        type: "string"
+      lineCcy:
+        type: "string"
+      lineCode:
+        type: "string"
+      lineSerial:
+        type: "string"
+      lineDescription:
+        type: "string"
+      revolvingLine:
+        type: "string"
+      unadvised:
+        type: "string"
+      limitStatus:
+        type: "string"
+      available:
+        type: "string"
+      finalExpiryDate:
+        type: "string"
+      renewalDate:
+        type: "string"
+      lineStartDate:
+        type: "string"
+      lineExpiryDate:
+        type: "string"
+      utilizedamount:
+        type: "string"
+      amountUtilizedToday:
+        type: "string"
+      lineAmountbasis:
+        type: "string"
+      effectiveLineAmt:
+        type: "string"
+      limitAmount:
+        type: "string"
+      collateralAmount:
+        type: "string"
+      transferAmount:
+        type: "string"
+      ExcpTxnAmount:
+        type: "string"
+      ExcpBreach:
+        type: "string"
+      tenor:
+        type: "string"
+      tenorTrnDays:
+        type: "string"
+      tenorAmount:
+        type: "string"
+      tenorUtlization:
+        type: "string"
+      status:
+        type: "string"
+      restype:
+        type: "string"
+      prdRestric:
+        type: "string"
+      brnLst:
+        type: "string"
+      ccyRestr:
+        type: "string"
+      exposures:
+        type: "string"
+      prodRestriction:
+        description: "Facility Product Restriction List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ProdRestrictionDTO"
+      custRestriction:
+        description: "Facility Customer Restriction List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/CustRestrictionDTO"
+      brnRestriction:
+        description: "Facility Branch Restriction List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/BrnRestrictionDTO"
+      ccyRestriction:
+        description: "Facility Currency Restriction List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/CcyRestrictionDTO"
+      expRestriction:
+        description: "Facility Exposure Restriction List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ExpRestrictionDTO"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+    

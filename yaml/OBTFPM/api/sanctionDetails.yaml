@@ -1,0 +1,46 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  SanctionsDetailModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"
+      sanctionsResponseDate:
+        type: "string"
+      sanctionsCheckRemarks:
+        type: "string"
+      sanctionsCheckResponse:
+        type: "string"     
+      sanctionsExceptionApproved:
+        type: "string"      
+      sanctionsExceptionApprovedRemarks:
+        type: "string"    
+      sanctionsSourceName:
+        type: "string"       
+      sanctionsMatchingDataElements:
+        type: "string"  
+      domainType:
+        type: string
+      versionNum:
+        type: integer
+      sanctionsExceptionRemarks:
+        type: "string"
+      recordStat:
+        type: string
+      sanctionsApprovalDate: 
+        type: string
+      referenceNumber: 
+        type: string
+    xml:
+      name: "SanctionsDetailModel"

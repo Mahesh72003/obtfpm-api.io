@@ -1,0 +1,307 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the MT750 details of a given Trade Finance Transaction. This Microservice contains API's to,
+
+1) Record the mt750 data segment of a given Trade Finance Transaction.
+2) Update the mt750 data segment of a given Trade Finance Transaction.
+3) View the mt750 data segment of a given Trade Finance Transaction."
+  version: "1.0.0"
+  title: "MT750 Details API"
+host: "localhost:7001"
+basePath: "/tradeFinance"
+tags:
+  - name: "mt750Details"
+    description: "This service maps mt750 details to a transaction."
+schemes:
+- "http"
+paths:
+  /mt750Details:
+    post:
+      tags:
+      - "mt750Details"
+      summary: "Add mt750 details for a transaction."
+      description: ""
+      operationId: "create"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "mt750 Details that needs to be mapped to a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/MT750DetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created mt750"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "mt750Details"
+      summary: "Modify mt750 details for a transaction."
+      description: ""
+      operationId: "modify"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "mt750 Details that needs to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/MT750DetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /mt750Details/{domainId}:
+    get:
+      tags:
+      - "mt750Details"
+      summary: "Retrieve mt750 Details for a given transaction"
+      description: ""
+      operationId: "getByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/MT750DetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+        - "mt750Details"
+      summary: "Delete mt750 Details for a transaction."
+      description: ""
+      operationId: "delete"
+      consumes:
+        - "application/json"
+        - "application/xml"
+      produces:
+        - "application/xml"
+        - "application/json"
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: "body"
+          name: "body"
+          description: "mt750 Details that needs to be deleted for a transaction."
+          required: true
+          schema:
+            $ref: "#/definitions/MT750DetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /mt750Details/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "mt750Details"
+      summary: "Submit mt750."
+      description: "Submit mt750."
+      operationId: "submit"
+      parameters:
+        - name: "domainId"
+          in: "path"
+          description: "domainId for which the mt750Details have to be submitted"
+          required: true
+          type: "string"
+        - name: "latestDomainId"
+          in: "path"
+          description: "domainId for which the mt750Details have to be submitted"
+          required: true
+          type: "string"
+        - name: "oldDomainId"
+          in: "path"
+          description: "domainId for which the mt750Details have to be submitted"
+          required: true
+          type: "string"
+        - name: "versionNumber"
+          in: "path"
+          description: "versionNumber for which the mt750Details have to be submitted"
+          required: true
+          type: "integer"
+          format: "int32"
+        - name: "actionFlag"
+          in: "path"
+          description: "actionFlag for which the mt750Details have to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+
+definitions:
+  MT750DetailsDTO:
+    $ref: "#/definitions/MT750DetailsDTO"
+externalDocs:
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"

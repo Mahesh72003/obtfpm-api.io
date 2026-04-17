@@ -1,0 +1,387 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "LetterOfCreditContractService"
+schemes:
+- "http"
+paths: 
+  /fx:
+    get:
+      tags:
+      - "CommonContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performFxQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the fx Details for given fx Reference Number."
+          schema:
+            $ref: "#/definitions/FxResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /fxSummary:
+    get:
+      tags:
+      - "CommonContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performFxSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "botCurrency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "soldCurrency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "authStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "autoLiquidation"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the fx Details for given lc Reference Number."
+          schema:
+            $ref: "#/definitions/FxSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /preShipmentCreditSummary:
+    get:
+      tags:
+      - "CommonContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "preShipmentCreditSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "loanAccountNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "authStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "autoLiquidation"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the PRe shipment credit linkage Details for given contract Reference Number."
+          schema:
+            $ref: "#/definitions/PreShipCreditLinkageSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /events:
+    get:
+      tags:
+      - "CommonContractService"
+      summary: "This service retrieves the events details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performEventsQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "eventNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "eventCode"
+        in: "query"
+        required: false
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bc Details for given bc Reference Number."
+          schema:
+            $ref: "#/definitions/EventsResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /standardInstructions:
+    get:
+      tags:
+      - "CommonContractService"
+      summary: "This service retrieves the standardInstructions."
+      description: "This service retrieves the standardInstructions"
+      operationId: "getStandardInstructions"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "moduleCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "prouctCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "lcFlag"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bc Details for given bc Reference Number."
+          schema:
+            $ref: "#/definitions/StandardInstrMasterDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /commonGroupMessage:
+    get:
+      tags:
+      - "CommonContractService"
+      summary: "This service retrieves the standardInstructions."
+      description: "This service retrieves the standardInstructions"
+      operationId: "getCommonGroupMessageReferenceNumber"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bcommon group message Reference Number."
+          schema:
+            $ref: "#/definitions/CommonGroupMsgRefNoResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+definitions:    
+  FxSummaryResponseDTO:
+    $ref: "../api/fxSummary.yaml#/definitions/FxSummaryResponseDTO" 
+  FxSummaryRecordDTO:
+    $ref: "../api/fxSummary.yaml#/definitions/FxSummaryRecordDTO"  
+  FxResponseDTO:
+    $ref: "../api/fxSummary.yaml#/definitions/FxResponseDTO" 
+  PreShipCreditLinkageSummaryResponseDTO:
+    $ref: "../api/preShipmentCreditLinkageDetails.yaml#/definitions/PreShipCreditLinkageSummaryResponseDTO" 
+  PreShipCreditLinkageSummaryRecordDTO:
+    $ref: "../api/preShipmentCreditLinkageDetails.yaml#/definitions/PreShipCreditLinkageSummaryRecordDTO" 
+  StandardInstrMasterDTO:
+    $ref: "../api/customerInstructionDetails.yaml#/definitions/StandardInstrMasterDTO"
+  CommonGroupMsgRefNoResponseDTO:
+    $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMsgRefNoResponseDTO" 
+  EventsResponseDTO:
+    $ref: "../api/events.yaml#/definitions/EventsResponseDTO" 
+  EventsRecordDTO:
+    $ref: "../api/events.yaml#/definitions/EventsRecordDTO" 
+  ErrorCodeDTO:
+    type: "object"
+  WarningCodeDTO:
+    type: "object"

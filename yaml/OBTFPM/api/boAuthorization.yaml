@@ -1,0 +1,63 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  BoAuthorizationDetails:
+    properties:
+      boAuthorizationDetails:
+        description: AuthorizationDetails
+        type: object
+        items: 
+         $ref: '#/definitions/BoAuthorizationDetailsList'
+  BoAuthorizationDetailsList:
+    properties: 
+      authorizationDetails:
+        description: authorizationDetails
+        type: array
+        items: 
+         $ref: '#/definitions/BoAuthorizationDetailsModel'
+  BoAuthorizationDetailsModel:
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      applicationNumber:
+        type: string
+      processCode:
+        type: string
+      contractRefNum:
+        type: string
+      taskId:
+        type: string
+      status:
+        type: string
+      remarks:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      workFlowId:
+        type: string
+      stageId:
+        type: string
+      branchCode:
+        type: string
+      taskDefName:
+        type: string
+      userId:
+        type: string
+      contractVerNum:
+        type: string
+
+
+
+
+
+

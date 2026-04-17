@@ -1,0 +1,709 @@
+#  This source is part of the Oracle Banking. 
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service caters to maintaining templates for Import LC Transactions.
+
+This Microservice contains API's to, 
+
+1) Create Import LC Templates from a given transaction.
+2) Use the Import LC Templates for a given transaction." 
+ version: "1.0.0"
+ title: "importlctemplate Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "importlctemplate"
+   description: "This service is for Import LC Template Maintenance Service for maintaining the goods details, FFT, MIXPAY, Defer pay and document details. The service is used to add a new record, modify existing record, delete existing record and fetch valid records by template id. "
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../importlctemplate
+
+ /importlctemplate:
+  post:
+   tags:
+    - "importlctemplate"
+   summary: "Adds a new importlctemplate."
+   description: "Adds a new importlctemplate. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "importlctemplate" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new importlctemplate" 
+      required: true
+      schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TftTmIlcTemplateMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created importlctemplate" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "importlctemplate"
+   summary: "Get all valid importlctemplate."
+   description:  "Get all valid importlctemplate. This endpoints will be used to Get all valid importlctemplate maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: "userId"
+     in: "header"
+     description: "userId"
+     required: true
+     type: "string"
+   - name: "branchCode"
+     in: "header"
+     description: "branchCode"
+     required: true
+     type: "string"
+   - name: "sourceCode"
+     in: "header"
+     description: "source"
+     required: false
+     type: "string"
+     default: "OBTFPM"
+   - name: "appId"
+     in: "header"
+     description: "appId"
+     required: true
+     type: "string"
+   - name: "tenantId"
+     in: "header"
+     description: "tenantId"
+     required: false
+     type: "string"
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: beneficaryName
+     required: false
+     type: string
+   - in: query
+     name: applicantName
+     required: false
+     type: string
+   - in: query
+     name: templateDesc
+     required: false
+     type: string
+   - in: query
+     name: templateId
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TftTmIlcTemplateMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../importlctemplate/xxx
+#   DELETE    .../importlctemplate/xxx
+#   GET       .../importlctemplate/xxx
+#   GET       .../importlctemplate/xxx?version=latestrecord
+#   GET       .../importlctemplate/xxx?version=1
+
+ /importlctemplate/{id}:
+  put:
+   tags:
+    - "importlctemplate"
+   summary: "Update an existing importlctemplate."
+   description:  "Update an existing importlctemplate."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "key of the importlctemplate Maintenance"
+      required: true
+      type: "string"
+    - name: "importlctemplate"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing importlctemplate"
+      required: true
+      schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TftTmIlcTemplateMasterDTO"
+   responses:
+    200:
+     description: "Returns updated importlctemplate"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "importlctemplate"
+   summary: "Retrieves the importlctemplate by ID."
+   description:  "Retrieves the importlctemplate by ID."
+   operationId: "getById"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the importlctemplate based on given id."
+     schema:
+      $ref: "../api/templateMaster.yaml#/definitions/TftTmIlcTemplateMasterWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "importlctemplate"
+   summary: "Deletes the importlctemplate identified by given ID."
+   description:  "Deletes the importlctemplate identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Key of the importlctemplate maintenance"
+      required: true
+      type: "string"
+    - name: "importlctemplate"
+      in: "body"
+      description: Request body contain importlctemplate and Modification no of importlctemplate maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../importlctemplate/xxx/approve
+
+ /importlctemplate/{id}/approve:
+  patch:
+   tags:
+    - "importlctemplate"
+   summary: "Authorize the importlctemplate by given ID."
+   description:  "Authorize the importlctemplate identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Key of the importlctemplate maintenance"
+      required: true
+      type: "string"
+    - name: "importlctemplate"
+      in: "body"
+      description: Request body contain importlctemplate and Modification no of importlctemplate maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../importlctemplate/xxx/close
+ /importlctemplate/{id}/close:
+  patch:
+   tags:
+    - "importlctemplate"
+   summary: "Close the importlctemplate by given ID."
+   description:  "Close the importlctemplate identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Key of the importlctemplate maintenance"
+      required: true
+      type: "string"
+    - name: "importlctemplate"
+      in: "body"
+      description: Request body contain importlctemplate and Modification no of importlctemplate maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../importlctemplate/xxx/reopen
+
+ /importlctemplate/{id}/reopen:
+  patch:
+   tags:
+    - "importlctemplate"
+   summary: "reopen the importlctemplate by given ID."
+   description:  "reopen the importlctemplate identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Key of the importlctemplate maintenance"
+      required: true
+      type: "string"
+    - name: "importlctemplate"
+      in: "body"
+      description: Request body contain importlctemplate and Modification no of importlctemplate maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../importlctemplate/xxx/unauthorized
+
+ /importlctemplate/{id}/unauthorized:
+  get:
+   tags:
+    - "importlctemplate"
+   summary: "Retrives the importlctemplate by given ID."
+   description:  "Retrives the importlctemplate identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the importlctemplate based on given id."
+     schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TftTmIlcTemplateMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../importlctemplate/xxx/history
+
+ /importlctemplate/{id}/history:
+  get:
+   tags:
+    - "importlctemplate"
+   summary: "Retrives the importlctemplate by given ID."
+   description:  "Retrives the importlctemplate by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "userId"
+      in: "header"
+      description: "userId"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "branchCode"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    - name: "tenantId"
+      in: "header"
+      description: "tenantId"
+      required: false
+      type: "string"
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the importlctemplate based on given id."
+     schema:
+       $ref: "../api/templateMaster.yaml#/definitions/TftTmIlcTemplateMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ PagingDto:
+  type: object
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object

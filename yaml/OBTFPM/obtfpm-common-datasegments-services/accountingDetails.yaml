@@ -1,0 +1,441 @@
+basePath: /tradeFinance/settlement/v1
+host: "localhost:7001"
+info: 
+  description: "This service caters to tracking the Accounting details of a given Trade Finance Transaction. This Microservice contains API's to,\n\
+      1) Record the AccountingDetails data segments for a given Trade Finance Transaction. 2) Update the AccountingDetails data segments for a given Trade Finance Transaction. "
+  title: "AccountingDetails REST service"
+  version: "1.0.1"
+paths: 
+  /accountingDetails: 
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: ""
+      operationId: addAccountingDetails
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "AccountingDetails that needs to be mapped to a transaction."
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/AccountingDetailsDTO"
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        201: 
+          description: "successful operation"
+          headers: 
+            Location: 
+              description: "URL of newly created collateral"
+              type: string
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405: 
+          description: "Invalid input"
+      summary: "Adds AccountingDetails for a transaction."
+      tags: 
+        - AccountingDetails
+    put: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: ""
+      operationId: modifyAccountingDetails
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "AccountingDetails that needs to be modified for a transaction."
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/AccountingDetailsDTO" 
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        200: 
+          description: "successful operation"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Modify AccountingDetails for a transaction."
+      tags: 
+        - AccountingDetails
+  ? "/accountingDetails/{domainId}"
+  : 
+    delete: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: ""
+      operationId: deleteAccountingDetails
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Status values that need to be considered for filter"
+          in: path
+          name: domainId
+          required: true
+          type: string
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        200: 
+          description: "successful operation"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Delete AccountingDetails for a transaction."
+      tags: 
+        - AccountingDetails
+    get: 
+      description: ""
+      operationId: getAccountingDetailsByDomainId
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          description: "Status values that need to be considered for filter"
+          in: path
+          name: domainId
+          required: true
+          type: string
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/AccountingDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve AccountingDetails for a given transaction"
+      tags: 
+        - AccountingDetails
+    patch: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: ""
+      operationId: updateAccountingDetails
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "AccountingDetails that needs to be updated for a transaction."
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/AccountingDetailsDTO"
+        - 
+          description: "Status values that need to be considered for filter"
+          in: path
+          name: domainId
+          required: true
+          type: string
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        200: 
+          description: "successful operation"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Update AccountingDetails for this transaction."
+      tags: 
+        - AccountingDetails
+  /accountingDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "AccountingDetails"
+      summary: "submit AccountingDetails."
+      description: "submit AccountingDetails."
+      operationId: "submitAccountingDetails"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the AccountingDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the AccountingDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the AccountingDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the AccountingDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the AccountingDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /accountingDetails/delete/{domainId}/:
+    delete:
+      tags:
+        - "AccountingDetails"
+      summary: "delete AccountingDetailsByDomainId"
+      description: "delete AccountingDetailsByDomainId"
+      operationId: "deleteAccountingDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the AccountingDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+schemes: 
+  - https
+swagger: "2.0"
+tags: 
+  - 
+    description: "API for Accounting Details service Operations"
+    name: AccountingDetails
+definitions:
+  AccountingDetailsModel:
+    $ref: "../api/accountingDetails.yaml#/definitions/AccountingDetailsModel"
+  AccountingDetailsDTO:
+    $ref: "../api/accountingDetails.yaml#/definitions/AccountingDetailsDTO"
+externalDocs: 
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"

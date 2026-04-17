@@ -1,0 +1,127 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CustomerAddressDetailsMasterCollection:
+    description: "Collection of product."
+    properties:
+      data:
+        items:
+          $ref: "#/definitions/CustomerAddressDetailsResponseDTO"
+        type: array
+    type: object
+
+  CustomerAddressDetailsResponseDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        customerNo:
+          type: "string"
+        location:
+          type: "string"
+        media:
+          type: "string"
+        address1:
+          type: "string"
+        address2:
+          type: "string"
+        address3:
+          type: "string"
+        address4:
+          type: "string"
+        language:
+          type: "string"
+        testKeyword:
+          type: "string"
+        country:
+          type: "string"
+        name:
+          type: "string"
+        answerBack:
+          type: "string"
+        testRequired:
+          type: "string"
+        toBeEmailed:
+          type: "string"
+        holdMail:
+          type: "string"
+        orderingCustId:
+          type: "string"
+        orderingCustName:
+          type: "string"
+        orderingCustAdd1:
+          type: "string"
+        orderingCustAdd2:
+          type: "string"
+        orderingCustAdd3:
+          type: "string"
+        deliveryBy:
+          type: "string"
+        module:
+          type: "string"
+        productType:
+          type: "string"
+        tfpmTmMsgAddressDetailsList:
+          type: array
+          items:
+           $ref: '#/definitions/MessageAddressDTO'
+  MessageAddressDTO:
+    type: object
+    properties:
+      keyId:
+        type: "string"
+      msgType:
+        type: "string"
+      module:
+        type: "string"
+      branch:
+        type: "string"
+      noOfCopies:
+        type: "number"
+      custAccNo:
+        type: "string"
+      primaryAddress:
+        type: "string"
+      confMatching:
+        type: "string"
+      location:
+        type: "string"
+      media:
+        type: "string"
+      customerNo:
+        type: "string"
+      productType:
+        type: "string"
+      eventCode:
+        type: "string"
+      emailAddress:
+        type: "string"
+  EmailAddressCollection:
+    description: "Collection of email address."
+    properties:
+      data:
+        items:
+          $ref: "#/definitions/EmailAddressResponseDTO"
+        type: array
+    type: object
+
+  EmailAddressResponseDTO:
+    type: "object"
+    properties:
+      customerNo:
+        type: "string"
+      email1:
+        type: "string"
+      email2:
+        type: "string"
+  GenericDto:
+    allOf:
+      - discriminator: resource_type
+        type: object

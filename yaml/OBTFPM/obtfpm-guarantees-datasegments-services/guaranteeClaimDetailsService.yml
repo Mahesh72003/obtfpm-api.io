@@ -1,0 +1,501 @@
+
+basePath: /guaranteeClaimDetails
+definitions: 
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Guarantee Claim Service"
+  version: "1.0.0"
+paths: 
+  /guaranteeClaim: 
+    get: 
+      description: "Create a new Guarantee Claim  Lodging"
+      operationId: getGuaranteeClaimByApplicationNumber
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting  Guarantee Claim details for an application number"
+      tags: 
+        - GuaranteeClaimService
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving  Guarantee Claim details."
+      operationId: createGuaranteeClaim
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        405: 
+          description: "Invalid input"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving  Guarantee claim details."
+      tags: 
+        - GuaranteeClaimService
+  /guaranteeClaim/createGuaranteeClaimIndexData:
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving  Guarantee Claim details."
+      operationId: createGuaranteeClaimIndexData
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the guarantee claim identified by given ID."
+      tags: 
+        - GuaranteeClaimService  
+  /guaranteeClaim/{id}:  
+    put: 
+      description: "Service for updating multiple sub resources of  GuaranteeClaim details."
+      operationId: modifyGuaranteeClaim
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Guarantee Claim details."
+      tags: 
+        - GuaranteeClaimService       
+    patch: 
+      description: "Service for updating mutliple sub resources of Guarantee Claim Details  ."
+      operationId: updateGuaranteeClaim
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Guarantee Claim Details  ."
+      tags: 
+        - GuaranteeClaimService
+    delete: 
+      description: "Deletes the Guarantee Claim details identified by given ID."
+      operationId: deleteGuaranteeClaim
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Id of the guarantee claim details that needs to be deleted"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the guarantee claim identified by given ID."
+      tags: 
+        - GuaranteeClaimService            
+    get: 
+      description: "Service for getting guarantee claim details for a specific ID."
+      operationId: getGuaranteeClaimById
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Guarantee claim details for a specific ID."
+      tags: 
+        - GuaranteeClaimService
+  /guaranteeClaim/final/{applicationNumber}/{actionFlag}:
+    post:
+      description: "Submit guarantee claim Details."
+      operationId: submitGuaranteeClaim
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+        -
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          name: actionFlag
+          in: path
+          required: true
+          type: string
+                 
+      responses: 
+        201: 
+          description: ""
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Submit Guarantee Claim Details."
+      tags: 
+        - GuaranteeClaimService 
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: GuaranteeClaimService

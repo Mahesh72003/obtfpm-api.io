@@ -1,0 +1,40 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  KYCCheckRequestDTO: 
+    properties: 
+      partyDetails: 
+        items: 
+          $ref: "#/definitions/Party"
+        type: array
+      referenceNumber: 
+        type: string
+    type: object
+  KYCCheckResponse: 
+    properties: 
+      kycCheckDetails: 
+        items: 
+          $ref: "#/definitions/KYCCheckStatus"
+        type: array
+      kycCheckStatus: 
+        type: string
+    type: object
+  KYCCheckStatus: 
+    properties: 
+      kycStatus: 
+        type: string
+      partyId: 
+        type: string
+      validTill: 
+        format: date-time
+        type: string
+      verifiedOn: 
+        format: date-time
+        type: string
+    type: object 

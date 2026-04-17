@@ -1,0 +1,108 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LetterOfCreditIndexModelDTO:
+    type: "object"
+    $ref: "#/definitions/LetterOfCreditIndexDataModel"
+  LetterOfCreditIndexDataModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      msgCreationDt:
+        type: "string"
+      customContact:
+        type: "string"
+      customContact2:
+        type: "string"  
+      methodOfIssue:
+        type: "string"
+      debitAccountNo:
+        type: "string"
+      bankChargesPayableBy:
+        type: "string"
+      chargesInfo:
+        type: "string"
+      chargesDebitAccountNo:
+        type: "string"
+      confirmationChargesPayableBy:
+        type: "string"
+      transportMode:
+        type: "string"
+      forwardContractRefNo:
+        type: "string"
+      applicantUndertaking:
+        type: "string"
+      corporateToBankInfo:
+        type: "string"
+      fileIdentification:
+        type: "string"
+      customerIdentifier:
+        type: "string"
+      referenceNo:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      acceptanceInstructions:
+        type: "string"
+      insurancePercentage:
+         type: "number"
+      transactionReferenceNo:
+        type: "string"
+      customerBusinessReference:
+        type: "string"
+      bankBusinessReference:
+        type: "string"
+      textPurpose:
+        type: "string"
+      bankReferenceNumber:
+        type: "string"
+      customerReferenceNumber:
+        type: "string"
+      isDebitAccNoValid:
+        type: "string"
+      isSettlementValid:
+        type: "string"
+      isDebitAccNoSimulated:
+        type: "string"
+      isSettlementAccNoSimulated:
+        type: "string"
+      isForwardContractValid:
+        type: "string"
+      isRMAEnabled:
+        type: "string"
+      documentaryCreditNumberSwift:
+        type: "string"  
+      amendmentDate: 
+        type: "string"
+      amendmentNumber:
+        type: "integer"
+      isValidAmendDate:
+         type:  "string"
+      isValidAmendNum:
+         type:  "string" 
+      isValidMethodOfIssue:
+         type:  "string"       
+                       
+    xml:
+      name: "LetterOfCreditIndexDetailsModel"
+      
+  LetterOfCreditIndexDataDTO:
+    type: "object"
+    properties:
+      letterOfCreditIndexData:
+        $ref: "#/definitions/LetterOfCreditIndexDataModel"
+    xml:
+      name: "LetterOfCreditIndexDataDTO"    
+

@@ -1,0 +1,136 @@
+--- 
+basePath: /api/1.0
+consumes: 
+  - application/json
+  - application/xml
+definitions:
+  InlineResponseCheck:
+    type: "object"
+host: "api-plato.us.oracle.com:8080"
+info: 
+  description: "This is a Stage Management Service service.  You can find out more about Swagger at [swagger.io](http://swagger.io) and about data types at [Swagger Data Types](https://swagger.io/docs/specification/data-models/data-types/)"
+  title: "Stage Management Services"
+  version: "1.0.0"
+paths: 
+  /: 
+    post: 
+      description: "Generates Application Number for Given Process, initiates a task in SOA and saves data in parent domain."
+      operationId: create
+      parameters: 
+        - 
+          description: "Request Body that contains Attribute data required for Generating Application Number"
+          in: body
+          name: create
+          required: true
+          schema: 
+            $ref: "../api/initiateTaskDetails.yaml#/definitions/InitiateFacadeModel"
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branch
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+      responses: 
+        200: 
+          description: "Successful retrieved the Application Number"
+          schema: 
+            $ref: "../api/sequenceGenerator.yaml#/definitions/SequenceGeneratorModel"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      tags: 
+        - "StageManagement"
+ 
+  /{domainId}:
+    post: 
+      description: "Updates stage of a given transaction based on completion of required Data Segments"
+      operationId: update
+      parameters: 
+        - 
+          description: "Request Body that contains Attribute data required for Generating Application Number and creating a task in BPMN"
+          in: body
+          name: update
+          required: true
+          schema: 
+            $ref: "../api/stageUpdateDetails.yaml#/definitions/StageUpdateModel"
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branch
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: domainId
+          in: path
+          name: domainId
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Successful retrieved the Application Number"
+          schema: 
+            $ref: "#/definitions/InlineResponseCheck"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Checks if valid data segments are completed and then updates the event in BPMN"
+      tags: 
+        - "StageManagement"
+schemes: 
+  - https
+swagger: "2.0"
+tags: 
+  - 
+    description: "API for Initiating a Transaction and updating the Transactions"
+    name: "Stage Management Service"

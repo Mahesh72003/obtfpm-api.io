@@ -1,0 +1,32 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateAssetsCategoriesModel: 
+    type: "object"
+    properties: 
+      assetExpprshpCategory: 
+        items: 
+          $ref: "./assetExpprshpCategory.yaml#/definitions/AssetExpprshpCategoryModel"
+        type: array	
+      assetExpposhpCategory: 
+        items: 
+          $ref: "./assetExpposhpCategory.yaml#/definitions/AssetExpposhpCategoryModel"
+        type: array	
+      assetImpbdisCategory: 
+        items: 
+          $ref: "./assetImpbdisCategory.yaml#/definitions/AssetImpbdisCategoryModel"
+        type: array	
+      assetImpblnCategory: 
+        items: 
+          $ref: "./assetImpblnCategory.yaml#/definitions/AssetImpblnCategoryModel"
+        type: array	
+      assetImpbadvCategory: 
+        items: 
+          $ref: "./assetImpbadvCategory.yaml#/definitions/AssetImpbadvCategoryModel"
+        type: array	

@@ -1,0 +1,67 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AssigneeDtlsResponseDTO:
+    type: "object"
+    properties:
+     data:
+      type: "array"
+      items:
+       $ref: "#/definitions/AssigneeDtlsResponseModel"
+    xml:
+      name: "AssigneeDtlsResponseDTO"   
+  AssigneeDtlsResponseModel:
+    type: "object"
+    properties:
+      thirdPtyId:
+        type: "string"
+      thirdptyName:
+        type: "string"
+      addressLine1:
+        type: "string"
+      addressLine2:
+        type: "string"
+      addressLine3:
+        type: "string"
+      addressLine4:
+        type: "string"
+      pinCode:
+        type: "string"
+      country:
+        type: "string"
+      branchCode:
+        type: "string"
+      remarks:
+        type: "string"
+      language:
+        type: "string"
+      bicCode:
+        type: "string"
+      hostCode:
+        type: "string"
+      thirdPartyCategory:
+        type: "string"
+      recordStat:
+        type: "string"
+      authStat:
+        type: "string"
+      modNo:
+        type: "integer"
+      makerId:
+        type: "string"
+      makerDtStamp:
+        type: "string"
+      checkerId:
+        type: "string"
+      checkerDtStamp:
+        type: "string"
+      onceAuth:
+        type: "string"
+    xml:
+      name: "AssigneeDtlsResponseModel"

@@ -1,0 +1,474 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : tfpm
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server tfpmtmprocruleapprlvl server." 
+ version: "1.0.0"
+ title: "tfpmtmprocruleapprlvl Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "tfpmtmprocruleapprlvl"
+   description: "Banks would want to have maker and checker/s mechanism in place as a riks and control measure.The number of checkers would depend on the complexity of the transaction or amount of the transaction.OBTFPM should allow configuration of one to 3 users for approval based on the branch Currency and amount of the transaction.In case of non -branch currency transactions, the system should apply the branch currency equivalent to determine the number of users.The existing process should be changed to get the approval levels and based on the approval levels the process should perform the Level1, Level2, Level 3 or Level 4 approvals "
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../tfpmtmprocruleapprlvl
+
+ /tfpmtmprocruleapprlvl:
+  post:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Adds a new tfpmtmprocruleapprlvl."
+   description: "Adds a new tfpmtmprocruleapprlvl. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "tfpmtmprocruleapprlvl" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new tfpmtmprocruleapprlvl" 
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmProcRuleApprlvlDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new tfpmtmprocruleapprlvl" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created tfpmtmprocruleapprlvl" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Get all valid tfpmtmprocruleapprlvl."
+   description:  "Get all valid tfpmtmprocruleapprlvl. This endpoints will be used to Get all valid tfpmtmprocruleapprlvl maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: aprovalCount
+     required: false
+     type: integer
+   - in: query
+     name: id
+     required: false
+     type: string
+   - in: query
+     name: levelCode
+     required: false
+     type: string
+   - in: query
+     name: processCode
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "#/definitions/TfpmTmProcRuleApprlvlCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../tfpmtmprocruleapprlvl/xxx
+#   DELETE    .../tfpmtmprocruleapprlvl/xxx
+#   GET       .../tfpmtmprocruleapprlvl/xxx
+#   GET       .../tfpmtmprocruleapprlvl/xxx?version=latestrecord
+#   GET       .../tfpmtmprocruleapprlvl/xxx?version=1
+
+ /tfpmtmprocruleapprlvl/{id}:
+  put:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Update an existing tfpmtmprocruleapprlvl."
+   description:  "Update an existing tfpmtmprocruleapprlvl."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the tfpmtmprocruleapprlvl Maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleapprlvl"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing tfpmtmprocruleapprlvl"
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmProcRuleApprlvlDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record tfpmtmprocruleapprlvl" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated tfpmtmprocruleapprlvl"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Retrieves the tfpmtmprocruleapprlvl by ID."
+   description:  "Retrieves the tfpmtmprocruleapprlvl by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tfpmtmprocruleapprlvl based on given id."
+     schema:
+      $ref: "#/definitions/TfpmTmProcRuleApprlvlWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Deletes the tfpmtmprocruleapprlvl identified by given ID."
+   description:  "Deletes the tfpmtmprocruleapprlvl identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleapprlvl maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleapprlvl"
+      in: "body"
+      description: Request body contain tfpmtmprocruleapprlvl and Modification no of tfpmtmprocruleapprlvl maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tfpmtmprocruleapprlvl/xxx/approve
+
+ /tfpmtmprocruleapprlvl/{id}/approve:
+  patch:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Authorize the tfpmtmprocruleapprlvl by given ID."
+   description:  "Authorize the tfpmtmprocruleapprlvl identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleapprlvl maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleapprlvl"
+      in: "body"
+      description: Request body contain tfpmtmprocruleapprlvl and Modification no of tfpmtmprocruleapprlvl maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tfpmtmprocruleapprlvl/xxx/close
+ /tfpmtmprocruleapprlvl/{id}/close:
+  patch:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Close the tfpmtmprocruleapprlvl by given ID."
+   description:  "Close the tfpmtmprocruleapprlvl identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleapprlvl maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleapprlvl"
+      in: "body"
+      description: Request body contain tfpmtmprocruleapprlvl and Modification no of tfpmtmprocruleapprlvl maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tfpmtmprocruleapprlvl/xxx/reopen
+
+ /tfpmtmprocruleapprlvl/{id}/reopen:
+  patch:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "reopen the tfpmtmprocruleapprlvl by given ID."
+   description:  "reopen the tfpmtmprocruleapprlvl identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleapprlvl maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleapprlvl"
+      in: "body"
+      description: Request body contain tfpmtmprocruleapprlvl and Modification no of tfpmtmprocruleapprlvl maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../tfpmtmprocruleapprlvl/xxx/unauthorized
+
+ /tfpmtmprocruleapprlvl/{id}/unauthorized:
+  get:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Retrives the tfpmtmprocruleapprlvl by given ID."
+   description:  "Retrives the tfpmtmprocruleapprlvl identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tfpmtmprocruleapprlvl based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmProcRuleApprlvlCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../tfpmtmprocruleapprlvl/xxx/history
+
+ /tfpmtmprocruleapprlvl/{id}/history:
+  get:
+   tags:
+    - "tfpmtmprocruleapprlvl"
+   summary: "Retrives the tfpmtmprocruleapprlvl by given ID."
+   description:  "Retrives the tfpmtmprocruleapprlvl by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tfpmtmprocruleapprlvl based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmProcRuleApprlvlCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object

@@ -1,0 +1,136 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CollateralDetailModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainType:
+        type: "string"
+      collateralType:
+        type: "string"
+      collateralPercentage:
+        type: "number"
+      currencyCode:
+        type: "string"
+      contributionAmount:
+        type: "number"
+      settlementAccount:
+        type: "string"
+      settlementAccountBranch:
+        type: "string"
+      versionNumber:
+        type: integer
+      blockStatus:
+        type: "string"
+      recordStat:
+        type: "string"
+      settlementAccountCurrency:
+        type: "string"
+      responseMessage:
+        type: "string"
+      accountAvailableAmount:
+        type: number
+      blockNumber:
+        type: "string"
+      oldContributionCurrencyCode:
+        type: "string"
+      oldContributionAmount:
+        type: "number"
+      settlementAcctCustomerId:
+        type: "string"
+      sequenceNumber:
+        type: "integer"
+      exchangeRate:
+        type: "number"
+        format: "double"
+      contributionAmountAccountCCY:
+        type: "number"
+      originalExchangeRate:
+        type: "number"
+        format: "double"
+      splitAmountTag:
+        type: "string"
+    xml:
+      name: "CollateralDetailModel"
+  CollateralDetailDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"
+      collaterals:
+        type: array
+        items:
+          $ref: "#/definitions/CollateralDetailModel"
+    xml:
+      name: "CollateralDetailDTO"
+  CollateralDetails: 
+    description: "Collateral Details "
+    properties: 
+      accountCcy: 
+        description: "account Ccy"
+        type: string
+      amount: 
+        description: Amount
+        type: number
+      amountBlockRef: 
+        description: "amount Block Ref"
+        type: string
+      amountBlockStatus: 
+        description: "amount Block Status"
+        type: string
+      amtBlockException: 
+        description: "amt Block Exception"
+        type: string
+      applicationNumber: 
+        description: "application Number"
+        type: string
+      branchCode: 
+        description: "branch Code"
+        type: string
+      currency: 
+        description: currency
+        type: string
+      description: 
+        description: description
+        type: string
+      exchangeRate:
+        type: "number"
+        format: "double"
+      percent: 
+        description: percent
+        type: string
+      rmRemarks: 
+        description: rmRemarks
+        type: string
+      settlementAccount: 
+        description: "Settlement Account"
+        type: string
+      collateralCurrency:
+        type: "string"
+      collateralAmount:
+        type: "number"
+      cashCollateralPercentage:
+        type: "number"
+      cashCollateralExchangeRate:
+        type: "number"
+        format: "double"
+      sequenceNumber:
+        type: "integer"
+      settlementAcctCustomerId:
+        type: "string"
+      originalExchangeRate:
+        type: "number"
+        format: "double"
+      splitAmountTag:
+        type: "string"
+    type: object        

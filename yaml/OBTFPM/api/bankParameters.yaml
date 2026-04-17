@@ -1,0 +1,66 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmBankParametersCollection: 
+    description: "Collection of bankparameters."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfpmTmBankParametersDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  TfpmTmBankParametersDTO:
+    description: "TfpmTmBankParametersDTO."
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+     bankCode:
+      type: string
+      description: ""
+     bankName:
+      type: string
+      description: ""
+     defaultUser:
+      type: string
+      description: ""
+     defaultUserid:
+      type: string
+      description: ""
+     preLiqdDays:
+      type: number
+      description: ""
+     relEarmarkHandoff:
+      type: string
+      description: ""
+     relAmtblkHandoff:
+      type: string
+      description: ""  
+     tag20Mask:
+      type: string
+      description: ""
+    required:
+     - bankCode
+  TfpmTmBankParametersWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmBankParametersDTO"     
+  GenericDto: 
+    allOf: 
+      - type: object
+        discriminator: resource_type
+  PagingDto:
+   type: object
+   properties:
+    totalResults:
+     type: integer         

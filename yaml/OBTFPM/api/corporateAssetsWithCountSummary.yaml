@@ -1,0 +1,20 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateAssetsWithCountSummaryModel: 
+    type: "object"
+    properties: 
+      name: 
+        type: string
+      totalValue: 
+        type: number
+      categoryList: 
+        items: 
+          $ref: "./corporateAssetsCategoriesWithCount.yaml#/definitions/CorporateAssetsCategoriesWithCountModel"
+        type: array

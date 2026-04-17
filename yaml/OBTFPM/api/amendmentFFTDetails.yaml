@@ -1,0 +1,40 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ AmendmentFftDetailModel: 
+    properties: 
+      amendmentStatus: 
+        type: string
+      initialDiscrepant: 
+        type: string
+      initialDomainType: 
+        type: string
+      initialFftCode: 
+        type: string
+      initialFftDesc: 
+        type: string
+      initialFftType: 
+        type: string
+      initialReceivedDescription: 
+        type: string
+      latestDiscrepant: 
+        type: string
+      latestDomainType: 
+        type: string
+      latestFftCode: 
+        type: string
+      latestFftDesc: 
+        type: string
+      latestFftType: 
+        type: string
+      latestReceivedDescription: 
+        type: string
+    type: object
+    xml: 
+      name: amendmentFftDetailsSummary

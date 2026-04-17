@@ -1,0 +1,78 @@
+
+basePath: /tradeFinance/operationcodedetails-services
+host: "localhost:7001"
+info: 
+  title: "Completed task  Details Microservice"
+  version: "1.0.0"
+paths: 
+  /completedtaskdetails: 
+    get: 
+      description: "Service for getting completed tasks details for a process and application number"
+      operationId: getcompletedtaskdetails
+      parameters: 
+        - 
+          in: query
+          name: processCode
+          required: true
+          type: string
+        - 
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/processRuleDetails.yaml#/definitions/completedTaskDetailsList"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting operation types"
+      tags: 
+        - completedtaskdetails
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: completedTaskDetailsService

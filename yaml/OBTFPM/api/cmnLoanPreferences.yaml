@@ -1,0 +1,76 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmnLoanPreferencesDTO: 
+    properties: 
+      branchCode: 
+        type: string
+      cmnLoanPreferenceDetails: 
+        $ref: "#/definitions/CmnLoanPreferencesModel"
+      domainId: 
+        type: string
+    required: 
+      - domainId
+    type: object
+  CmnLoanPreferencesModel: 
+    properties: 
+      ccyMismatch: 
+        type: string
+      collateralAmtLiqd: 
+        type: number
+      creditLine: 
+        type: string
+      domainId: 
+        type: string
+      exchangeRate: 
+        type: number
+      facailityId: 
+        type: string
+      fxLinkageAvailable: 
+        type: string
+      fxReferenceNumber: 
+        type: string
+      id: 
+        type: string
+      liabilityId: 
+        type: string
+      lineSerial: 
+        format: int32
+        type: integer
+      liquidationContract: 
+        type: string
+      loanAmount: 
+        type: number
+      loanAmountRequired: 
+        type: number
+      loanCcy: 
+        type: string
+      loanMaturityDate: 
+        type: string
+      loanProductCode: 
+        type: string
+      loanProductDesc: 
+        type: string
+      loanValueDate: 
+        type: string
+      rateType: 
+        type: string
+      recordStat: 
+        type: string
+      tenor: 
+        type: string
+      tenorUnits: 
+        format: int32
+        type: integer
+      versionNumber: 
+        format: int32
+        type: integer
+    type: object
+    xml: 
+      name: cmnLoanPreferences

@@ -1,0 +1,80 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfpmTmPiiMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     className:
+      type: string
+      description: ""
+     methodName:
+      type: string
+      description: ""
+     TfpmTmPiiMasterDetailDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TfpmTmPiiMasterDetailDTO'
+ TfpmTmPiiMasterDetailDTO:
+  type: object
+  properties:
+     id:
+      type: string
+      description: ""
+     mask:
+      type: string
+      description: ""
+     nodePath:
+      type: string
+      description: ""
+     piiMasterId:
+      type: string
+      description: ""
+     recordStatus:
+      type: string
+      description: ""
+ TfpmTmPiiMasterCollection: 
+  description: "Collection of pii."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmPiiMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ TfpmTmPiiMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfpmTmPiiMasterDTO" 
+    
+ maskedData:
+    type: "object"
+    properties:
+      data:
+        type: "object"
+ unMaskedData:
+    type: "object"
+    properties:
+      className:
+        type: "string"
+      methodName:
+        type: "string"
+      data:
+        type: "object"    
+ GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+ PagingDto:
+  type: "object"         

@@ -1,0 +1,41 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DraftModel:
+    type: object
+    properties:
+      draftName:
+        type: string
+      draftAmount:
+        type: number
+      versionNum:
+        type: integer
+      id:
+        type: string
+      domainType:
+        type: string
+      isExisting:
+        type: string   
+      recordStat:
+        type: string
+    xml:
+      name: Draft
+  DraftDTO:
+    type: object
+    required:
+      - domainId
+    properties:
+      domainId:
+        type: string
+      drafts:
+        type: array
+        items:
+          $ref: '#/definitions/DraftModel'
+    xml:
+      name: DraftDTO      

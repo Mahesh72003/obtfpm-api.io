@@ -1,0 +1,1213 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  ContractNumberDTO:
+    description: "ContractNumberDTO."
+    type: "object"
+    properties:
+      contractReferenceNo:
+        type: "string"
+      userReferenceNo:
+        type: "string"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+
+  ContractRequestDTO: 
+    properties: 
+      abkName: 
+        type: string
+      unTransformedBOContractDtls:
+        description: Actual copy of BO contract details
+        type: object
+        additionalProperties:
+          type: object
+      product_ext:
+        description: extended object to obrh
+        type: string
+      productType:
+        type: string  
+      abkPartyId: 
+        type: string
+      accountingDetails: 
+        items: 
+          $ref: "./accountingDetails.yaml#/definitions/AccountingDetailsModel"
+        type: array
+      ackAccountIdentification:
+        type: "string"
+      ackDateOfMessage:
+        type: "string"
+      ackChargesAmount:
+        type: "number"
+      ackBankAccount:
+        type: "string"  
+      ackChargesDetails:
+        type: "string"
+      ackChargesCurrencyCode:
+        type: "string"
+      messageDetails:
+        items:
+          $ref: "./verificationDetails.yaml#/definitions/VerificationDetailsModel"
+        type: array
+      letterOfCreditAdditionalDetails:
+        $ref: "./lcAdditionalDetails.yaml#/definitions/LetterOfCreditAdditionalDetailsModel"
+        type: object
+      letterOfCreditIndexData:
+        $ref: "./lcIndexData.yaml#/definitions/LetterOfCreditIndexDataModel"
+        type: object
+      remarksDetails:
+        items: 
+          $ref: "./commentDetails.yaml#/definitions/CommentModel"
+        type: array
+      eventDetails:
+        items:
+          $ref: "./events.yaml#/definitions/EventsRecordDTO"
+        type: array
+      additionalAmountCovered: 
+        type: string
+      additionalAttributes: 
+        additionalProperties: 
+          items: 
+            $ref: "./additionalFields.yaml#/definitions/AdditionalAttributes"
+          type: array
+        type: object
+      adviceDetails: 
+        items: 
+          $ref: "./adviceDetails.yaml#/definitions/AdviceDetailsModel"
+        type: array
+      assigneeDtls: 
+        items: 
+          $ref: "./assigneeDtls.yaml#/definitions/AssigneeDetailModel"
+        type: array
+      DocumentsMasterModelList:
+        items: 
+          $ref: "./documentsReferenceDetails.yaml#/definitions/DocumentsReferenceModel"
+        type: array
+      otherBankInterestDetails: 
+        items: 
+          $ref: "./otherBankDetails.yaml#/definitions/OtherBankInterestDetailsModel"
+        type: array
+      amendmentChargePayableBy: 
+        type: string
+      amount: 
+        type: string
+      appSubmittedVia: 
+        type: string
+      rebateAmount:
+        type: number
+      applicableRule: 
+        type: string
+      applicableRuleNarrative: 
+        type: string        
+      applicationNumber: 
+        type: string
+      availableBy: 
+        type: string
+      availableWith: 
+        type: string
+      autoExtnFinalExpiryDate:
+        type: "string"  
+      autoExtnPeriod:
+        type: "string"           
+      benConsentReq: 
+        type: string
+      benPartyId: 
+        type: string
+      branch: 
+        type: string
+      branchName: 
+        type: string
+      carrierDetails: 
+        items: 
+          $ref: "./carrierDetails.yaml#/definitions/CarrierModel"
+        type: array
+      carrierName1: 
+        type: string
+      carrierName2: 
+        type: string  
+      charegsNarrative: 
+        type: string
+      chargeClaimAccountInst: 
+        type: string
+      chargeClaimAmount: 
+        type: number
+      chargeClaimCCY: 
+        type: string
+      chargeClaimDate: 
+        type: string
+      chargeDetails: 
+        items: 
+          $ref: "./chargeDetails.yaml#/definitions/ChargeDetails"
+        type: array
+      chargesFromBEN: 
+        type: string
+      chargesFromISB: 
+        type: string
+      charges: 
+        type: string        
+      claimAmount: 
+        type: number
+      claimDate: 
+        type: string
+      claimExpDate: 
+        type: string        
+      claimSeqNo: 
+        type: string
+      collateralDetails: 
+        items: 
+          $ref: "./collateralDetails.yaml#/definitions/CollateralDetails"
+        type: array
+      depositLinkageDetails: 
+        items: 
+          $ref: "./depositLinkageDetails.yaml#/definitions/DepositLinkageDetailsModel"
+        type: array
+      commissionDetails: 
+        items: 
+          $ref: "./commisionDetails.yaml#/definitions/CommissionDetails"
+        type: array
+      confirmationAmount: 
+        type: number
+      confirmationInstruction: 
+        type: string
+      extendConfirmation: 
+        type: string
+      expiryCondition: 
+        type: string
+      confirmationPartyType: 
+        type: string
+      confirmationPercentage: 
+        type: number
+      contractRefNum: 
+        type: string
+      currency: 
+        type: string
+      custRefNo: 
+        type: string
+      tenor: 
+        type: string
+      bankGuaranteeNumber:
+        type: "string"
+      customerId: 
+        type: string
+      customerName: 
+        type: string
+      customerType: 
+        type: string
+      commonGroupMessageDetails:
+        $ref: "./commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsModel"
+      commonGroupMessageTransactionDetails:
+        $ref: "./commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageTransactionDetailsModel"
+      customerInstructionDetails:
+        items:
+          $ref: "./customerInstructionDetails.yaml#/definitions/CustomerInstructionDetailsModel"
+        type: array
+      dateOfShipment: 
+        type: string
+      deliveryOfOriginalUndertaking:
+        type: "string"  
+      deliveryOfOriginalUndertakingNarrative:
+        type: "string"   
+      deliveryToCollectionBy:
+        type: "string"
+      deliveryToCollectionByNarrative:
+        type: "string"
+      demandIndicator:
+        type: string        
+      discrepancyDetails: 
+        items: 
+          $ref: "./discrepancyDetails.yaml#/definitions/DiscrepancyDetailsModel"
+        type: array
+      docRequiredDetails: 
+        items: 
+          $ref: "./docRequiredDetails.yaml#/definitions/DocRequiredDetails"
+        type: array
+      documentaryCollectionDetails: 
+        $ref: "./documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsModel"
+      shippingGuaranteeLinkage: 
+        items: 
+          $ref: "./shippingGuaranteeLinkage.yaml#/definitions/ShippingGuaranteeLinkageModel"
+        type: array   
+      shippingGuaranteeDetails:
+        $ref: "./shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsModel" 
+      guaranteeClaimDetails:
+        $ref: "./guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"
+      guaranteeClaimIndexData:
+        $ref: "./guaranteeClaimIndexData.yaml#/definitions/GuaranteeClaimIndexDataModel" 
+        type: object
+      tenorDetails: 
+        $ref: "./tenorDetails.yaml#/definitions/TenorDetailsDTO"
+        type: object
+      documentaryCreditAmount: 
+        type: number
+      documentaryCreditNumber: 
+        type: string
+      draftsAt: 
+        type: string
+      dratfsAt: 
+        type: string
+      draftDetails: 
+        items: 
+          $ref: "./draftDetails.yaml#/definitions/DraftModel"
+        type: array
+      drawee: 
+        type: string
+      draweeDetails: 
+        items: 
+          $ref: "./draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+        type: array
+      draweeType: 
+        type: string
+      drawingDetails: 
+        $ref: "./drawingDetails.yaml#/definitions/DrawingDetailsModel"
+        type: object
+      drawingPreferences: 
+        $ref: "./drawingPreferences.yaml#/definitions/DrawingPreferencesModel"
+      drawings: 
+        $ref: "./drawingDetails.yaml#/definitions/DrawingModel"
+        type: object
+      effectiveDate: 
+        type: string
+      expiryDate: 
+        type: string
+      confirmationExpiryDate: 
+        type: string
+      expiryEvent: 
+        type: string   
+      extensionDetails:
+          type: "string" 
+      fileIdentification:
+          type: "string"
+      fileIdentificationNarrative:
+          type: "string"                        
+      formOfDocumentaryCredit: 
+        type: string
+      fftDetails: 
+        items: 
+          $ref: "./fftDetails.yaml#/definitions/FFTDetails"
+        type: array
+      fxDetails: 
+        items: 
+          $ref: "./fxDetails.yaml#/definitions/FXDetailsModel"
+        type: array
+      goodDetails: 
+        items: 
+          $ref: "./goodsDetails.yaml#/definitions/GoodModel"
+        type: array
+      goodsCode: 
+        type: string
+      goodsDesc: 
+        type: string
+      guaranteeType: 
+        type: string
+      typeOfUndertakingNarrative:
+        type: string
+      incoTerms: 
+        type: string
+      incoTermsDesc: 
+        type: string
+      issueDate: 
+        type: string
+      latestDateOfShipment: 
+        type: string
+      languageCode:
+        type: "string"
+      lcCancel: 
+        type: string
+      liabilityChangeDetails:
+        $ref: "./liabilityScheduleDetails.yaml#/definitions/LiabilityChangeDetailsModel"        
+      limitsDetails: 
+        items: 
+          $ref: "./partyDetails.yaml#/definitions/PartyLimits"
+        type: array
+      linkageRefNo: 
+        type: string
+      loanDetails: 
+        $ref: "./loanPreferences.yaml#/definitions/LoanPreferencesDTO"
+      localGtAutoExtnPeriod: 
+        type: string
+      localGteApplicableRule: 
+        type: string  
+      localGtedelivery:
+        type: "string"  
+      localGtedeliveryNarrative:
+        type: "string"     
+      localGteDeliveryTo:
+        type: "string"
+      localGteDeliveryToNarrative:
+        type: "string"          
+      localGteExpiryEvent: 
+        type: string    
+      localGteExpiryType: 
+        type: string
+      localGuaranteeExpiryDate: 
+        type: string
+      localGteAutoExtnPeriod: 
+        type: string    
+      localGteExtnDetails: 
+        type: string    
+      localGteNonExtnNotice: 
+        type: string    
+      localGteNonExtnDetails: 
+        type: string
+      liqdPreshipmentDetails:
+        items: 
+          $ref: "./liqdPreshipmentDetails.yaml#/definitions/LiqdPreshipmentDetailsModel"
+        type: array
+      medium: 
+        type: string
+      negativeTolerance: 
+        type: number
+      noOfAmd: 
+        type: string
+      nonExtnDetails:
+        type: string     
+      nonExtnNotice:
+        type: string
+      obligorCollateralPercentage:
+        type: "string"          
+      operationCode: 
+        type: string
+      otherAmendment:
+        type: "string"
+      localGteOtherAmendment:
+        type: "string"
+      parentLCNum:
+        type: string            
+      partialConfirmationAllowed: 
+        type: string
+      silentConfirmation: 
+        type: string
+      partialShipment: 
+        type: string
+      partyDetails: 
+        items: 
+          $ref: "./partyDetails.yaml#/definitions/PartyDetails"
+        type: array
+      payDetails: 
+        type: string
+      paymentDetails: 
+        type: string
+      periodOfPresentation: 
+        type: string
+      periodOfPresentationFrequency: 
+        type: string
+      placeOfExpiry: 
+        type: string
+      placeOfFinalDestination: 
+        type: string
+      placeOfTakingCharge: 
+        type: string
+      portOfDischarge: 
+        type: string
+      portOfLoading: 
+        type: string
+      positiveTolerance: 
+        type: number
+      productCode: 
+        type: string
+      purposeOfGurantee: 
+        type: string
+      preShipmentCreditLinkageDetails:        
+        items: 
+          $ref: "./preShipmentCreditLinkageDetails.yaml#/definitions/PreShipmentCreditLinkageModel"
+        type: array          
+      remarks: 
+        type: string
+      reimbursingBankChargeDetails:
+        type: "string"
+      reimbursingBankChargeType:
+        type: "string"
+      mt747ChargeDetails:
+        type: "string"
+      revolvingDetails: 
+        $ref: "./revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+        type: object
+      senderToReceiverDescription: 
+        type: string
+      senderToReceiverInfo: 
+        type: string
+      serviceName: 
+        type: string
+      amlDetails: 
+        $ref: "./amlDetails.yaml#/definitions/AMLDetail"
+        type: object
+      sanctionDetails: 
+        $ref: "./sanctionDetails.yaml#/definitions/SanctionsDetailModel"
+        type: object
+      insuranceDetails: 
+        $ref: "./insuranceDetails.yaml#/definitions/InsuranceDetailsModel"
+        type: object  
+      splitSettlementAccountDetails: 
+        items: 
+          $ref: "./splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsModel"
+        type: array        
+      settlementAccountDetails: 
+        items: 
+          $ref: "./settlementAccountDetails.yaml#/definitions/SettlementAccountDetails"
+        type: array
+      settledLoanDetails:        
+        items: 
+          $ref: "./preShipmentCreditLinkageDetails.yaml#/definitions/SettledLoanDetailsModel"
+        type: array
+      shipmentPeriod: 
+        type: string
+      source: 
+        type: string
+      submissionMode: 
+        type: string
+      swiftMessageType: 
+        type: string
+      specialPayCondForBeneficiary: 
+        type: string
+      specialPayCondForReceivingBank: 
+        type: string
+      taxDetails: 
+        items: 
+          $ref: "./taxDetails.yaml#/definitions/TaxDetails"
+        type: array
+      tracerDetails: 
+        $ref: "./tracerDetails.yaml#/definitions/TracerDetails"
+      tracerDtls: 
+        items: 
+          $ref: "./tracerDtls.yaml#/definitions/TracerDtlsModel"
+        type: array
+      tracerExcDtls: 
+        items: 
+          $ref: "./tracerExcDtls.yaml#/definitions/TracerExcDtlsModel"
+        type: array                         
+      txnCmnDetails: 
+        $ref: "./txnCmnDetails.yaml#/definitions/TxnCmnDetailsModel"
+        type: object  
+      transferCondition:
+        type: "string"  
+      transferableIndicator:
+        type: "string"               
+      transShipment: 
+        type: string
+      transportMode:
+        type: "string"
+      transportDetails:
+        type: "string"
+      termsAndConditions: 
+        type: string
+      reqLocalTermsAndConditions: 
+        type: string
+      userId: 
+        type: string
+      userRefNo: 
+        type: string
+      userReferenceNumber: 
+        type: string
+      validity: 
+        type: string
+      expiryEvent: 
+        type: string
+      txnBranchBIC:
+        type: "string"
+      operationCode: 
+        type: "string"
+      senderReferenceNo:
+        type: "string" 
+      ruleNarrative:
+        type: "string"
+      formOfDocumentaryCreditDetails:  
+        type: "string"
+      limitTrackingRequired:
+        type: "string"
+      transferrable:
+        type: "string"
+      transferredLC:
+        type: "string"
+      transferrableAmount:
+        type: "number"
+      closureDate:
+        type: "string"
+      autoClosure:
+        type: "string"  
+      backToBackLc:
+        type: "string"
+      exportLcRef:
+        type: "string"
+      localCurrencyCode:
+        type: "string"
+      localCurrencyAmount:
+        type: "number"
+      revenueSharingPct:
+        type: "number"        
+      versionNum:
+        type: "integer"
+        format: "int32"
+      interestDetails:
+        $ref: "./interestDetails.yaml#/definitions/InterestDetailsDTO"
+        type: object
+      formOfUndertaking: 
+        type: string
+    type: object
+  ContractResponseDTO: 
+    description: ContractResponseDTO.
+    properties: 
+      contractDetails: 
+        $ref: "#/definitions/ContractDetails"
+        type: object
+      errorCode: 
+        description: "Error Code List"
+        items: 
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+        type: array
+      warningCode: 
+        description: "Warning Code List"
+        items: 
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+        type: array
+    type: object       
+  ContractDetails: 
+    description: "Contract Details "
+    properties: 
+      product_ext:
+        description: extended object to obrh
+        type: string
+      additionalAmountCovered:
+        type: string
+      additionalCondition: 
+        type: string
+      additionalAttributes: 
+        additionalProperties: 
+          items: 
+            $ref: "./additionalFields.yaml#/definitions/AdditionalAttributes"
+          type: array
+        type: object
+      adviceConfirmation: 
+        type: string
+      accountingDetails: 
+        items: 
+          $ref: "./accountingDetails.yaml#/definitions/AccountingDetailsModel"
+        type: array
+      letterOfCreditAdditionalDetails:
+        $ref: "./lcAdditionalDetails.yaml#/definitions/LetterOfCreditAdditionalDetailsModel"
+        type: object
+      lcLinkedLoanDetails: 
+        items: 
+          $ref: "./lcLinkedLoanDetails.yaml#/definitions/LCLinkedLoanDetailsModel"
+        type: array
+      bcLinkedLoanDetails: 
+        items: 
+          $ref: "./bcLinkedLoanDetails.yaml#/definitions/BCLinkedLoanDetailsModel"
+        type: array
+      ackAccountIdentification:
+        type: "string"
+      ackDateOfMessage:
+        type: "string"
+      ackChargesAmount:
+        type: "integer"
+      ackBankAccount:
+        type: "string"  
+      ackChargesDetails:
+        type: "string" 
+      ackChargesCurrencyCode:
+        type: "string"
+      remarksDetails:
+        items: 
+          $ref: "./commentDetails.yaml#/definitions/CommentModel"
+        type: array
+      eventDetails:
+        items:
+          $ref: "./events.yaml#/definitions/EventsRecordDTO"
+        type: array
+      messageDetails:
+        items:
+          $ref: "./verificationDetails.yaml#/definitions/VerificationDetailsModel"
+        type: array
+      adviceDetails: 
+        items: 
+          $ref: "./adviceDetails.yaml#/definitions/AdviceDetailsModel"
+        type: array
+      assigneeDtls: 
+        items: 
+          $ref: "./assigneeDtls.yaml#/definitions/AssigneeDetailModel"
+        type: array
+      documentsMasterModelList:
+        items: 
+          $ref: "./documentsReferenceDetails.yaml#/definitions/DocumentsReferenceModel"
+        type: array  
+      otherBankInterestDetails: 
+        items: 
+          $ref: "./otherBankDetails.yaml#/definitions/OtherBankInterestDetailsModel"
+        type: array 
+      adviseThroughBank: 
+        type: string
+      advisingBank: 
+        type: string
+      amendmentChargePayableBy: 
+        type: string
+      amendmentCharges: 
+        type: number
+      amendmentNumber: 
+        type: integer
+      amount: 
+        type: number
+      rebateAmount:
+        type: number
+      amountBlockExceptionRemarks: 
+        type: string
+      amountInBaseCCY: 
+        type: string
+      appSubmittedVia: 
+        type: string
+      applicableRule: 
+        type: string
+      applicableRuleNarrative: 
+        type: string        
+      applicantBank: 
+        type: string
+      applicationCategoryCode: 
+        type: string
+      applicationDate: 
+        type: string
+      applicationNumber: 
+        type: string
+      applicationSource: 
+        type: string
+      availableBy: 
+        type: string
+      availableWith: 
+        type: string
+      autoExtnPeriod: 
+        type: string
+      extensionDetails:
+        type: string
+      autoExtnFinalExpiryDate:
+        type: string
+      autoExtnPeriod:
+        type: "string"
+      backToBackLc:
+        type: string
+      baseCurrency: 
+        type: string
+      beneficiaryConsent: 
+        type: string
+      branchCode: 
+        type: string
+      branchName: 
+        type: string
+      closureDate:
+        type: "string"
+      autoClosure:
+        type: "string"  
+      carrierDetails: 
+        items: 
+          $ref: "./carrierDetails.yaml#/definitions/CarrierModel"
+        type: array
+      carrierName1: 
+        type: string
+      carrierName2: 
+        type: string
+      channel: 
+        type: string
+      charegsNarrative: 
+        type: string
+      chargeClaimAccountInst: 
+        type: string
+      chargeClaimAmount: 
+        type: number
+      chargeClaimCCY: 
+        type: string
+      chargeClaimDate: 
+        type: string
+      chargeDetails: 
+        items: 
+          $ref: "./chargeDetails.yaml#/definitions/ChargeDetails"
+        type: array
+      chargesFromBEN: 
+        type: string
+      chargesFromISB: 
+        type: string
+      claimDate: 
+        type: string          
+      claimExpDate: 
+        type: string
+      collateralDetails: 
+        items: 
+          $ref: "./collateralDetails.yaml#/definitions/CollateralDetails"
+        type: array
+      commonGroupMessageDetails:
+        $ref: "./commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsModel"
+      commonGroupMessageTransactionDetails:
+        $ref: "./commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageTransactionDetailsModel"
+      customerInstructionDetails:
+        items:
+          $ref: "./customerInstructionDetails.yaml#/definitions/CustomerInstructionDetailsModel"
+        type: array
+      depositLinkageDetails: 
+        items: 
+          $ref: "./depositLinkageDetails.yaml#/definitions/DepositLinkageDetailsModel"
+        type: array
+      commissionDetails: 
+        items: 
+          $ref: "./commisionDetails.yaml#/definitions/CommissionDetails"
+        type: array
+      amlDetails: 
+        $ref: "./amlDetails.yaml#/definitions/AMLDetail"
+        type: object
+      sanctionDetails: 
+        $ref: "./sanctionDetails.yaml#/definitions/SanctionsDetailModel"
+        type: object
+      insuranceDetails: 
+        $ref: "./insuranceDetails.yaml#/definitions/InsuranceDetailsModel"
+        type: object  
+      confirmationAmount: 
+        type: number
+      confirmationInstruction: 
+        type: string
+      extendConfirmation: 
+        type: string
+      confirmationPercentage: 
+        type: number
+      confirmationPartyType: 
+        type: string  
+      contractRefNo: 
+        type: string
+      counterpartyId: 
+        type: string
+      counterpartyName: 
+        type: string
+      counterpartyReferenceNumber: 
+        type: string
+      counterpartyType: 
+        type: string
+      country: 
+        type: string
+      currencyCode: 
+        type: string
+      dateOfShipment: 
+        type: string
+      deliveryOfOriginalUndertaking:
+        type: "string"  
+      deliveryOfOriginalUndertakingNarrative:
+        type: "string"   
+      deliveryToCollectionBy:
+        type: "string"
+      deliveryToCollectionByNarrative:
+        type: "string"    
+      discrepancyDetails: 
+        $ref: "./discrepancyDetails.yaml#/definitions/DiscrepancyDetailsDTO"
+        type: object
+      docRequired: 
+        type: string
+      docRequiredDetails: 
+        items: 
+          $ref: "./docRequiredDetails.yaml#/definitions/DocRequiredDetails"
+        type: array
+      documentConditions: 
+        type: string
+      documentRequired: 
+        type: string
+      documentaryCollectionDetails: 
+        $ref: "./documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsModel"
+      shippingGuaranteeDetails:
+        $ref: "./shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsModel"
+      shippingGuaranteeLinkage: 
+        items: 
+          $ref: "./shippingGuaranteeLinkage.yaml#/definitions/ShippingGuaranteeLinkageModel"
+        type: array  
+      guaranteeClaimDetails:
+        $ref: "./guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"
+      tenorDetails: 
+        $ref: "./tenorDetails.yaml#/definitions/TenorDetailsDTO"
+        type: object
+      documentaryCreditAmount: 
+        type: number
+      documentaryCreditNumber: 
+        type: string
+      draftDetails: 
+        items: 
+          $ref: "./draftDetails.yaml#/definitions/DraftModel"
+        type: array        
+      draftMessage: 
+        description: "draft Message"
+        type: string
+      draftsAt: 
+        type: string
+      drawee: 
+        type: string
+      draweeDetails: 
+        items: 
+          $ref: "./draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+        type: array        
+#      draweeDetails: 
+#        items: 
+#          $ref: "./obtfpm-drawings-datasegments-services.yaml#/definitions/DraweeDetailsDTO"
+#        type: array
+      draweeName: 
+        type: string
+      draweeType: 
+        type: string
+      drawingDetails: 
+        $ref: "./drawingDetails.yaml#/definitions/DrawingDetailsModel"
+      drawingPreferences: 
+        $ref: "./drawingPreferences.yaml#/definitions/DrawingPreferencesModel"
+      drawings: 
+        $ref: "./drawingDetails.yaml#/definitions/DrawingModel"
+      effectiveDate: 
+        type: string
+      exportLcRef:
+        type: string
+      expiryCondition: 
+        type: string        
+      expiryDate: 
+        type: string
+      confirmationExpiryDate: 
+        type: string
+      expiryEvent: 
+        type: string
+      expiryType: 
+        type: string         
+      extSrcRefNo: 
+        type: string
+      externalSource: 
+        type: string
+      formOfDocumentaryCredit: 
+        type: string
+      formOfUndertaking: 
+        type: string
+      fftDetails: 
+        items: 
+          $ref: "./fftDetails.yaml#/definitions/FFTDetails"
+        type: array
+      fileIdentification:
+          type: "string"
+      fileIdentificationNarrative:
+          type: "string"         
+      financialAmendment: 
+        type: boolean
+      formOfDocumentaryCredit: 
+        type: string
+      fxDetails: 
+        $ref: "./fxDetails.yaml#/definitions/FXDetailsDTO"
+      goodDetails: 
+        items: 
+          $ref: "./goodsDetails.yaml#/definitions/GoodModel"
+        type: array
+      guaranteeType: 
+        type: string   
+      typeOfUndertakingNarrative:
+        type: string
+      id: 
+        type: string
+      ilcLanguage: 
+        type: string
+      incoTerms: 
+        type: string
+      incoTermsDesc: 
+        type: string
+      incomingMessageFromLC: 
+        type: string
+      incDecLCAmount:
+        type: number
+      instructionsToBank: 
+        type: string
+      isDraftMessageGenerated: 
+        type: string
+      isPricingDetailDefaulted: 
+        type: string
+      issueDate: 
+        type: string
+      issuingBank: 
+        type: string
+      languageCode: 
+        type: string
+      latestDateOfShipment: 
+        type: string
+      lcApplicableRule: 
+        type: string
+      lcCancel: 
+        type: string
+      lcPurpose: 
+        type: string
+      lcType: 
+        type: string
+      liabilityChangeDetails:
+        $ref: "./liabilityScheduleDetails.yaml#/definitions/LiabilityChangeDetailsModel"        
+      licenseNumber: 
+        type: string
+      limitTrackingRequired:
+        type: string  
+      limitsDetails: 
+        items: 
+          $ref: "./partyDetails.yaml#/definitions/PartyLimits"
+        type: array
+      liqdPreshipmentDetails:
+        items: 
+          $ref: "./liqdPreshipmentDetails.yaml#/definitions/LiqdPreshipmentDetailsModel"
+        type: array
+      localGtAutoExtnPeriod: 
+        type: string
+      localGteApplicableRule: 
+        type: string
+      localGtedelivery:
+        type: "string"  
+      localGtedeliveryNarrative:
+        type: "string"     
+      localGteDeliveryTo:
+        type: "string"
+      localGteDeliveryToNarrative:
+        type: "string"          
+      localGteExpiryEvent: 
+        type: string    
+      localGteExpiryType: 
+        type: string
+      localGuaranteeExpiryDate: 
+        type: string
+      localGteAutoExtnPeriod: 
+        type: string    
+      localGteExtnDetails: 
+        type: string    
+      localGteNonExtnNotice: 
+        type: string    
+      localGteNonExtnDetails: 
+        type: string                                                                     
+      makerId: 
+        type: string
+      maximumCreditAmount: 
+        type: number
+      maximumCreditCurrency: 
+        type: string
+      maximumCreditCurrencyCode: 
+        type: string
+      media: 
+        type: string
+      messageCategory: 
+        type: string
+      messageType: 
+        type: string
+      modeOfShipment: 
+        type: string
+      negativeTolerance: 
+        type: number
+      noOfAmendment:
+        type: integer  
+      nonExtnDetails:
+        type: string     
+      nonExtnNotice:
+        type: string
+      obligorCollateralPercentage:
+        type: "string"  
+      otherAmendment:
+        type: "string"                
+      localGteOtherAmendment:
+        type: "string"
+      outstandingAmount: 
+        type: number
+      parentLCNum:
+        type: string  
+      partialConfirmationAllowed: 
+        type: string
+      silentConfirmation: 
+        type: string
+      partialShipment: 
+        type: string
+      partyDetails: 
+        items: 
+          $ref: "./partyDetails.yaml#/definitions/PartyDetails"
+        type: array
+      payDetails: 
+        type: string
+      paymentDetails: 
+        items: 
+          $ref: "./paymentDetails.yaml#/definitions/PaymentDetailsModel"
+        type: array
+      percCreditAmountTolerance: 
+        type: string
+      periodOfPresentation: 
+        type: number
+      periodOfPresentationFrequency: 
+        type: string
+      placeOfExpiry: 
+        type: string
+      placeOfFinalDestination: 
+        type: string
+      placeOfTakingCharge: 
+        type: string
+      portOfDischarge: 
+        type: string
+      portOfLoading: 
+        type: string
+      positiveTolerance: 
+        type: number
+      postDate: 
+        type: string
+      preadvice: 
+        type: string
+      previewOfIlcMessage: 
+        type: string
+      priority: 
+        type: string
+      processCode: 
+        type: string
+      productCode: 
+        type: string
+      productDesc: 
+        type: string
+      productType: 
+        type: string
+      purposeOfGurantee: 
+        type: string
+      preShipmentCreditLinkageDetails:        
+        items: 
+          $ref: "./preShipmentCreditLinkageDetails.yaml#/definitions/PreShipmentCreditLinkageModel"
+        type: array
+      demandIndicator:
+        type: string        
+      receivedFromApplicantBank: 
+        type: string
+      recordStat: 
+        type: string
+      referenceToPreAdvice: 
+        type: string
+      registrationReference: 
+        type: string
+      reimbursingBank: 
+        type: string
+      remarks: 
+        type: string
+      reimbursingBankChargeDetails:
+        type: "string"
+      reimbursingBankChargeType:
+        type: "string"
+      mt747ChargeDetails:
+        type: "string"
+      revolvingDetails: 
+        $ref: "./revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+        type: object
+      revolvingType: 
+        type: string
+      splitSettlementAccountDetails: 
+        items: 
+          $ref: "./splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsModel"
+        type: array        
+      settlementAccountDetails: 
+        description: "Party Details List"
+        items: 
+          $ref: "./settlementAccountDetails.yaml#/definitions/SettlementAccountDetails"
+        type: array
+      settledLoanDetails:        
+        items: 
+          $ref: "./preShipmentCreditLinkageDetails.yaml#/definitions/SettledLoanDetailsModel"
+        type: array
+      shipmentPeriod: 
+        type: string
+      specialPayCondForBeneficiary: 
+        type: string
+      specialPayCondForReceivingBank: 
+        type: string
+      stage: 
+        type: string
+      submissionMode: 
+        type: string
+      swiftGoodsDesc: 
+        type: string
+      swiftMessageType: 
+        type: string
+      taskId: 
+        type: string
+      taxDetails: 
+        items: 
+          $ref: "./taxDetails.yaml#/definitions/TaxDetails"
+        type: array
+      templateName: 
+        type: string
+      tenor: 
+        type: string
+      bankGuaranteeNumber:
+        type: "string"
+      termsConditions: 
+        type: string
+      termsConditionsType: 
+        type: string
+      reqLocalTermsAndConditions: 
+        type: string  
+      tolerence: 
+        type: string
+      tracerDetails: 
+        $ref: "./tracerDetails.yaml#/definitions/TracerDetails"
+      tracerDtls: 
+        items: 
+          $ref: "./tracerDtls.yaml#/definitions/TracerDtlsModel"
+        type: array
+      tracerExcDtls: 
+        items: 
+          $ref: "./tracerExcDtls.yaml#/definitions/TracerExcDtlsModel"
+        type: array                    
+      loanDetails: 
+        $ref: "./loanPreferences.yaml#/definitions/LoanPreferencesDTO"
+      transShipment: 
+        type: string
+      transportMode:
+        type: "string"
+      transportDetails:
+        type: "string"
+      txnSourceBranchCode: 
+        type: string
+      txnStatus:
+        type: string  
+      userRefNo: 
+        type: string
+      verificationDetails: 
+        items: 
+          $ref: "./verificationDetails.yaml#/definitions/VerificationDetailsModel"
+        type: array
+      transferrable:
+        type: "string"
+      transferredLC:
+        type: "string"
+      transferrableAmount:
+        type: "number"
+      localCurrencyCode:
+        type: "string"
+      localCurrencyAmount:
+        type: "number"
+      revenueSharingPct:
+        type: "number"        
+      operationCode:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      latestVersionNum:
+        type: "integer"
+        format: "int32"
+      interestDetails:
+        $ref: "./interestDetails.yaml#/definitions/InterestDetailsDTO"
+        type: object
+    type: object  
+  ContractModuleDTO:
+    description: "ContractModuleDTO."
+    type: "object"
+    properties:
+      contractReferenceNo:
+        type: "string"
+      moduleCode:
+        type: "string"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+    

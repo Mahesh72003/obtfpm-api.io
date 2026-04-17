@@ -1,0 +1,49 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  OtherBankInterestDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      interestAmount:
+        type: "number"
+      component:
+        type: "string"
+      compDesc:
+        type: "string"
+      interestRate:
+        type: "number"
+      waive:
+        type: "string"
+      interestBasis:
+        type: "string"
+      startDate:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+    xml:
+      name: "otherBankInterestDetailsModel"
+  OtherBankDetailsDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"
+      interest:
+        type: array
+        items:
+          $ref: "#/definitions/OtherBankInterestDetailsModel"
+    xml:
+      name: "OtherBankDetailsDTO"

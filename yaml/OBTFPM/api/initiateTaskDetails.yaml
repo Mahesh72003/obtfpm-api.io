@@ -1,0 +1,57 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  InitiateFacadeModel: 
+    description: "Sequence Generation Object"
+    properties: 
+      amount: 
+        type: number
+      appSubmittedVia: 
+        type: string
+      applicationDate: 
+        type: string
+      applicationNumber: 
+        type: string        
+      currency: 
+        type: string
+      customerId: 
+        type: string
+      customerName: 
+        type: string
+      issueDate: 
+        type: string
+      processCode: 
+        type: string
+      sequenceGenerator: 
+        $ref: "./sequenceGenerator.yaml#/definitions/SequenceGeneratorModel"
+        type: object
+      stageCode: 
+        type: string
+      taskPriority: 
+        type: string
+    type: object
+  InitiateResponseModel: 
+    properties: 
+      description: 
+        type: string
+      status: 
+        type: string
+      workflowId: 
+        type: string  
+    type: object
+  InlineResponseCheck: 
+    description: "Response of the validation for a resource"
+    properties: 
+      message: 
+        items: 
+          $ref: "./common.yaml#/definitions/InlineResponse"
+        type: array
+      status: 
+        type: string
+    type: object

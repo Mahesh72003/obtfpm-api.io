@@ -1,0 +1,604 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "Drawing details Microservice"
+host: "localhost:7001"
+basePath: "/tradeFinance"
+tags:
+   - name: "DrawingService"
+schemes:
+- "http"
+paths:
+  /drawings/:
+    post:
+      tags:
+      - "DrawingService"
+      summary: "Service for saving Drawing details."
+      description: "Service for saving Drawing details."
+      operationId: "createDrawingDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/drawingDetails.yaml#/definitions/DrawingModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      responses:
+        201:
+          description: "Returns the Id of the newly created bidding"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    get:
+      tags:
+      - "DrawingService"
+      summary: "Service for getting list of all the drawing applications"
+      description: "Service for getting All drawing applications."
+      operationId: "getAllDrawingApplicationDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/drawingDetails.yaml#/definitions/DrawingList"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /drawings:
+    get:
+      tags:
+      - "DrawingService"
+      summary: "Service for getting drawing details for an application number"
+      description: "Service for getting drawing details for an application number"
+      operationId: "getDrawingDetailsByApplicationNumber"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/drawingDetails.yaml#/definitions/DrawingDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /drawings/getAllBCAppNumDetails:
+    get:
+      tags:
+      - "DrawingService"
+      summary: "Service for getting drawing details for a specific ID."
+      description: "Service for getting drawing details for a specific ID."
+      operationId: "getAllBCAppNumDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "processReferenceNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "branchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "offset"
+        in: "query"
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: "limit"
+        in: "query"
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/drawingDetails.yaml#/definitions/DrawingAppNumCollection"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /drawings/{id}:
+    get:
+      tags:
+      - "DrawingService"
+      summary: "Service for getting drawing details for a specific ID."
+      description: "Service for getting drawing details for a specific ID."
+      operationId: "getDrawingDetailsById"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/drawingDetails.yaml#/definitions/DrawingDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    put:
+      tags:
+      - "DrawingService"
+      summary: "Service for updating mutliple sub resources of drawing details."
+      description: "Service for updating mutliple sub resources of drawing details."
+      operationId: "modifyDrawingDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/drawingDetails.yaml#/definitions/DrawingModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "DrawingService"
+      summary: "Service for updating mutliple sub resources of drawing Details  ."
+      description: "Service for updating mutliple sub resources of drawing Details  ."
+      operationId: "updateDrawingDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "../api/drawingDetails.yaml#/definitions/DrawingModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "sourceCode"
+        in: "header"
+        type: "string"
+        required: false
+        default: "OBTFPM"
+      responses:
+        200:
+          description: "Success"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Bad Request"
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "DrawingService"
+      summary: "Deletes the drawing details identified by given ID."
+      description:  "Deletes the drawing details identified by given ID."
+      operationId: "deleteDrawingDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          description: "Id of the Letter of Credit details that needs to be fetched"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          type: "string"
+          required: false
+          default: "OBTFPM"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /drawingdetails/delete/{applicationNumber}/:
+    delete:
+      tags:
+        - "DrawingService"
+      summary: "Deletes the drawing details identified by given App no."
+      description:  "Deletes the drawing details identified by given App no."
+      operationId: "deleteDrawingDetailsByAppNo"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          description: "App No of the Drawing details that needs to be fetched"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          type: "string"
+          required: false
+          default: "OBTFPM"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"      
+  /drawings/final/{applicationNumber}/{actionFlag}:
+    post:
+      tags:
+        - "DrawingService"
+      summary: "Submit drawing Details."
+      description: "Submit drawing Details."
+      operationId: "submitDrawingDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+          name: "actionFlag"
+          in: "path"
+          required: true
+          type: "string"
+        - name: "applicationNumber"
+          in: "path"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object

@@ -1,0 +1,81 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : common
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service provides the list of Assignee Details " 
+ version: "1.0.0"
+ title: "AssigneeDtls Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "AssigneeDtlsService"
+   description: "This is a Assignee details service."
+
+schemes:
+- "https"
+
+paths:
+
+ /AssigneeDetails:
+  get:
+   tags:
+    - "AssigneeDtls"
+   summary: "Retrieves Assignee Details records "
+   description:  "Retrieves Assignee Details records"
+   operationId: "getAll"
+   parameters:
+    - name: "thirdPtyId"
+      in:   "query"
+      required: false
+      type: "string"
+    - name: "thirdptyName"
+      in:   "query"
+      required: false
+      type: "string"
+   responses:
+    200:
+     description: "Returns all the records from the respective table."
+     schema:
+      $ref: "../api/AssigneeDetails.yaml#/definitions/AssigneeDtlsResponseDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"

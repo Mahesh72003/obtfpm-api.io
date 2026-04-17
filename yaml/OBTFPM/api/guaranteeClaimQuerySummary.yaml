@@ -1,0 +1,60 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  GuaranteeClaimQuerySummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/GuaranteeClaimQuerySummaryRecordDTO"
+  GuaranteeClaimQuerySummaryRecordDTO:
+    type: "object"
+    properties:
+      contractRefNo:
+        type: "string"
+      claimSeqNo:
+        type: "integer"
+      claimAmount:
+        type: number
+      branchCode:
+        type: string
+      counterpartyId:
+        type: string
+      beneficiaryId:
+        type: string
+      contractCCY:
+        type: string
+      contractAmount:
+         type: number
+      issueDate:
+        type: string
+      expiryDate:
+        type: string
+      claimDate:
+        type: string
+      claimExpiryDate:
+        type: string
+      guaranteeClaimDate:
+        type: string
+      claimStatus:
+        type: string
+      product:
+        type: string
+      authStatus:
+        type: "string"
+      contractStatus:
+        type: "string"
+      userRefNo:
+        type: "string"
+      guaranteeAdvisedByUs:
+         type: "string"
+      productType:
+         type: "string"

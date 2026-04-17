@@ -1,0 +1,119 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ShipmentDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      modeOfShipment:
+        type: "string"
+      carrierName1:
+        type: "string"
+      carrierName2:
+        type: "string"
+      portOfLoading:
+        type: "string"
+      transportMode:
+        type: "string"
+      transportDetails:
+        type: "string"
+      placeOfTakingCharge:
+        type: "string"
+      latestDateOfShipment:
+        type: "string"
+      partialShipment:
+        type: "string"
+      portOfDischarge:
+        type: "string"
+      shipmentPeriod:
+        type: "string"
+      placeOfFinalDestination:
+        type: "string"
+      transShipment:
+        type: "string"
+      placeOfExpiry:
+        type: "string"
+      dateOfShipment:
+        type: "string"
+      dateOfPresentation:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      recordStat:
+        type: "string"
+      shippingAgent:
+        type: "string" 
+      partialShipmentDiscrepant:
+        type: "string"               
+    xml:
+      name: "ShipmentDetailsModel"
+  ShipmentDiscrepancyDetailsDTO: 
+    properties: 
+      branchCode: 
+        type: string
+      domainId: 
+        type: string
+      shipmentDetails: 
+        items: 
+          $ref: "#/definitions/ShipmentDiscrepancyDetailsModel"
+        type: array
+    type: object
+  ShipmentDiscrepancyDetailsModel: 
+    properties: 
+      discrepancyAdditional: 
+        type: string
+      discrepancyCategory: 
+        type: string
+      discrepancyCode: 
+        type: string
+      discrepancyDescription: 
+        type: string
+      discrepancyId: 
+        type: string
+      discrepancyReceivedDate: 
+        type: string
+      discrepancyResolutionDate: 
+        type: string
+      discrepancyResolutionRemarks: 
+        type: string
+      discrepancyResolved: 
+        type: string
+      discrepancyResolvedBySwift: 
+        type: string
+      discrepant: 
+        type: string
+      domainId: 
+        type: string
+      fieldId: 
+        type: string
+      fieldOrder: 
+        format: int32
+        type: integer
+      id: 
+        type: string
+      initialValue: 
+        type: string
+      lcValue: 
+        type: string
+      receivedValue: 
+        type: string
+      recordStat: 
+        type: string
+      subDomainId: 
+        type: string
+      versionNumber: 
+        format: int32
+        type: integer
+    type: object
+    xml: 
+      name: ShipmentDiscrepancyDetailsModel

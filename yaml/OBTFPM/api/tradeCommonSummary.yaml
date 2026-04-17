@@ -1,0 +1,18 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TradeCommonSummaryModel: 
+    type: "object"
+    properties: 
+      description: 
+        type: string
+      numbers: 
+        type: number
+      osamtlcy: 
+        type: number

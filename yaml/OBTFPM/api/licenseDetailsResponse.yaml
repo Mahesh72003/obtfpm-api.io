@@ -1,0 +1,79 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ImportLicenseModel:
+    type: "object"
+    properties:
+      goodsCode:
+        type: string
+      goodsDescription:
+        type: string
+      licenseAmount:
+        type: "number"
+      availableLicenseAmount:
+        type: "number"
+      amountReinstated:
+        type: "number"
+      quantityReinstated:
+        type: integer
+      amountUtilized:
+        type: "number"
+      quantityUtilized:
+        type: integer
+    xml:
+      name: "ImportLicenseModel"
+  LicenseDetailsResponseDTO:
+    type: "object"
+    properties:
+      licenseUtilBasis:
+        type: "string"
+      issuingAuthority:
+        type: "string"
+      ccyNew:
+        type: "string"
+      expiryDate:
+        type: "string"
+      effectiveDate:
+        type: "string"
+      issueDate:
+        type: "string"
+      importLicenseNumber:
+        type: "string"
+      customerNumber:
+        type: "string"
+      totalLicenseAmount:
+        type: "number"
+      customerName:
+        type: "string"
+      branchCode:
+        type: "string"
+      maker:
+        type: "string"
+      makerStamp:
+        type: "string"
+      checker:
+        type: "string"
+      checkerStamp:
+        type: "string"
+      modNo:
+        type: "number"
+      transactionStatus:
+        type: "string"
+      authorizationStatus:
+        type: "string"
+      totalAmountAvailable:
+        type: "number"
+      totalAmountReinstated:
+        type: "number"
+      totalAmountUtilized:
+        type: "number"
+      goods:
+        type: array
+        items:
+          $ref: "#/definitions/ImportLicenseModel" 

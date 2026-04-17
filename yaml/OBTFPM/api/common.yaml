@@ -1,0 +1,286 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  InlineResponse: 
+    description: "Response of the newly created resource"
+    properties: 
+      accountCurrency: 
+        type: string
+      availableAmountInAccCurrency: 
+        type: number
+      availableAmountInFacilityCurrency: 
+        type: number
+      availableAmountInTxnCurrency: 
+        type: number
+      facilityCurrency: 
+        type: string
+      message: 
+        type: string
+      status: 
+        type: string
+    type: object
+  LiabilityInlineResponse:
+    type: object
+    properties:
+      accountCurrency:
+        type: string
+      availableAmountInAccCurrency:
+        type: number
+      availableAmountInLiabilityCurrency:
+        type: number
+      availableAmountInTxnCurrency:
+        type: number
+      liabilityCurrency:
+        type: string
+      message:
+        type: string
+      status:
+        type: string   
+  ErrorCodeDTO: 
+    properties: 
+      errorCode: 
+        type: string
+      errorDesc: 
+        type: string
+    type: object
+    
+  WarningCodeDTO: 
+    properties: 
+      warningCode: 
+        type: string
+      warningDesc: 
+        type: string
+    type: object
+
+  WarningCodeDetails:
+    properties:
+      warningCode:
+        items:
+          $ref: "#/definitions/WarningCodeDTO"
+        type: array
+    
+  Number: 
+    type: object
+  Error: 
+    properties: 
+      ecode: 
+        type: string
+      edesc: 
+        type: string
+      etype: 
+        type: string
+    type: object
+  Exceptions: 
+    properties: 
+      error: 
+        items: 
+          $ref: "#/definitions/Error"
+        type: array
+      status: 
+        type: string
+        xml: 
+          attribute: true
+    type: object
+
+  AttributeModel: 
+    properties: 
+      key: 
+        type: string
+      value: 
+        type: string
+    type: object
+  Attribute: 
+    properties: 
+      field: 
+        type: string
+      value: 
+        type: string
+    type: object      
+    
+  HeaderDTO: 
+    properties: 
+      appId: 
+        type: string
+      branchCode: 
+        type: string
+      source: 
+        type: string
+      tenantId: 
+        type: string
+      userId: 
+        type: string
+    type: object    
+    
+  AddressDetails: 
+    properties: 
+      address1: 
+        type: string
+      address2: 
+        type: string
+      address3: 
+        type: string
+      address4: 
+        type: string
+      email: 
+        type: string
+      location: 
+        type: string
+      phone: 
+        type: string
+      swiftCode: 
+        type: string
+      zip: 
+        type: string
+    type: object
+    
+  ApplicationNumberDTO:
+    type: object
+    properties:
+      applicationNumber:
+        type: string        
+        
+  PagingDto:
+    type: object          
+    
+  ApplicationDataModel: 
+    properties: 
+      applicationCategoryCode: 
+        type: string
+      processCode: 
+        type: string
+      referenceNumber: 
+        type: string
+      stageId: 
+        type: string
+    required: 
+      - stageId
+    type: object      
+    
+  StepStatusUpdateDto:
+    type: object
+    properties:
+       id:
+        type: string
+       branchId:
+        type: string
+        minLength: 0
+        maxLength: 3
+       currentDate:
+        type: string
+       jobId:
+        type: string
+       stepId:
+        type: string
+       action:
+        type: string
+       status:
+        type: string
+       statusDescription:
+        type: string
+ 
+  InvokeForgetBatchDTO:
+    type: object
+    properties:
+      retentionPeriod:
+        type: number
+      branchCode:
+        type: string
+      eodDate:
+        type: string
+      eodId:
+        type: string
+      eodJobId:
+        type: string
+      eodStepId:
+        type: string         
+        
+  InlineResponse201: 
+    description: "Response of the newly created resource"
+    properties: 
+      accountCurrency: 
+        type: string
+      availableAmountInAccCurrency: 
+        type: number
+      availableAmountInFacilityCurrency: 
+        type: number
+      availableAmountInTxnCurrency: 
+        type: number
+      facilityCurrency: 
+        type: string
+      message: 
+        type: string
+      status: 
+        type: string
+    type: object
+
+  ProdRestrictionDTO:
+    type: "object"
+    properties:
+      source:
+        type: "string"  
+      productCode:
+        type: "string"  
+      id:
+        type: "string"
+      productDescription:
+        type: "string"      
+    xml:
+      name: "ProdRestrictionDTO"
+      
+  CustRestrictionDTO:
+    type: "object"
+    properties:
+      customerNo:
+        type: "string"  
+      sname:
+        type: "string"  
+      id:
+        type: "string"           
+    xml:
+      name: "CustRestrictionDTO"
+      
+  BrnRestrictionDTO:
+    type: "object"
+    properties:
+      branchCode:
+        type: "string"  
+      branchName:
+        type: "string"  
+      id:
+        type: "string"            
+    xml:
+      name: "BrnRestrictionDTO"
+
+  CcyRestrictionDTO:
+    type: "object"
+    properties:
+      ccy:
+        type: "string"  
+      ccyName:
+        type: "string"  
+      id:
+        type: "string"           
+    xml:
+      name: "CcyRestrictionDTO"
+    
+  ExpRestrictionDTO:
+    type: "object"
+    properties:
+      exposureName:
+        type: "string"  
+      exposureDesc:
+        type: "string"
+      exposureType:
+        type: "string"
+      expTypeCode:
+        type: "string"
+      id:
+        type: "string"           
+    xml:
+      name: "ExpRestrictionDTO"
