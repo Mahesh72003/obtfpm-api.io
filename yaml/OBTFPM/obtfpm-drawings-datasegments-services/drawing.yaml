@@ -565,7 +565,7 @@ paths:
           in: "header"
           type: "string"
           required: false
-          name: "actionFlag"
+        - name: "actionFlag"
           in: "path"
           required: true
           type: "string"
