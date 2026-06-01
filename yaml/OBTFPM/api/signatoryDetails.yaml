@@ -1,0 +1,158 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: "1.0.0"
+paths: {}
+definitions:
+  SignatoryDetailsDTO: 
+    type: object
+    properties: 
+      signatoryDetails: 
+        items: 
+          $ref: "#/definitions/SignatoryDetailsModel"
+        type: array
+      domainId: 
+        type: string
+    xml: 
+      name: SignatoryDetailsDTO
+  SignatoryDetailsModel: 
+    type: object
+    properties: 
+      customerId: 
+        type: string
+      signatoryId: 
+        type: string
+      signatoryBranch: 
+        type: string      
+      signatoryName: 
+        type: string
+      signatoryTitle: 
+        type: string  
+      signatoryDetails: 
+        items: 
+          $ref: "#/definitions/SignDetailsModel"
+        type: array      
+    xml: 
+      name: SignatoryDetailsModel
+  SignDetailsModel: 
+    type: object
+    properties:
+      signatoryId:
+        type: "string"
+      signatoryName:
+        type: "string"
+      signatoryTitle:
+        type: "string"
+      sequencenumber:
+        type: "string"  
+      signatoryType:
+        type: "string" 
+      signatoryImage:
+        type: "string"
+      imageName: 
+        type: "string"
+      
+    xml: 
+      name: SignDetailsModel
+  SignSummaryDetailsModel: 
+    type: object
+    properties:
+      sequenceNumber:
+        type: "string"
+      customerNumber: 
+        type: "string"
+      signatoryId:
+        type: "string"        
+      branch:
+        type: "string"
+      signatoryName:
+        type: "string"
+      signatoryTitle:
+        type: "string"
+      
+    xml: 
+      name: SignSummaryDetailsModel
+  SignatoryResultModel: 
+    type: "object"
+    properties:
+      customerId: 
+        type: string
+      signatoryId: 
+        type: string
+      signatoryBranch: 
+        type: string      
+      signatoryName: 
+        type: string
+      signatoryTitle: 
+        type: string  
+      children: 
+        items: 
+          $ref: "#/definitions/SignDetailsModel"
+        type: array
+      
+    xml: 
+      name: SignatoryResultModel
+  SignatoryResultModelDTO:
+    type: "object"
+    properties:
+      signatoryResults: 
+        items: 
+          $ref: "#/definitions/SignatoryResultModel"
+        type: array            
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+  SignatoryDetailsResponseDTO:
+    type: "object"
+    properties:
+      customerId: 
+        type: string
+      signatoryId: 
+        type: string
+      signatoryBranch: 
+        type: string      
+      signatoryName: 
+        type: string
+      signatoryTitle: 
+        type: string  
+      signatoryDetails: 
+        items: 
+          $ref: "#/definitions/SignDetailsModel"
+        type: array            
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+  SignatorySummaryResponseDTO:
+    type: "object"
+    properties:
+      summarySignatoryDetails: 
+        items: 
+          $ref: "#/definitions/SignSummaryDetailsModel"
+        type: array            
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"

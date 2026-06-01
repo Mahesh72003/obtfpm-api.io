@@ -1,0 +1,154 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: "SignatoryService"
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "SignatoryService"
+schemes:
+- "http"
+paths:
+  /service/customersignatory:
+    get:
+      tags:
+      - "SignatoryService"
+      summary: "Service to fetch signatory details."
+      description: "Service to fetch signatory details."
+      operationId: "fetchCustSignatoryDetails"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "counterpartyId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "signatoryId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+        default: "OBTFPM"  
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"      
+      responses:
+        200:
+          description: "Success"
+          schema:           
+            $ref: "../api/signatoryDetails.yaml#/definitions/SignatoryDetailsResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/signatorysummary:
+    get:
+      tags:
+      - "SignatoryService"
+      summary: "Service to fetch signatory details."
+      description: "Service to fetch signatory details."
+      operationId: "fetchSignatorySummary"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "counterpartyId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+        default: "OBTFPM"  
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"      
+      responses:
+        200:
+          description: "Success"
+          schema:           
+            $ref: "../api/signatoryDetails.yaml#/definitions/SignatorySummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/signatory:
+    get:
+      tags:
+      - "SignatoryService"
+      summary: "Service to fetch signatory details."
+      description: "Service to fetch signatory details."
+      operationId: "getCustomerSignatoryDetails"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "counterpartyId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+        default: "OBTFPM"  
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"      
+      responses:
+        200:
+          description: "Success"
+          schema:           
+            $ref: "../api/signatoryDetails.yaml#/definitions/SignatoryResultModelDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

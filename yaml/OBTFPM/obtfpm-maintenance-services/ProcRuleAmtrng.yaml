@@ -1,0 +1,474 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : obtfpm
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server tfpmtmprocruleamtrng server." 
+ version: "1.0.0"
+ title: "tfpmtmprocruleamtrng Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "tfpmtmprocruleamtrng"
+   description: "Banks would want to have maker and checker/s mechanism in place as a riks and control measure.The number of checkers would depend on the complexity of the transaction or amount of the transaction.OBTFPM should allow configuration of one to 3 users for approval based on the branch Currency and amount of the transaction.In case of non -branch currency transactions, the system should apply the branch currency equivalent to determine the number of users.The existing process should be changed to get the approval levels and based on the approval levels the process should perform the Level1, Level2, Level 3 or Level 4 approvals "
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../tfpmtmprocruleamtrng
+
+ /tfpmtmprocruleamtrng:
+  post:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Adds a new tfpmtmprocruleamtrng."
+   description: "Adds a new tfpmtmprocruleamtrng. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "tfpmtmprocruleamtrng" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new tfpmtmprocruleamtrng" 
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmProcRuleAmtrngDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new tfpmtmprocruleamtrng" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created tfpmtmprocruleamtrng" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Get all valid tfpmtmprocruleamtrng."
+   description:  "Get all valid tfpmtmprocruleamtrng. This endpoints will be used to Get all valid tfpmtmprocruleamtrng maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: amountRange
+     required: false
+     type: string
+   - in: query
+     name: id
+     required: false
+     type: string
+   - in: query
+     name: processCode
+     required: false
+     type: string
+   - in: query
+     name: rangeBegin
+     required: false
+     type: integer
+   - in: query
+     name: rangeEnd
+     required: false
+     type: integer
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "#/definitions/TfpmTmProcRuleAmtrngCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../tfpmtmprocruleamtrng/xxx
+#   DELETE    .../tfpmtmprocruleamtrng/xxx
+#   GET       .../tfpmtmprocruleamtrng/xxx
+#   GET       .../tfpmtmprocruleamtrng/xxx?version=latestrecord
+#   GET       .../tfpmtmprocruleamtrng/xxx?version=1
+
+ /tfpmtmprocruleamtrng/{id}:
+  put:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Update an existing tfpmtmprocruleamtrng."
+   description:  "Update an existing tfpmtmprocruleamtrng."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the tfpmtmprocruleamtrng Maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleamtrng"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing tfpmtmprocruleamtrng"
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmProcRuleAmtrngDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record tfpmtmprocruleamtrng" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated tfpmtmprocruleamtrng"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Retrieves the tfpmtmprocruleamtrng by ID."
+   description:  "Retrieves the tfpmtmprocruleamtrng by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tfpmtmprocruleamtrng based on given id."
+     schema:
+      $ref: "#/definitions/TfpmTmProcRuleAmtrngWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Deletes the tfpmtmprocruleamtrng identified by given ID."
+   description:  "Deletes the tfpmtmprocruleamtrng identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleamtrng maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleamtrng"
+      in: "body"
+      description: Request body contain tfpmtmprocruleamtrng and Modification no of tfpmtmprocruleamtrng maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tfpmtmprocruleamtrng/xxx/approve
+
+ /tfpmtmprocruleamtrng/{id}/approve:
+  patch:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Authorize the tfpmtmprocruleamtrng by given ID."
+   description:  "Authorize the tfpmtmprocruleamtrng identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleamtrng maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleamtrng"
+      in: "body"
+      description: Request body contain tfpmtmprocruleamtrng and Modification no of tfpmtmprocruleamtrng maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tfpmtmprocruleamtrng/xxx/close
+ /tfpmtmprocruleamtrng/{id}/close:
+  patch:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Close the tfpmtmprocruleamtrng by given ID."
+   description:  "Close the tfpmtmprocruleamtrng identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleamtrng maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleamtrng"
+      in: "body"
+      description: Request body contain tfpmtmprocruleamtrng and Modification no of tfpmtmprocruleamtrng maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tfpmtmprocruleamtrng/xxx/reopen
+
+ /tfpmtmprocruleamtrng/{id}/reopen:
+  patch:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "reopen the tfpmtmprocruleamtrng by given ID."
+   description:  "reopen the tfpmtmprocruleamtrng identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tfpmtmprocruleamtrng maintenance"
+      required: true
+      type: "string"
+    - name: "tfpmtmprocruleamtrng"
+      in: "body"
+      description: Request body contain tfpmtmprocruleamtrng and Modification no of tfpmtmprocruleamtrng maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../tfpmtmprocruleamtrng/xxx/unauthorized
+
+ /tfpmtmprocruleamtrng/{id}/unauthorized:
+  get:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Retrives the tfpmtmprocruleamtrng by given ID."
+   description:  "Retrives the tfpmtmprocruleamtrng identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tfpmtmprocruleamtrng based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmProcRuleAmtrngCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../tfpmtmprocruleamtrng/xxx/history
+
+ /tfpmtmprocruleamtrng/{id}/history:
+  get:
+   tags:
+    - "tfpmtmprocruleamtrng"
+   summary: "Retrives the tfpmtmprocruleamtrng by given ID."
+   description:  "Retrives the tfpmtmprocruleamtrng by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tfpmtmprocruleamtrng based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmProcRuleAmtrngCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object

@@ -1,0 +1,57 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmnFXDetailsDTO: 
+    properties: 
+      cmnFXDetails: 
+        items: 
+          $ref: "#/definitions/CmnFXDetailsModel"
+        type: array
+      domainId: 
+        type: string
+    required: 
+      - domainId
+    type: object
+    xml: 
+      name: FXDetailsDTO
+  CmnFXDetailsModel: 
+    properties: 
+      amountInConvertedCcy: 
+        type: number
+      domainId: 
+        type: string
+      expiryDate: 
+        type: string
+      fromExpiryPeriod: 
+        type: string
+      fxContractAmount: 
+        type: number
+      fxContractAvailableAmount: 
+        type: number
+      fxCurrency1: 
+        type: string
+      fxCurrency2: 
+        type: string
+      fxLinkageAmount: 
+        type: number
+      fxReferenceNo: 
+        type: string
+      id: 
+        type: string
+      rate: 
+        type: number
+      recordStat: 
+        type: string
+      toExpiryPeriod: 
+        type: string
+      versionNum: 
+        type: integer
+    type: object
+    xml: 
+      name: CmnFXDetailsModel

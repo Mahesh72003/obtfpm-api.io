@@ -1,0 +1,486 @@
+
+basePath: /commonGroupMessageDetails
+definitions:
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Common Group Message REST service"
+  version: "1.0.0"
+paths: 
+  /commonGroupMessage: 
+    get: 
+      description: "Service for getting Common Group Message Details  for an Reference Number"
+      operationId: getCommonGroupMessageByReferenceNumber
+      parameters: 
+        - 
+          in: query
+          name: referenceNumber
+          required: true
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Common Group Message details for an reference number"
+      tags: 
+        - CommonGroupMessageService
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving Common Group Message details."
+      operationId: createCommonGroupMessageDetails
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving Common Group Message details."
+      tags: 
+        - CommonGroupMessageService
+  /commonGroupMessage/final/{referenceNumber}/{actionFlag}:
+    post: 
+      description: "Submit Common Group Message Details."
+      operationId: submitCommonGroupMessageDetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+        -
+          in: path
+          name: referenceNumber
+          required: true
+          type: string
+        - 
+          name: actionFlag
+          in: path
+          required: true
+          type: string
+                 
+      responses: 
+        201: 
+          description: ""
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Submit Common Group Message Details."
+      tags: 
+        - CommonGroupMessageService
+  /commonGroupMessage/{id}:
+    delete: 
+      description: "Deletes the Common Group Message details identified by given ID."
+      operationId: deleteCommonGroupMessageDetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Id of the Common Group Message details that needs to be fetched"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the Common Group Message details identified by given ID."
+      tags: 
+        - CommonGroupMessageService
+    get: 
+      description: "Service for getting Common Group Message details for a specific ID."
+      operationId: getCommonGroupCollection
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Common Group Message Details for a specific ID."
+      tags: 
+        - CommonGroupMessageService
+    patch: 
+      description: "Service for updating mutliple sub resources of Common Group Message  Details  ."
+      operationId: updateCommonGroupMessageDetailFields
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Common Group Message Details  ."
+      tags: 
+        - CommonGroupMessageService
+    put: 
+      description: "Service for updating mutliple sub resources of Common Group Message details."
+      operationId: modifyCommonGroupMessageDetails
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Common Group Message details."
+      tags: 
+        - CommonGroupMessageService
+  /commonGroupMessage/delete/{referenceNumber}/:
+    delete:
+      tags:
+        - "CommonGroupMessageService"
+      summary: "Delete commonGroupMessageDetailsByAppNo after Handoff in Work table."
+      description: "Delete commonGroupMessageDetailsByAppNo after Handoff in Work table"
+      operationId: "deleteCommonGroupMessageDetailsByAppNo"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          type: "string"
+          required: true
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error" 
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: CommonGroupMessageService

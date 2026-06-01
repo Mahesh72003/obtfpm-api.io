@@ -1,0 +1,178 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TaskListResDto: 
+    description: "TaskList Response"
+    properties: 
+      taskList: 
+            items: 
+              $ref: "#/definitions/TaskList"
+            type: array
+  TaskList:
+    properties: 
+      task: 
+        $ref: "#/definitions/Task"
+  TaskQueryRequest: 
+    properties: 
+      queryType: 
+        description: queryType
+        type: array
+        items:
+          type: string
+      q:
+        description: query
+        type: string
+    type: object
+  Task: 
+    properties: 
+      taskType: 
+        description: taskType
+        type: string
+      description:
+        description: description
+        type: string  
+      taskDefName:
+        description: taskDefName
+        type: string
+      status:
+        description: status
+        type: string
+      inputData:
+        description: inputData
+        type: object
+      referenceTaskName: 
+        description: referenceTaskName
+        type: string
+      retryCount:
+        description: retryCount
+        type: integer
+      seq:
+        description: seq
+        type: integer
+      pollCount:
+        description: pollCount
+        type: integer
+      taskDefName:
+        description: taskDefName
+        type: string
+      scheduledTime:
+        description: scheduledTime
+        format: date-time
+        type: string
+      startTime: 
+        description: startTime
+        format: date-time
+        type: string
+      endTime:
+        description: endTime
+        format: date-time
+        type: string
+      updateTime:
+        description: updateTime
+        format: date-time
+        type: string
+      startDelayInSeconds:
+        description: startDelayInSeconds
+        format: date-time
+        type: string
+      retried:
+        description: retried
+        type: boolean
+      executed: 
+        description: executed
+        type: boolean
+      callbackFromWorker:
+        description: callbackFromWorker
+        type: boolean
+      responseTimeoutSeconds:
+        description: responseTimeoutSeconds
+        format: date-time
+        type: string
+      workflowInstanceId:
+        description: workflowInstanceId
+        type: string
+      workflowType:
+        description: workflowType
+        type: string
+      taskId:
+        description: taskId
+        type: string
+      callbackAfterSeconds: 
+        description: callbackAfterSeconds
+        format: date-time
+        type: string
+      workflowTask: 
+        $ref: "#/definitions/WorkflowTask"  
+      rateLimitPerFrequency:
+        description: rateLimitPerFrequency
+        format: date-time
+        type: string
+      rateLimitFrequencyInSeconds:
+        description: rateLimitFrequencyInSeconds
+        format: date-time
+        type: string
+      workflowPriority:
+        description: workflowPriority
+        type: integer
+      iteration: 
+        description: iteration
+        type: integer
+      iterationCount:
+        description: iterationCount
+        type: integer
+      taskDefinition:
+        description: taskDefinition
+        $ref: "#/definitions/TaskDefinition"
+      taskStatus:
+        description: taskStatus
+        type: string
+      queueWaitTime:
+        description: queueWaitTime
+        format: date-time
+        type: string  
+      loopOverTask:
+        description: loopOverTask
+        type: boolean
+    type: object               
+  TaskDefinition:  
+    properties:
+      present:  
+        description: present
+        type: boolean
+    type: object
+  WorkflowTask:  
+    properties:
+      name: 
+        description: name
+        type: string
+      taskReferenceName:  
+        description: taskReferenceName
+        type: string  
+      description:
+        description: description
+        type: string
+      inputParameters:
+        description: inputParameters
+        type: object
+        additionalProperties:
+          type: object
+      type: 
+        description: type
+        type: string
+      startDelay:
+        description: startDelay
+        format: date-time
+        type: string
+      optional: 
+        description: optional
+        type: boolean
+      asyncComplete:
+        description: asyncComplete
+        type: boolean
+    type: object

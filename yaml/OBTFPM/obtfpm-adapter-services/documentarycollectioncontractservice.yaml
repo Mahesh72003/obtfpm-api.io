@@ -1,0 +1,217 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "DocumentaryCollectionContractService"
+schemes:
+- "http"
+paths:
+  /service/dCamendmentsummary:          
+    get:
+      tags:
+      - "DocumentaryCollectionContractService"
+      summary: "This service retrieves the list of contracts under amendment for the given input condition."
+      description: "This service retrieves the list of contracts under amendment for the given input condition."
+      operationId: "performDCAmendmentSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custRefNo"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "custRefDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amndStatus"
+        in: "query"
+        description: "Used for passing amendment status.default value is U"
+        required: false
+        type: "string"
+      - name: "amndSerialNo"
+        in: "query"
+        description: "Used for amendment serial number"
+        required: false
+        type: "string" 
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"         
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source Code"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"               
+      responses:
+        200:
+          description: "Returns the list of Contracts for which are under amendment."
+          schema:
+            $ref: "#/definitions/AmendmentSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/DCSummary:
+    get:
+      tags:
+      - "DocumentaryCollectionContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performDocumentaryCollectionSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "operation"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "stage"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "partyType"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "beneficiary"
+        in: "query"
+        required: false
+        type: "string"      
+      - name: "transactionDate"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "contractBranch"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "extRefNo"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "lcRefNo"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "presentingBank"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source Code"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the DC Details for given DC Reference Number."
+          schema:
+            $ref: "#/definitions/DCSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error" 
+definitions:
+  ErrorCodeDTO:
+    type: "object"
+  WarningCodeDTO:
+    type: "object"
+  DCSummaryResponseDTO:
+    $ref: "../api/dcSummary.yaml#/definitions/DCSummaryResponseDTO" 
+  DCSummaryRecordDTO:
+    $ref: "../api/dcSummary.yaml#/definitions/DCSummaryRecordDTO" 

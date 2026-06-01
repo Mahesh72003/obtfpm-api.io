@@ -1,0 +1,68 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+  - name: "ShippingGuaranteeDocumentRefService"
+schemes:
+  - "http"
+paths:
+ /service/shipgteedocrefdtls:
+  get:
+    tags:
+    - "Shipping Guarantee Document Reference Service"
+    summary: "This service retrieves the details for the given contract reference\
+            \ number and Document Reference Number."
+    description: "This service retrieves the details for the given contract reference\
+           \ number and Document Reference Number."
+    operationId: "fetchSGDocumentRefDetails"
+    consumes:
+    - "application/json"
+    produces:
+    - "application/json"
+    parameters:
+    - name: "contractRefNo"
+      in: "query"
+      required: false
+      type: "string"
+    - name: "counterParty"
+      in: "query"
+      required: true
+      type: "string" 
+    - name: "docReference"
+      in: "query"
+      required: false
+      type: "string"    
+    - name: "userId"
+      in: "header"
+      description: "User Id"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "Branch Code"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "Source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    responses:
+        200:
+          description: "Returns the Shipping Guarantee Details"
+          schema:
+            $ref: "../api/SGDocumentReferenceNumberDtls.yaml#/definitions/SGDocRefDetailsResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

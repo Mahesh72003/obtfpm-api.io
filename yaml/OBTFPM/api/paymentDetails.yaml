@@ -1,0 +1,45 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  PaymentDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      parentId:
+        type: "string"
+      percentage:
+        type: "number"
+      currency:
+        type: "string"
+      amount:
+        type: "number"
+      tenor:
+        type: "integer"
+        format: "int32"
+      paymentType:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "integer"
+        format: "int32"
+      tenorBasis:
+        type: "string"
+    xml:
+      name: "PaymentDetails"
+  PaymentDetailsDTO:
+    type: "object"
+    properties:
+      paymentDetails:
+        type: "array"
+        items:
+            $ref: "#/definitions/PaymentDetailsModel"
+    xml:
+      name: "PaymentDetailsDTO"      

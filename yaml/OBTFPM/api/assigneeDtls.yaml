@@ -1,0 +1,83 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AssigneeDetailModel:
+    type: "object"
+    properties:
+      sequence:
+        type: "number"
+      assigneeId:
+        type: "string"
+      assigneeName:
+        type: "string"
+      addressLine1:
+        type: "string"
+      addressLine2:
+        type: "string"
+      addressLine3:
+        type: "string"
+      addressLine4:
+        type: "string"
+      accountCurrency:
+        type: "string"
+      account:
+        type: "string"
+      assignmentPercentage:
+        type: "number"
+      assignedamount:
+        type: "number"
+      eventSeqNo:
+        type: "number"
+      assigneeAccount:
+        type: "string"
+      assigneeBankId:
+        type: "string"
+      assigneeBank:
+        type: "string"
+      assigneeBankAddressLine1:
+        type: "string"
+      assigneeBankAddressLine2:
+        type: "string"
+      assigneeBankAddressLine3:
+        type: "string"
+      assigneeBankAddressLine4:
+        type: "string"
+      accWithInstId:
+        type: "string"
+      accwithInst1:
+        type: "string"
+      accwithInst2:
+        type: "string"
+      accwithInst3:
+        type: "string"
+      accwithInst4:
+        type: "string"
+      accwithInst5:
+        type: "string"
+      recordStat:
+        type: "string"
+      id:
+        type: "string"
+      domainId: 
+        type: "string"
+      versionNum:
+        type: "integer"       
+    xml:
+      name: "AssigneeDetailModel"
+  AssigneeDetailDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      assignees:
+        type: array
+        items:
+          $ref: "#/definitions/AssigneeDetailModel"
+    xml:
+      name: "AssigneeDetailDTO"

@@ -1,0 +1,68 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  FXDetailsModel:
+    type: "object"
+    required:
+    - "fftType"
+    - "fftCode"
+    properties:
+      fxReferenceNo:
+        type: "string"  
+      fxCurrency1:
+        type: "string"  
+      fxCurrency2:
+        type: "string"
+      fxContractAmount:
+        type: "number"  
+      fxContractAvailableAmount:
+        type: "number"  
+      fxLinkageAmount:
+        type: "number"
+      rate:
+        type: "number"       
+      amountInConvertedCcy:
+        type: "number"  
+      expiryDate:
+        type: "string"
+      fromExpiryPeriod:
+        type: "string"
+      toExpiryPeriod:
+        type: "string"
+      id:
+        type: string
+      domainId:
+        type: string
+      versionNum:
+        type: integer
+      recordStat:
+        type: string 
+      currentUtilizedAmt:
+        type: "number"  
+      totalUtilizedAmt:
+        type: "number"
+      seqNumber:
+        type: integer
+      linkedFrom:
+        type: "string"  
+      status:
+        type: string         
+    xml:
+      name: "FXDetailsModel"
+  FXDetailsDTO:
+    type: "object"
+    properties:     
+      domainId:
+        type: "string"
+      fxDetails:
+        type: array
+        items:
+          $ref: "#/definitions/FXDetailsModel"
+    xml:
+      name: "FXDetailsDTO"    

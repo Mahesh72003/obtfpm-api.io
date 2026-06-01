@@ -1,0 +1,202 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  SettlementAccountDetails: 
+    properties: 
+      account: 
+        type: string
+      accountDescription: 
+        type: string
+      amount: 
+        type: number
+      amountTag: 
+        type: string
+      chargeDetail: 
+        type: string
+      currency: 
+        type: string
+      drCrIndicator: 
+        type: string
+      nettingIndicator: 
+        type: string
+      payBy: 
+        type: string
+      posAccount: 
+        type: string
+      receiver: 
+        type: string
+      settlementAccParties: 
+        items: 
+          $ref: "./settlementAccPartyDetails.yaml#/definitions/SettlementACCPartiesDetails"
+        type: array
+      settlementAccount: 
+        type: string
+      settlementAccountBranch: 
+        type: string
+      settlementAccountCurrency: 
+        type: string
+      settlementFftDetails: 
+        items: 
+          $ref: "#/definitions/SettlementFftModel"
+        type: array
+      settlementParties: 
+        items: 
+          $ref: "#/definitions/SettlementPartyModel"
+        type: array
+      transType: 
+        type: string
+      waiveInstCharges: 
+        type: string
+      amtTagFilter:
+        type: string
+    type: object
+  SettlementFftModel:
+    type: object
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      fftType:
+        type: string
+      fftCode:
+        type: string
+      fftDesc:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+    xml:
+      name: SettlementFftModel
+  SettlementPartyModel:
+    type: object
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      partyType:
+        type: string
+      partyId:
+        type: string
+      bicCode:
+        type: string
+      accountNumber:
+        type: string
+      partyName:
+        type: string
+      address1:
+        type: string
+      address2:
+        type: string
+      address3:
+        type: string
+      address4:
+        type: string
+      country:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+    xml:
+      name: SettlementPartyModel      
+  SettlementDetailsDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      branchCode:
+        type: string
+      settlement:
+        type: array
+        items:
+          $ref: '#/definitions/SettlementDetailsModel'
+    xml:
+      name: SettlementDetailsDTO
+  SettlementPartyDetailsDTO:
+    type: "object"
+    properties:
+      settlementPartyDetails:
+        type: "array"
+        items:
+            $ref: "#/definitions/SettlementPartyModel"
+    xml:
+      name: "SettlementPartyDetailsDTO"      
+      
+  SettlementDetailsModel:
+    type: object
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      component:
+        type: string
+      currency:
+        type: string
+      drCrIndicator:
+        type: string
+      accountBranch:
+        type: string
+      accountNumber:
+        type: string
+      accountCurrency:
+        type: string
+      accountDescription:
+        type: string
+      nettingIndicator:
+        type: string
+      amount:
+        type: number
+      payBy:
+        type: string
+      transType:
+        type: string
+      chargeDetail:
+        type: string
+      receiver:
+        type: string
+      posAccount:
+        type: string
+      waiveInstCharges:
+        type: string
+      account:
+        type: string                                
+      amtTagFilter:
+        type: string                                  
+      settlementParties:
+        type: array
+        items:
+          $ref: "#/definitions/SettlementPartyModel"
+      settlementAccParties: 
+        items: 
+          $ref: "./settlementAccPartyDetails.yaml#/definitions/SettlementACCPartiesDetails"
+        type: array          
+      settlementFftDetails:
+        type: "array"
+        items:
+          $ref: "#/definitions/SettlementFftModel"
+    xml:
+      name: SettlementDetailsModel      
+      
+  SettlementFftDetailsDTO:
+    type: "object"
+    properties:
+      settlementFftDetails:
+        type: "array"
+        items:
+            $ref: "#/definitions/SettlementFftModel"
+    xml:
+      name: "SettlementFftDetailsDTO"

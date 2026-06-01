@@ -1,0 +1,397 @@
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the FX details of a Letter of Credit Transaction. This Microservice contains API's to, 
+ 
+1) Record the FX details of a Letter of Credit Transaction. 
+2) Update the FX details of a Letter of Credit Transaction. "
+  version: "1.0.0"
+  title: "FX Details Service"
+host: "localhost:7001"
+basePath: "/v1/"
+tags:
+  - name: "fxDetails"
+    description: "This service maintains FX details of a transaction."
+schemes:
+- "http"
+paths:
+  /fxDetails:
+    post:
+      tags:
+      - "fxDetails"
+      summary: "Add FX details for a transaction."
+      description: ""
+      operationId: "addFxDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/FXDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fxmapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "fxDetails"
+      summary: "Modify FX details for a transaction."
+      description: ""
+      operationId: "modifyFxDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "FX Details that need to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/FXDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "fxDetails"
+      summary: "Update FX Details for this transaction."
+      description: ""
+      operationId: "updateFxDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "FX Details that need to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/FXDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "fxDetails"
+      summary: "Delete FX Details for a transaction."
+      description: ""
+      operationId: "deleteFXDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "FX Details that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/FXDetailsDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"          
+  /fxDetails/{domainId}: 
+    get:
+      tags:
+      - "fxDetails"
+      summary: "Retrieve FX Details for a given transaction"
+      description: ""
+      operationId: "getFXDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"       
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/FXDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /fxDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+        - "fxDetails"
+      summary: "Submit fxDetails."
+      description: "Submit fxDetails."
+      operationId: "submitFXDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the fxDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the fxDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the fxDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the fxDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the fxDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /fxDetails/delete/{domainId}/:
+    delete:
+      tags:
+        - "fxDetails"
+      summary: "Delete FxDetailsByDomainId"
+      description: "Delete FxDetailsByDomainId"
+      operationId: "deleteFxDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the fxDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"       
+            
+definitions:
+  FXDetailsModel:
+    $ref: "../api/fxDetails.yaml#/definitions/FXDetailsModel"
+  FXDetailsDTO:
+    $ref: "../api/fxDetails.yaml#/definitions/FXDetailsDTO"

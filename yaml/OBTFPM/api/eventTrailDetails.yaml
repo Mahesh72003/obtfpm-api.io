@@ -1,0 +1,61 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ eventTrail:
+    description: "Model representing event trail"
+    type: "object"
+    properties:
+      id:
+        description: "Id"
+        type: "string"
+      applicationNumber:
+        description: "Application Number"
+        type: "string"
+      externalSystemId:
+        description: "External System ID"
+        type: "string"
+      eventCode:
+        description: "Event Code"
+        type: "string"
+      requestTime:
+        description: "Request Time"
+        type: "string"
+      requestMessage:
+        description: "Request Message"
+        type: "object"
+      responseTime:
+        description: "Response Time"
+        type: "string"
+      responseMessage:
+        description: "Response Message"
+        type: "object"
+      statusCode:
+        description: "Status Code"
+        type: "string"        
+      eventId:
+        description: "Event ID"
+        type: "string"
+      ipAddress:
+        description: "IP Address"
+        type: "string"        
+      userId:
+        description: "User ID"
+        type: "string"        
+      sourceCode:
+        description: "Source Code"
+        type: "string"       
+        
+ eventTrailCollection:
+    description: "Collection of results for the given application number."
+    type: "object"
+    properties:
+      eventTrailList:
+        type: "array"
+        items:
+          $ref: "#/definitions/eventTrail"        

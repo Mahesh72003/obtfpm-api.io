@@ -1,0 +1,493 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : common
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service caters to providing the list of products which are replicated from the back-office system." 
+ version: "1.0.0"
+ title: "productservice Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "productservice"
+   description: "This service caters to providing the list of products which are replicated from the back-office system."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../products
+
+ /products:
+  post:
+   tags:
+    - "products"
+   summary: "Adds a new productservice."
+   description: "Adds a new productservice. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "productservice" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new productservice" 
+      required: true
+      schema:
+       $ref: "../api/prodMasterDetails.yaml#/definitions/CmcTmProductMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new productservice" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created productservice" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "products"
+   summary: "Get all valid productservice."
+   description:  "Get all valid productservice. This endpoints will be used to Get all valid productservice maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: productCode
+     required: false
+     type: string
+   - in: query
+     name: productDescription
+     required: false
+     type: string
+   - in: query
+     name: module
+     required: false
+     type: string
+   - in: query
+     name: productType
+     required: false
+     type: string
+   - in: query
+     name: revolving
+     required: false
+     type: string
+   - in: query
+     name: tenorCode
+     required: false
+     type: string
+   - in: query
+     name: underLC
+     required: false
+     type: string  
+   - in: query
+     name: billUnderTransferredLc
+     required: false
+     type: string
+   - in: query
+     name: buyersCredit
+     required: false
+     type: string    
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/prodMasterDetails.yaml#/definitions/CmcTmProductMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../products/xxx
+#   DELETE    .../products/xxx
+#   GET       .../products/xxx
+#   GET       .../products/xxx?version=latestrecord
+#   GET       .../products/xxx?version=1
+
+ /products/{id}:
+  put:
+   tags:
+    - "products"
+   summary: "Update an existing productservice."
+   description:  "Update an existing productservice."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the productservice Maintenance"
+      required: true
+      type: "string"
+    - name: "productservice"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing productservice"
+      required: true
+      schema:
+       $ref: "../api/prodMasterDetails.yaml#/definitions/CmcTmProductMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record productservice" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated productservice"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "products"
+   summary: "Retrieves the productservice by ID."
+   description:  "Retrieves the productservice by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the productservice based on given id."
+     schema:
+      $ref: "../api/prodMasterDetails.yaml#/definitions/CmcTmProductMasterDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "products"
+   summary: "Deletes the productservice identified by given ID."
+   description:  "Deletes the productservice identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the productservice maintenance"
+      required: true
+      type: "string"
+    - name: "productservice"
+      in: "body"
+      description: Request body contain productservice and Modification no of productservice maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../products/xxx/approve
+
+ /products/{id}/approve:
+  patch:
+   tags:
+    - "products"
+   summary: "Authorize the productservice by given ID."
+   description:  "Authorize the productservice identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the productservice maintenance"
+      required: true
+      type: "string"
+    - name: "productservice"
+      in: "body"
+      description: Request body contain productservice and Modification no of productservice maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../products/xxx/close
+ /products/{id}/close:
+  patch:
+   tags:
+    - "products"
+   summary: "Close the productservice by given ID."
+   description:  "Close the productservice identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the productservice maintenance"
+      required: true
+      type: "string"
+    - name: "productservice"
+      in: "body"
+      description: Request body contain productservice and Modification no of productservice maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../products/xxx/reopen
+
+ /products/{id}/reopen:
+  patch:
+   tags:
+    - "products"
+   summary: "reopen the productservice by given ID."
+   description:  "reopen the productservice identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the productservice maintenance"
+      required: true
+      type: "string"
+    - name: "productservice"
+      in: "body"
+      description: Request body contain productservice and Modification no of productservice maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../products/xxx/unauthorized
+
+ /products/{id}/unauthorized:
+  get:
+   tags:
+    - "products"
+   summary: "Retrives the productservice by given ID."
+   description:  "Retrives the productservice identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the productservice based on given id."
+     schema:
+       $ref: "../api/prodMasterDetails.yaml#/definitions/CmcTmProductMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../products/xxx/history
+
+ /products/{id}/history:
+  get:
+   tags:
+    - "products"
+   summary: "Retrives the productservice by given ID."
+   description:  "Retrives the productservice by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the productservice based on given id."
+     schema:
+       $ref: "../api/prodMasterDetails.yaml#/definitions/CmcTmProductMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+  ModListKeyDto:
+    type: object
+  KeyDto:
+    type: object
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  BindingResult:
+    type: object
+  GenericDto:
+    allOf:
+    - type: object
+    - discriminator: resource_type
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object

@@ -1,0 +1,94 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfcTmDedupeMasterCollection: 
+  description: "Collection of dedupe."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfcTmDedupeMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ TfcTmDedupeMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfcTmDedupeMasterDTO"
+    
+ dedupeCheckRequestDTO:
+    description: "Dedupe Check Request DTO"
+    type: "object"
+    properties:
+      entityName:
+        description: "Entity Name"
+        type: "string"
+      entityData:
+        description: "Entity Data"
+        type: "object"
+    xml:
+      name: "dedupeCheckRequestDTO"
+ dedupeCheckResponseDTO:
+    description: "Dedupe Check Response DTO"
+    type: "object"
+    properties:        
+      transactionMatchedFlag:
+        description: "Flag which indicates whether there are existing transactions with similar data"
+        type: "string"
+      matchingTransactions:
+        type: "array"
+        items:
+          type: "string"   
+    xml:
+      name: "dedupeCheckResponseDTO"                     
+ TfcTmDedupeMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     entityDescription:
+      type: string
+      description: ""
+     entityId:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+     TfcTmDedupeMasterDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TfcTmDedupeMasterDetailsDTO'
+ TfcTmDedupeMasterDetailsDTO:
+  type: object
+  properties:
+     dedupeMasterId:
+      type: string
+      description: ""
+     id:
+      type: string
+      description: ""
+     key:
+      type: string
+      description: ""
+     keyDescription:
+      type: string
+      description: ""
+     recordStatus:
+      type: string
+      description: ""    
+ GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+ PagingDto:
+  type: "object"   

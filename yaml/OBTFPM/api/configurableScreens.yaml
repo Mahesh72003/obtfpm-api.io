@@ -1,0 +1,90 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ PlatoTmConfigurableScreensDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     screenDisplayValue:
+      type: string
+      description: ""
+      minLength: 5
+      maxLength: 50
+     PlatoTmConfigurableScreensDetailDTO:
+      type: array
+      items:
+       $ref: '#/definitions/PlatoTmConfigurableScreensDetailDTO'
+    required:
+     - id
+     - modNo
+     - screenDisplayValue
+ PlatoTmConfigurableScreensDetailDTO:
+  type: object
+  properties:
+     cntlrCssclsMndtry:
+      type: string
+      description: ""
+     cntlrCssclsNonmndtry:
+      type: string
+      description: ""
+     configurableScreensId:
+      type: string
+      description: ""
+     controlEditable:
+      type: string
+      description: ""
+     controlId:
+      type: string
+      description: ""
+     controlLabel:
+      type: string
+      description: ""
+     controlMandatory:
+      type: string
+      description: ""
+     id:
+      type: string
+      description: ""
+     recordStatus:
+      type: string
+      description: ""
+     verNo:
+      type: number
+      description: ""
+  required:
+   - controlId
+   - controlLabel
+   - controlMandatory
+   - id
+ PlatoTmConfigurableScreensWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/PlatoTmConfigurableScreensDTO"
+   
+ PlatoTmConfigurableScreensCollection: 
+  description: "Collection of configurablescreens."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/PlatoTmConfigurableScreensDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"   
+    
+ GenericDto: 
+  allOf: 
+    - 
+      discriminator: resource_type
+      type: object   
+ PagingDto:
+  type: "object"         

@@ -1,0 +1,70 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CheckListModel: 
+    description: "CheckList model"
+    properties: 
+      checkListCode: 
+        description: checkListCode
+        maxLength: 20
+        minLength: 0
+        type: string
+      checkListData: 
+        description: checkListData
+        maxLength: 255
+        minLength: 0
+        type: string
+      eventId: 
+        description: eventId
+        maxLength: 36
+        minLength: 0
+        type: string
+      mandatory: 
+        default: false
+        description: mandatory
+        type: boolean
+      sequenceNo: 
+        description: sequenceNo
+        maxLength: 20
+        minLength: 0
+        type: string
+      status: 
+        $ref: "./transactionControllerDetails.yaml#/definitions/TransactionControllerStatus"
+      businessProcessStageId: 
+        description: businessProcessStageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      businessProductList: 
+        description: "business Product List"
+        items: 
+          $ref: "./businessProcessStage.yaml#/definitions/BusinessProductModel"
+        type: array
+      id: 
+        description: "id of the advice"
+        maxLength: 36
+        minLength: 0
+        type: string        
+    required: 
+      - checkListCode
+      - businessProductList
+    type: object
+  CheckListCollection: 
+    description: "Collection of advices."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CheckListModel"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object 
+    
+  PagingDto:
+    type: object      

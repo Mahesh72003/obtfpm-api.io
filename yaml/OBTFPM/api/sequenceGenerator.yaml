@@ -1,0 +1,36 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  SequenceGeneratorModel: 
+    description: "Sequence Generation Object"
+    properties: 
+      attributes: 
+        items: 
+          $ref: "./common.yaml#/definitions/AttributeModel"
+        type: array
+      length: 
+        type: integer
+      referenceNum: 
+        type: string
+      domainId: 
+        type: string
+      workflowId: 
+        type: string
+      taskId: 
+        type: string          
+      entityId: 
+        type: string        
+    type: object
+  SequenceModel: 
+    properties: 
+      attributeDetails: 
+        items: 
+          $ref: "./common.yaml#/definitions/Attribute"
+        type: array
+    type: object

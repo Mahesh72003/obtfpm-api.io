@@ -1,0 +1,64 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+  - name: "claimDetailedService"
+schemes:
+  - "http"
+paths:
+ /service/claimDetailedQuery:
+  get:
+    tags:
+    - "Claim Detailed Query  Service"
+    summary: "This service retrieves the details for the given contract reference\
+            \ number and Claim Sequence Number."
+    description: "This service retrieves the details for the given contract reference\
+           \ number and Claim Sequence Number."
+    operationId: "fetchGuaranteeClaimDetailedQuery"
+    consumes:
+    - "application/json"
+    produces:
+    - "application/json"
+    parameters:
+    - name: "contractRefNo"
+      in: "query"
+      required: false
+      type: "string"
+    - name: "claimNumber"
+      in: "query"
+      required: false
+      type: "integer"  
+    - name: "userId"
+      in: "header"
+      description: "User Id"
+      required: true
+      type: "string"
+    - name: "branchCode"
+      in: "header"
+      description: "Branch Code"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "Source"
+      required: false
+      type: "string"
+      default: "OBTFPM"
+    - name: "appId"
+      in: "header"
+      description: "appId"
+      required: true
+      type: "string"
+    responses:
+        200:
+          description: "Returns the Claim summary Details for given Reference Number and Sequence Number."
+          schema:
+            $ref: "../api/guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

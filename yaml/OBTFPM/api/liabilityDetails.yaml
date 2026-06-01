@@ -1,0 +1,79 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  Liability:
+    type: "object"
+    properties:
+      customerNumber:
+        type: "string"
+      availableAmount:
+        type: "number"
+      liabCurrency:
+        type: "string"
+      liabNumber:
+        type: "string"
+      liabBranch:
+        type: "string"
+      limitType:
+        type: "string"
+      limitAmount:
+        type: "number"
+      utilisedAmount:
+        type: "number"
+      count:
+        type: "integer"        
+      lines:
+        type: array
+        items:
+          $ref: "#/definitions/Line"        
+    xml:
+      name: "Liability"
+  Line:
+    type: "object"
+    properties:
+      availableAmount:
+        type: "number"
+      blockAmount:
+        type: "number"
+      description:
+        type: "string"
+      effectiveLineAmount:
+        type: "number"
+      limitAmount:
+        type: "number"
+      limitAmountBasis:
+        type: "string"
+      limitCurrency:
+        type: "string"
+      lineCode:
+        type: "string"
+      lineSerial:
+        type: "integer"
+      lineStartDate:
+        type: "string"
+      lineExpiryDate:
+        type: "string"
+      mainLineCode:
+        type: "string"
+      isRevolvingLine:
+        type: "string"
+      utilisation:
+        type: "number"
+      availableFlag:
+        type: "string"
+      status:
+        type: "string"   
+      count:
+        type: "integer"                
+      subLines:
+        type: array
+        items:
+          $ref: "#/definitions/Line"   
+    xml:
+      name: "Line"

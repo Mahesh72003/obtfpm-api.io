@@ -1,0 +1,156 @@
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AssigneeCustomersCollection: 
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/AssigneeCustomerResponse"
+        type: "array"
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  AssigneeCustomersResponse: 
+    properties: 
+      AssigneeCustomerResponse: 
+        items: 
+          $ref: "#/definitions/AssigneeCustomerResponse"
+        type: "array"
+    type: "object"
+  AssigneeCustomerResponse: 
+    type: "object"
+    properties: 
+      sourceSystem: 
+        description: "Name of the source system"
+        type: "string"
+      sourceSystemCustNo: 
+        description: "Customer identification details as per the source system."
+        maxLength: 35
+        minLength: 1
+        pattern: "[a-zA-Z0-9]+"
+        type: "string"
+      customerNo:
+        type: "string"
+        description: "Customer Number of the external customer"
+        minLength: 1
+        maxLength: 20
+        pattern: '[a-zA-Z0-9]+'
+      hostCode:
+        type: "string"
+        description: "Displays the host code that is linked to the transaction branch of the customer"
+      customerType:
+        type: "string"
+        description: "Customer type can be Individual,Corporate or Bank"
+        pattern: '[I,C,B]'
+      customerName1:
+        type: "string"
+        description: "Name of the external customer"
+        minLength: 0
+        maxLength: 35
+        pattern: '([a-zA-Z0-9\s]+)?'
+      shortName:
+        type: "string"
+        description: "Short name of the custome"
+        minLength: 0
+        maxLength: 20
+        pattern: '([a-zA-Z0-9\s]+)?'
+      addressLine1: 
+        type: "string"
+        description: "First line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+      addressLine2: 
+        type: "string"
+        description: "Second line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+      addressLine3:
+        type: "string"
+        description: "Third line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+      addressLine4: 
+        description: "Fourth line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+        type: "string"
+      pincode:
+        type: "string"
+        description: "Pincode of the customer?s address"
+        minLength: 0
+        maxLength: 15
+        pattern: '([a-zA-Z0-9]+)?'
+      country: 
+        description: "Country code of the customer?s address"
+        pattern: "([a-zA-Z0-9]+)?"
+        type: "string"
+      language:
+        type: "string"
+        description: "Customer's preferred language of communication"
+      nationality: 
+        description: "Nationality of the customer"
+        type: "string"
+      deceased: 
+        description: "Identifies that customer is deceased"
+        type: "string"
+      frozen: 
+        description: "Identifies that the customer's account is frozen"
+        pattern: "[Y,N]"
+        type: "string"  
+      whereaboutsUnknown: 
+        description: "Identifies that the customer's whareabouts not known"
+        pattern: "[Y,N]"
+        type: "string"
+      rmId: 
+        description: "Relational Manager's Id"
+        maxLength: 12
+        minLength: 0
+        pattern: "([a-zA-Z0-9]+)?"
+        type: "string"  
+      sanctionsChecksRequired: 
+        description: "Indicates that the sanction check should be done or not"
+        type: "string"
+      recordStat: 
+        description: "Indicates record status"
+        type: "string"
+      authStat: 
+        description: "Indicates authorization status"
+        type: "string"
+      modNo:
+        type: "integer"
+      makerId:
+        type: "string"
+      makerDtStamp:
+        type: "string"
+      checkerId:
+        type: "string"
+      checkerDtStamp:
+        type: "string"
+      onceAuth:
+        type: "string"  
+      isForgotten: 
+        description: "is Forgotten check "
+        type: "string"
+      lcCollateralPct:
+        type: "number"
+      taxGroup:
+        type: "string"
+      customerCategory:
+        type: "string"
+      chargeGroup:
+        type: "string"
+      arApTracking:
+        type: "string"
+      emailAdd:
+        type: "string"
+      thirdPtyId:
+        type: "string"
+      thirdptyName:
+        type: "string"
+  PagingDto:
+    type: "object"

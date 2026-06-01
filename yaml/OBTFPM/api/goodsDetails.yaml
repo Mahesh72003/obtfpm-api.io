@@ -1,0 +1,176 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  GoodModel:
+    type: object
+    properties:
+      goodsCode:
+        type: string
+      goodsDescription:
+        type: string
+      goodsType:
+        type: string
+      licenseNumber:
+        type: string
+      id:
+        type: string
+      domainType:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      licenseIssueDate:
+        type: "string"
+      licenseEffectiveDate:
+        type: "string"
+      licenseExpiryDate:
+        type: "string"
+      issuingAuthority:
+        type: "string"
+      licenseCurrencyCode:
+        type: "string"
+      availableAmount:
+        type: number
+      availableQuantity:
+        type: number
+      utilizedAmount:
+        type: number
+      utilizedQuantity:
+        type: number
+      responseMessage:
+        type: "string"
+      licenseType:
+        type: "string"
+      referenceNumber:
+        type: string
+      receivedDescription:
+        type: string
+      discrepant:
+        type: string
+      serialNum:
+        type: integer
+      isExisting:
+        type: string
+      noOfUnits:
+        type: integer
+      pricePerUnit:
+        type: number
+      transferNoOfUnits:
+        type: integer
+      transferPricePerUnit:
+        type: number
+      availableUnits:
+        type: integer
+      currency:
+        type: string
+    xml:
+      name: Good
+  GoodDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      branchCode:
+        type: string
+      goods:
+        type: array
+        items:
+          $ref: '#/definitions/GoodModel'
+    xml:
+      name: GoodDTO
+      
+  GoodDiscrepancyDetailsDTO: 
+    properties: 
+      branchCode: 
+        type: string
+      domainId: 
+        type: string
+      goodsDetail: 
+        items: 
+          $ref: "#/definitions/GoodDiscrepancyDetailsModel"
+        type: array
+    type: object
+    xml: 
+      name: GoodDiscrepancyDetailsDTO
+  GoodDiscrepancyDetailsModel: 
+    properties: 
+      availableAmount: 
+        type: number
+      availableQuantity: 
+        type: number
+      discrepancyAdditional: 
+        type: string
+      discrepancyCategory: 
+        type: string
+      discrepancyCode: 
+        type: string
+      discrepancyDescription: 
+        type: string
+      discrepancyId: 
+        type: string
+      discrepancyReceivedDate: 
+        type: string
+      discrepancyResolutionDate: 
+        type: string
+      discrepancyResolutionRemarks: 
+        type: string
+      discrepancyResolved: 
+        type: string
+      discrepancyResolvedBySwift: 
+        type: string
+      discrepant: 
+        type: string
+      domainType: 
+        type: string
+      goodsCode: 
+        type: string
+      goodsDescription: 
+        type: string
+      goodsType: 
+        type: string
+      id: 
+        type: string
+      issuingAuthority: 
+        type: string
+      licenseCurrencyCode: 
+        type: string
+      licenseEffectiveDate: 
+        type: string
+      licenseExpiryDate: 
+        type: string
+      licenseIssueDate: 
+        type: string
+      licenseNumber: 
+        type: string
+      licenseType: 
+        type: string
+      receivedDescription: 
+        type: string
+      recordStat: 
+        type: string
+      referenceNumber: 
+        type: string
+      responseMessage: 
+        type: string
+      serialNum: 
+        type: integer
+      subDomainId: 
+        type: string
+      utilizedAmount: 
+        type: number
+      utilizedQuantity: 
+        type: number
+      versionNum: 
+        type: integer
+    required: 
+      - goodsCode
+    type: object
+    xml: 
+      name: GoodDiscrepancyDetailsModel           

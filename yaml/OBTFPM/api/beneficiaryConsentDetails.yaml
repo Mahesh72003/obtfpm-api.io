@@ -1,0 +1,58 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  BeneficiaryConsentResponseDetailsDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      beneficiaryConsentResponse:
+        type: "array"
+        items:
+            $ref: "#/definitions/BeneficiaryConsentResponseDetailsModel"
+    xml:
+      name: "BeneficiaryConsentResponseDetailsDTO"      
+  BeneficiaryConsentResponseDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      messageRefNo:
+        type: "string"
+      swiftRefNo:
+        type: "string"
+      messageType:
+         type: "string"
+      receivedFrom:
+        type: "string"
+      contractRefNo:
+        type: "string"
+      message:
+        type: "string"   
+      status:
+        type: "string"
+      action:
+        type: "string"
+      applicationNumber:
+        type: "string"
+      branchCode:
+        type: "string"
+      errorDetails:
+        type: "string"
+      remarks:
+        type: "string"  
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "integer"
+        
+    xml:
+      name: "BeneficiaryConsentResponseDetailsModel"      

@@ -1,0 +1,20 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ContingentGuarCategoryModel: 
+    type: "object"
+    properties: 
+      categoryName: 
+        type: string
+      categoryCode: 
+        type: string
+      subCategoryList: 
+        items: 
+          $ref: "./contingentGuarSubCategory.yaml#/definitions/ContingentGuarSubCategoryModel"
+        type: array	

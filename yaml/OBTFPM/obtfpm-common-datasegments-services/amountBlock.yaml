@@ -1,0 +1,374 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the amount block details of a given Trade Finance Transaction. 
+
+This Microservice contains API's to, 
+
+1) Record the amount block details of a given Trade Finance Transaction. 
+2) Update the amount block details of a given Trade Finance Transaction. "
+  version: "1.0.0"
+  title: "Amount block Mapping Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/amountblock/v1"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "AmountBlock"
+schemes:
+- "https"
+paths:
+  /amountblock:
+    post:
+      tags:
+      - "AmountBlock"
+      summary: "Add Amount block details for a transaction."
+      description: ""
+      operationId: "addAmountBlock"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/amountBlockDetails.yaml#/definitions/AmountBlockDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created amount block mapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+  /amountblock/{domainId}:
+    put:
+      tags:
+      - "AmountBlock"
+      summary: "Modify amount block details for a transaction."
+      description: ""
+      operationId: "modifyAmountBlock"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Amount block Details that need to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "../api/amountBlockDetails.yaml#/definitions/AmountBlockDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "AmountBlock"
+      summary: "Update Amount block Details for this transaction."
+      description: ""
+      operationId: "updateAmountBlock"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Amount block Details that need to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "../api/amountBlockDetails.yaml#/definitions/AmountBlockDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "AmountBlock"
+      summary: "Delete Amount block Details for a transaction."
+      description: ""
+      operationId: "deleteAmountBlock"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Amount block Details that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "../api/amountBlockDetails.yaml#/definitions/AmountBlockDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"          
+    get:
+      tags:
+      - "AmountBlock"
+      summary: "Retrieve Amount block Details for a given transaction"
+      description: ""
+      operationId: "getAmountBlockByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "SourceCode"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"
+      - name: "blockStatus"
+        in: "query"
+        type: "string"
+        required: false               
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "../api/amountBlockDetails.yaml#/definitions/AmountBlockDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /AmountBlock/final/{domainId}/{latestDomainId}/{versionNumber}:
+    post:
+      tags:
+        - "AmountBlock"
+      summary: "Submit AmountBlock."
+      description: "Submit AmountBlock."
+      operationId: "submitAmountBlock"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the Amount block details have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "latest domainId"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "version Number for which the AML details have to be retrieved"
+        required: true
+        type: "integer"
+        format: "int32"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+        

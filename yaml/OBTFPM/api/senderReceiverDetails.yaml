@@ -1,0 +1,51 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmSndrRcvrCodeWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmSndrRcvrCodeDTO"
+  TfpmTmSndrRcvrCodeCollection: 
+    description: "Collection of sndrrcvrcode."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfpmTmSndrRcvrCodeDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"    
+  TfpmTmSndrRcvrCodeDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        tagDescription:
+          type: string
+          description: ""
+        tagName:
+          type: string
+          description: ""
+        tfrTypeDesc:
+          type: string
+          description: ""
+        transferType:
+          type: string
+          description: ""
+    required:
+     - tagName
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"      

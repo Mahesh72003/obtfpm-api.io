@@ -1,0 +1,18 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateContingentSummaryModel: 
+    type: "object"
+    properties: 
+      name: 
+        type: string
+      categoryList: 
+        items: 
+          $ref: "./corporateContingentCategories.yaml#/definitions/CorporateContingentCategoriesModel"
+        type: array

@@ -1,0 +1,43 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmDraftsMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        draftName:
+          type: string
+          description: ""
+    required:
+     - draftName
+     - id        
+  TfpmTmDraftsMasterCollection: 
+    description: "Collection of drafts."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfpmTmDraftsMasterDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  TfpmTmDraftsMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmDraftsMasterDTO"   
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"         

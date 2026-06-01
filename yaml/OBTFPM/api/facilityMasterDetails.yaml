@@ -1,0 +1,55 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmFacilitiesMasterCollection: 
+    description: "Collection of facilities."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CmcTmFacilitiesMasterDTO"
+        type: array
+    type: object
+  CmcTmFacilitiesMasterDTO: 
+    properties: 
+      availableAmount: 
+        description: ""
+        type: number
+      customerNo: 
+        description: ""
+        type: string
+      liabId: 
+        description: ""
+        type: number
+      liabNo: 
+        description: ""
+        type: string
+      lineCode: 
+        description: ""
+        type: string
+      lineCurrency: 
+        description: ""
+        type: string
+      lineDescription: 
+        description: ""
+        type: string
+      lineExpiryDate: 
+        description: ""
+        format: date
+        type: string
+      lineSerial: 
+        description: ""
+        type: number
+      lineStartDate: 
+        description: ""
+        format: date
+        type: string
+      revolvingLine: 
+        description: ""
+        type: string
+    type: object

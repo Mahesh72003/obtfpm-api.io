@@ -1,0 +1,108 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AdviceDetailsDTO: 
+    properties: 
+      advices: 
+        items: 
+          $ref: "#/definitions/AdviceDetailsModel"
+        type: array
+      domainId: 
+        type: string
+    required: 
+      - domainId
+    type: object
+  AdviceDetailsModel: 
+    properties: 
+      adviceName: 
+        type: string
+      ffts: 
+        items: 
+          $ref: "./fftDetails.yaml#/definitions/FFTDetails"
+        type: array
+      id: 
+        type: string
+      medium: 
+        type: string
+      partyId: 
+        type: string
+      partyName: 
+        type: string
+      partyType: 
+        type: string
+      priority: 
+        type: string
+      recordStat: 
+        type: string
+      serialNumber: 
+        type: integer
+      eventSeq: 
+        type: integer
+      supressMsg: 
+        type: string
+    type: object
+  AdviceModel: 
+    description: "Advice model"
+    properties: 
+      adviceTypeDesc: 
+        description: adviceTypeDesc
+        maxLength: 255
+        minLength: 0
+        type: string
+      adviceTypeName: 
+        description: adviceTypeName
+        type: string
+      eventId: 
+        description: eventId
+        maxLength: 36
+        minLength: 0
+        type: string
+      status: 
+        $ref: "./transactionControllerDetails.yaml#/definitions/TransactionControllerStatus"
+      businessProcessStageId: 
+        description: businessProcessStageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      businessProductList: 
+        description: "business Product List"
+        items: 
+          $ref: "./businessProcessStage.yaml#/definitions/BusinessProductModel"
+        type: array
+      id: 
+        description: "id of the advice"
+        maxLength: 36
+        minLength: 0
+        type: string        
+    required: 
+      - businessProductList
+      - adviceTypeName
+    type: object
+  AdviceResponse:
+    type: "object"
+    properties:
+      status:
+        type: "string"
+      remarks:
+        type: "string"      
+        
+  AdviceCollection: 
+    description: "Collection of advices."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/AdviceModel"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object 
+    
+  PagingDto:
+    type: object  
+         

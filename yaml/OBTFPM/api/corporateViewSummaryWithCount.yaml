@@ -1,0 +1,36 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  CorporateViewSummaryWithCountResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "object"
+        items:
+          $ref: "#/definitions/CorporateViewSummaryWithCountDTO"
+  CorporateViewSummaryWithCountDTO:
+    properties:
+      contingentLiabilitiesWithCount: 
+        items: 
+          $ref: "./corporateContingentWithCountSummary.yaml#/definitions/CorporateContingentWithCountSummaryModel"
+        type: object
+      bankersAcceptanceWithCount: 
+        items: 
+          $ref: "./corporateBankersAcceptWithCountSummary.yaml#/definitions/CorporateBankersAcceptWithCountSummaryModel"
+        type: object
+      assetsWithCount: 
+        items: 
+          $ref: "./corporateAssetsWithCountSummary.yaml#/definitions/CorporateAssetsWithCountSummaryModel"
+        type: object
+      othersWithCount: 
+        items: 
+          $ref: "./corporateOthersWithCountSummary.yaml#/definitions/CorporateOthersWithCountSummaryModel"
+        type: object
+    type: object

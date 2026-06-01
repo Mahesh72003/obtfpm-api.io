@@ -1,0 +1,525 @@
+
+basePath: /tradeFinance/shippingguaranteeservices-services
+definitions: 
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Shipping Guarantee Microservice"
+  version: "1.0.0"
+paths: 
+  /shippingguarantee: 
+    get: 
+      description: "Service for getting Shipping Guarantee details for an application number"
+      operationId: getShippingGuaranteeByApplicationNumber
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Shipping Guarantee details for an application number"
+      tags: 
+        - ShippingGuaranteeServices
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving Shipping Guarantee details."
+      operationId: createShippingGuarantee
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving Shipping Guarantee details."
+      tags: 
+        - ShippingGuaranteeServices
+  /shippingguarantee/getAllSGAppNumDetails:
+    get:
+      tags:
+      - "ShippingGuaranteeServices"
+      summary: "Service for getting Shipping Guarantee details"
+      description: "Service for getting Shipping Guarantee details"
+      operationId: "getAllSGAppNumDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "branchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "offset"
+        in: "query"
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: "limit"
+        in: "query"
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer        
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeAppNumCollection"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"      
+  /shippingguarantee/{id}:  
+    put: 
+      description: "Service for updating multiple sub resources of Shipping Guarantee details."
+      operationId: modifyShippingGuarantee
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Shipping Guarantee details."
+      tags: 
+        - ShippingGuaranteeServices        
+    patch: 
+      description: "Service for updating mutliple sub resources of Shipping Guarantee Details  ."
+      operationId: updateShippingGuarantee
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Shipping Guarantee Details  ."
+      tags: 
+        - ShippingGuaranteeServices
+    delete: 
+      description: "Deletes the Shipping Guarantee details identified by given ID."
+      operationId: deleteShippingGuarantee
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Id of the shipping guarantee details that needs to be deleted"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the shipping guarantee identified by given ID."
+      tags: 
+        - ShippingGuaranteeServices             
+    get: 
+      description: "Service for getting shipping guarantee details for a specific ID."
+      operationId: getShippingGuarantee
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Shipping Guarantee details for a specific ID."
+      tags: 
+        - ShippingGuaranteeServices
+  /shippingguarantee/final/{applicationNumber}/{actionFlag}:
+    post:
+      description: "Submit shipping guarantee Details."
+      operationId: submitShippingGuarantee
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+        -
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          name: actionFlag
+          in: path
+          required: true
+          type: string
+                 
+      responses: 
+        201: 
+          description: ""
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Submit Shipping Guarantee Details."
+      tags: 
+        - ShippingGuaranteeServices    
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: ShippingGuaranteeServices

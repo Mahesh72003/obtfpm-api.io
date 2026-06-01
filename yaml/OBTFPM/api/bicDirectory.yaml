@@ -1,0 +1,133 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  BICDirectoryCollection: 
+    description: "Collection of bicdirectory."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/BICDirectoryDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  BICDirectoryDTO: 
+    properties: 
+      adbMember: 
+        description: "Select a value to indicate membership of the specified BIC code in Asian Development Bank. Options are Y - Yes, N - No, X - Not Applicable"
+        pattern: "[Y,N,X]"
+        type: string
+      bankAddress1: 
+        description: "Bank Address Line 1"
+        maxLength: 35
+        minLength: 0
+        type: string
+      bankAddress2: 
+        description: "Bank Address Line 2"
+        maxLength: 35
+        minLength: 0
+        type: string
+      bankAddress3: 
+        description: "Bank Address Line 3"
+        maxLength: 90
+        minLength: 0
+        type: string
+      bankName: 
+        description: "Name of the Bank"
+        maxLength: 35
+        minLength: 1
+        pattern: "[a-zA-Z0-9\\s]+"
+        type: string
+      beIndicator: 
+        description: "Identifies whether the BEI status for the chosen sub-type code is Yes or No"
+        pattern: "[Y,N]"
+        type: string
+      bicCode: 
+        description: "BIC Code or Bank Code"
+        pattern: "[A-Za-z0-9_*-]+"
+        type: string
+      blacklisted: 
+        description: "Indicates that the BIC entity is also black listed"
+        pattern: "[Y,N]"
+        type: string
+      cugMember: 
+        description: "Indicates that the BIC entity is a Closed User Group member"
+        pattern: "[Y,N]"
+        type: string
+      customerNo: 
+        description: "If the bank is a customer of your bank, you can select the Customer No assigned to the bank"
+        type: string
+      genMt101: 
+        description: "Indicates whether an MT101 can be sent/received from this BIC. Select this option to generate MT101 message"
+        pattern: "[Y,N]"
+        type: string
+      genMt102p: 
+        description: "Check this box to process MT102+ messages. Selecting this check box also required the ?Multi Customer Credit Transfer? checkbox to be selected"
+        pattern: "[Y,N]"
+        type: string
+      genMt103: 
+        description: ""
+        pattern: "[Y,N]"
+        type: string
+      genMt103p: 
+        description: ""
+        pattern: "[Y,N]"
+        type: string
+      maxSize: 
+        description: "Indicate the maximum size in bytes, agreed upon between the two parties for transmitting a MT102 message. A null value in this field signifies that there is no limit set on the size of the message"
+        pattern: "([0-9]+)?"
+        type: number
+      multiCustTransfer: 
+        description: "Indicate whether or not a Multi Credit Transfer Feature [MT102 support] exists between your bank and the BIC entity"
+        pattern: "[Y,N]"
+        type: string
+      relationship: 
+        description: "the kind of relationship that exists between your bank and the BIC entity. Options are N - No, K - Keys, M - Mail"
+        pattern: "[N,K,M]"
+        type: string
+      remitMember: 
+        description: "Indicates that the customer is registered with MT 103 Extended Remittance Information Multi User Group"
+        pattern: "[Y,N]"
+        type: string
+      skArrangement: 
+        description: "Indicate whether a SK arrangement exists between your bank and the BIC entity"
+        pattern: "[Y,N]"
+        type: string
+      subTypeCode: 
+        description: "Select the appropriate sub-type code to be mapped to the BIC"
+        type: string
+      swiftKey: 
+        description: "If a SWIFT connectivity exists between your bank and the bank for which BIC details are maintained, relationship should be selected as Keys and SWIFT Key should be specified"
+        maxLength: 50
+        minLength: 0
+        type: string
+      telexKey: 
+        description: "If a Telex connectivity exists between your bank and the bank for which BIC details are maintained, relationship should be selected as Keys and Telex Key should be specified"
+        maxLength: 50
+        minLength: 0
+        type: string
+      transactionPerMsg: 
+        description: "Indicate the no of transactions to be included in an MT101 message. If you do not specify a value it will be defaulted to 10"
+        pattern: "([0-9]+)?"
+        type: number
+      uploadFlag: 
+        description: ""
+        type: string
+      uploadUpdate: 
+        description: "Indicates whether update is required during upload"
+        pattern: "[Y,N]"
+        type: string
+    required: 
+      - bicCode
+      - bankName
+    type: object
+  GenericDto:
+    type: "object"                 
+  PagingDto:
+    type: "object"     

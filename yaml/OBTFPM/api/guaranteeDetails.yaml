@@ -1,0 +1,404 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  GuaranteeDto:
+    description: "Guarantee model"
+    type: "object"
+    
+    properties:
+      id:
+        description: "Id of the guarantee"
+        type: "string"
+      applicationNumber:
+        description: "Application Number of the guarantee"
+        type: "string" 
+      additionalAmounts:
+        type: "string"  
+      amount:
+        type: "number"
+      amountBlockExceptionRemarks: 
+        type: string
+      appSubmittedVia:
+        type: "string"
+      applicableRule:
+        type: "string"
+      applicableRuleNarrative:
+        type: "string"  
+      applicationCategoryCode:
+        type: "string"
+      applicationDate:
+        type: "string"
+      applicationProcess:
+        type: "string"
+      autoExtnFinalExpiryDate:
+        type: "string"  
+      autoExtnPeriod:
+        type: "string"   
+      availableWith:
+        type: "string"  
+      bankGuaranteeNumber:
+        type: "string"
+      benConsentAcceptance:
+        type: "string"
+      benConsentReq:
+        type: "string"
+      branchCode:
+        type: "string"
+      branchName:
+        type: "string"
+      claimDate:
+        type: "string"
+      claimExpiryDate:
+        type: "string"
+      claimMode:
+        type: "string"
+      confirmationInstructions:
+        type: "string"
+      channel:
+        type: "string"
+      charges:
+        type: "string"  
+      contractRefNo:
+        type: "string"
+      counterGteeClaimExpDate:
+        type: "string"
+      counterGteeExpDate:
+        type: "string"
+      counterGteeRuleNarrative:
+        type: "string"
+      counterNotificationDate:
+        type: "string"
+      counterRenewalPeriod:
+        type: "number"
+      counterRenewalUnits:
+        type: "string"
+      currencyCode:
+        type: "string"
+      counterpartyReferenceNumber:
+        type: "string"
+      counterpartyId:
+        type: "string"
+      counterpartyName:
+        type: "string"
+      counterpartyType:
+        type: "string"
+      dcn:
+        type: "string"
+      demandIndicator:
+        type: "string"
+      deliveryOfOriginalUndertaking:
+        type: "string"  
+      deliveryOfOriginalUndertakingNarrative:
+        type: "string"   
+      deliveryToCollectionBy:
+        type: "string"
+      deliveryToCollectionByNarrative:
+        type: "string"    
+      effectiveDate:
+          type: "string"
+      egExpiryDate:
+          type: "string"
+      egExpiryEvent:
+          type: "string"
+      egExtensionPeriod:
+          type: "string"
+      egNotificationDate:
+          type: "string"
+      evergreenGuarantee:
+          type: "string"
+      expiryCondition:
+          type: "string"
+      expiryDate:
+          type: "string"
+      expiryEvent:
+          type: "string"
+      expiryType:
+          type: "string"
+      extSrcRefNo:
+          type: "string"
+      externalSource:
+          type: "string"
+      extensionDetails:
+          type: "string"    
+      formOfUndertaking:
+          type: "string"
+      fileIdentification:
+          type: "string"
+      fileIdentificationNarrative:
+          type: "string"    
+      guaranteeType:
+          type: "string"
+      guaranteeLanguage:
+          type: "string"    
+      instructionsToOtherBank:
+          type: "string"
+      issueDate:
+          type: "string"
+      languageCode:
+          type: "string"
+      liabilityChangeDetails:
+        $ref: "./liabilityScheduleDetails.yaml#/definitions/LiabilityChangeDetailsModel"
+      legalVerificationReq:
+          type: "string"
+      localGuaranteeIssuingBank:
+          type: "string" 
+      localGuaranteeType:
+          type: "string" 
+      localGuaranteeTypeNarrative:
+          type: "string" 
+      localGuaranteeExpiryDate:
+          type: "string" 
+      localGuaranteeFinalExpiryDate:
+          type: "string"                    
+      makerId:
+          type: "string"
+      media:
+          type: "string"
+      nonExtnNotice:
+          type: "string"    
+      nonExtnDetails:
+          type: "string"     
+      outstandingAmount:
+          type: "number"
+      obligor:
+          type: "string"
+      obligorCollateralPercentage:
+          type: "string"        
+      postDate:
+          type: "string"
+      priority:
+          type: "string"
+      processCode:
+          type: "string"
+      productCode:
+          type: "string"
+      productDescription:
+          type: "string"
+      productType:
+          type: "string"
+      purposeOfMessage:
+          type: "string"
+      recordStat:
+          type: "string"
+      remarks: 
+        type: "string"
+      requestedConfirmationParty: 
+        type: "string"  
+      requestedIssueDate: 
+        type: "string"   
+      sendForLegal:
+          type: "string"
+      stageCode:
+          type: "string"
+      stdWordingReq:  
+          type: "string"
+      stdWordingLanguage:
+          type: "string"  
+      swiftMessageType:
+          type: "string"
+      taskId:
+          type: "string"
+      templateName:
+          type: "string"
+      textFormat:
+          type: "string"
+      transferableIndicator:
+          type: "string"
+      termsAndConditions:
+          type: "string"
+      reqLocalTermsAndConditions:
+          type: "string"
+      transferCondition:
+          type: "string"    
+      txnSourceBranchCode:
+          type: "string"
+      typeOfUndertaking:
+          type: "string"
+      typeOfUndertakingNarrative:
+          type: "string"
+      userRefNo:
+          type: "string"
+      undertakingAmount:
+          type: "string"    
+      validity:
+          type: "string"
+      counterGuaranteeIssuingBank:
+          type: "string"
+      counterGuaranteeIssueDate:
+        type: "string"
+      counterGuaranteeReferance:
+          type: "string"
+      counterSenderToReceiverInfo:
+          type: "string"
+      copyExistingUndertaking:
+          type: "string"    
+      receivedFromApplicantBank:
+          type: "string"
+      createdBy:
+          type: "string"
+      createdTs:
+        type: "string"
+      updatedBy:
+        type: "string"
+      updatedTs:
+        type: "string"
+      versionNo:
+        type: "integer"
+      amendmentNumber:
+        type: "integer"
+      limitTrackingRequired:
+        type: "string"
+      amendmentDate:
+        type: "string"  
+      cancelFlag:
+        type: "string"     
+      ackAccountIdentification:
+        type: "string"
+      ackDateOfMessage:
+        type: "string"
+      ackChargesAmount:
+        type: "number"
+      ackBankAccount:
+        type: "string"  
+      ackChargesDetails:
+        type: "string" 
+      localGteExpiryType:
+        type: "string"
+      localGteExpiryEvent:
+        type: "string"
+      localGtedelivery:
+        type: "string"  
+      localGtedeliveryNarrative:
+        type: "string"     
+      localGteDeliveryTo:
+        type: "string"
+      localGteDeliveryToNarrative:
+        type: "string"
+      ackChargesCurrencyCode:
+        type: "string"
+      otherAmendment:
+        type: "string"  
+      localGteOtherAmendment:
+        type: "string"
+      localGteApplicableRule:
+        type: "string" 
+      localGteAutoExtnPeriod:
+        type: "string" 
+      localGteExtnDetails:
+        type: "string" 
+      localGteNonExtnNotice:
+        type: "string" 
+      localGteNonExtnDetails:
+        type: "string" 
+      adviseThroughBankRef:
+        type: "string" 
+      advisingBankRef:
+        type: "string" 
+      counterGteIsbRef:
+        type: "string" 
+      localGteIsbRef:
+        type: "string"
+      issuingBankRefNumber:
+        type: "string"                                                                            
+      closureDate:
+        type: "string"
+      closureDays:
+        type: "number"  
+      autoClosure:
+        type: "string"  
+      localCurrencyCode:
+        type: "string"
+      localCurrencyAmount:
+        type: "number"
+      swiftBenId:
+        type: "string"
+      swiftBenName: 
+        type: "string"
+      operationCode: 
+        type: "string"
+      revenueSharingPct:
+        type: "number"
+      guaranteeIndexData:
+        type: object
+        $ref: "./guaranteeIndexData.yaml#/definitions/GuaranteeIndexDataModel"
+      collateralCurrency:
+        type: "string"
+      collateralAmount:
+         type: "number"
+      cashCollateralPercentage:
+         type: "number"
+      cashCollateralExchangeRate:
+         type: "number"
+         format: "double"
+      collateralAmountEquivalent:
+         type: "number"
+      cashCollateralExchgRateOrg:
+         type: "number"
+         format: "double"
+      originalLCAmount:
+        type: "number"
+        format: "double"
+      amendedLCAmount:
+        type: "number"
+        format: "double"
+      amntAmendIndicator:
+        type: "string"
+  GuaranteeCollection:
+    description: "Collection of Guarantee."
+    type: "object"
+    properties:
+      GuaranteeList:
+        type: "array"
+        items:
+          $ref: "#/definitions/GuaranteeDto"
+  GuaranteeContractQueryResponseDTO:
+    type: object
+    properties:
+      senderrefnumYN:
+        type: string
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"        
+  SwiftSwitchResponseDTO:
+    description: "Response of SWIFT."
+    type: object
+    properties:
+      swiftSwitchValue:
+        type: "string"
+  SwiftSwitchDTO:
+    description: "SWIFT dto."
+    properties: 
+      swiftSwitchValue: 
+        type: string
+    required: 
+      - swiftSwitchValue
+    type: object 
+  GuaranteeDetailsModelDTO:
+    type: "array"
+    items:
+      $ref: "#/definitions/GuaranteeDto"  
+  GuaranteeDetailsAppNumCollection:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/GuaranteeDto"
+      paging:
+        $ref: "#/definitions/PagingDto"  
+    
+  PagingDto:
+    type: object         

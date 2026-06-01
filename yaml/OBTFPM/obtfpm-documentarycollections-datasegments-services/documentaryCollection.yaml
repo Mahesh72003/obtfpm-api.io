@@ -1,0 +1,626 @@
+
+basePath: /tradeFinance/documentarycollection-services
+definitions: 
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Documentary Collection Microservice"
+  version: "1.0.0"
+paths: 
+  /documentarycollections: 
+    get: 
+      description: "Service for getting Documentary Collection details for an application number"
+      operationId: getDocumentaryCollectionByApplicationNumber
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Documentary Collection details for an application number"
+      tags: 
+        - DocumentaryCollectionService
+  /documentarycollections/: 
+    get: 
+      description: "Service for getting All Documentary Collection applications."
+      operationId: getAllDocumentaryCollectionApplicationDetails
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: false
+          type: string
+        - 
+          in: query
+          name: counterpartyName
+          required: false
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionList"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting list of all the documentary Collection applications"
+      tags: 
+        - DocumentaryCollectionService
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving Documentary Collection details."
+      operationId: createDocumentaryCollectionDetails
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving Documentary Collection details."
+      tags: 
+        - DocumentaryCollectionService
+  /documentarycollections/getAllDCAppNumDetails:
+    get:
+      tags:
+      - "DocumentaryCollectionService"
+      summary: "Service for getting documentary collection details"
+      description: "Service for getting documentary collection details"
+      operationId: "getAllDCAppNumDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "applicationNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyName"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "counterpartyId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "branchCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      - name: "offset"
+        in: "query"
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: "limit"
+        in: "query"
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer        
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionAppNumCollection"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"      
+  ? "/documentarycollections/final/{applicationNumber}/{actionFlag}"
+  : 
+    post: 
+      description: "Submit Documentary Collection Details."
+      operationId: submitDocumentaryCollectionDetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: path
+          name: applicationNumber
+          required: true
+          type: string
+        - 
+          in: path
+          name: actionFlag
+          required: true
+          type: string
+      responses: 
+        201: 
+          description: ""
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Submit Documentary Collection Details."
+      tags: 
+        - DocumentaryCollectionService
+  ? "/documentarycollections/{id}"
+  : 
+    delete: 
+      description: "Deletes the Documentary Collection details identified by given ID."
+      operationId: deleteDocumentaryCollectionDetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Id of the Letter of Credit details that needs to be fetched"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the Documentary Collection details identified by given ID."
+      tags: 
+        - DocumentaryCollectionService
+    get: 
+      description: "Service for getting Documentary Collection details for a specific ID."
+      operationId: getDocumentaryCollection
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          in: query
+          name: recordStat
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Documentary Collection details for a specific ID."
+      tags: 
+        - DocumentaryCollectionService
+    patch: 
+      description: "Service for updating mutliple sub resources of Documentary Collection Details  ."
+      operationId: updateDocumentaryCollectionDetailFields
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Documentary Collection Details  ."
+      tags: 
+        - DocumentaryCollectionService
+    put: 
+      description: "Service for updating mutliple sub resources of Documentary Collection details."
+      operationId: modifyDocumentaryCollectionDetails
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Documentary Collection details."
+      tags: 
+        - DocumentaryCollectionService
+  /documentarycollections/delete/{applicationNumber}/:
+    delete:
+      tags:
+        - "DocumentaryCollectionService"
+      summary: "Delete DocumentaryCollectionDetailsByAppNo after Handoff in Work table."
+      description: "Delete DocumentaryCollectionDetailsByAppNo after Handoff in Work table"
+      operationId: "deleteDocumentaryCollectionDetailsByAppNo"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "applicationNumber"
+          in: "path"
+          type: "string"
+          required: true
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error" 
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: DocumentrayCollectionService

@@ -1,0 +1,83 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CommentCollection: 
+    description: "Collection of Comments."
+    properties: 
+      commentList: 
+        items: 
+          $ref: "#/definitions/CommentModel"
+        type: array
+    type: object
+  CommentModel: 
+    description: "Comment model"
+    properties: 
+      applicationNO: 
+        description: "Application Number of the Comment"
+        type: string
+      createdDate: 
+        description: "Date of Creation"
+        format: date-time
+        type: string
+      email: 
+        description: "Email of the Comment"
+        type: string
+      entityRefNo: 
+        description: "Entity Ref No of the Comment"
+        type: string
+      entityRefType: 
+        description: "Entity Ref Type of the Comment"
+        type: string
+      id: 
+        description: "Id of the Comment"
+        type: string
+      initiatorEmail: 
+        description: "Email Initiator of the Comment"
+        type: string
+      initiatorName: 
+        description: "Initiator Name of the Comment"
+        type: string
+      isInternalToBank: 
+        description: "Is Internal To Bank of the Comment"
+        type: boolean
+      parentId: 
+        description: "Parent Id of the Comment"
+        type: string
+      recordStat: 
+        description: "Record Status of the Comment"
+        type: string
+      sourceType: 
+        description: "Source Type of the Comment"
+        type: string
+      stage: 
+        description: "Satge of the Comment"
+        type: string
+      subject: 
+        description: "Subject of the Comment"
+        type: string
+      textObject: 
+        description: "Body of the Comment"
+        type: string
+      filter1:
+        type: string
+      filter2:
+        type: string
+      filter3:
+        type: string
+      filter4:
+        type: string
+      filter5:
+        type: string
+      versionNo: 
+        description: "Version Number of the Comment"
+        format: int64
+        type: integer
+      eventCode:
+        type: string
+    type: object

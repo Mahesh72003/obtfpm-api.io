@@ -1,0 +1,329 @@
+
+basePath: /tradeFinance
+definitions:
+  InlineResponse: 
+    type: object
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Clarification / Conversation Audit Details Microservice"
+  version: "1.0.0"
+paths: 
+  /externalcommunication: 
+    get: 
+      description: "Service for getting Clarification details for an application number or customer id"
+      operationId: getClarificationBySearchParam
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: false
+          type: string
+        - 
+          in: query
+          name: customerId
+          required: false
+          type: string
+        - 
+          in: query
+          name: clarificationId
+          required: false
+          type: string
+          
+        - 
+          in: query
+          name: communicationId
+          required: false
+          type: string
+          
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        
+        - 
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ConversationAuditDetailsList"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting Clarification details for an application number"
+      tags: 
+        - externalCommunicationdetails
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving BiDirectional details."
+      operationId: createexternalCommunicationdetails
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ConversationAuditDetails"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving BiDirectional details."
+      tags: 
+        - externalCommunicationdetails
+  /externalcommunication/{id}:
+    delete: 
+      description: "Deletes the BiDirectional details identified by given ID."
+      operationId: deletebidirectionaldetails
+      parameters: 
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Id of the Letter of Credit details that needs to be fetched"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "Successful operation."
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the BiDirectional details identified by given ID."
+      tags: 
+        - externalCommunicationdetails
+    
+    patch: 
+      description: "Service for updating mutliple sub resources of Clarification Details  ."
+      operationId: updateexternalCommunicationdetails
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ConversationAuditDetails"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Clarification Details  ."
+      tags: 
+        - externalCommunicationdetails
+    put: 
+      description: "Service for updating mutliple sub resources of Clarification details."
+      operationId: modifyexternalCommunicationdetails
+      parameters: 
+        - 
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ConversationAuditDetails"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of Clarification details."
+      tags: 
+        - externalCommunicationdetails
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: externalCommunicationdetails

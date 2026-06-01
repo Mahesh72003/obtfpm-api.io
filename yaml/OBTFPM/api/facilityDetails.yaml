@@ -1,0 +1,75 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  FacilityDetailModel:
+    type: "object"
+    properties:
+      partyId:
+        type: "string"
+      lineCode:
+        type: "string"
+      lineSerial:
+        type: integer
+      facilityId:
+        type: integer
+      liabId:
+        type: integer
+      liabilityNumber:
+        type: "string"
+      limitsDescription:
+        type: "string"
+      limitCurrency:
+        type: "string"
+      linkageType:
+        type: "string"
+      contributionPercentage:
+        type: "number"
+      contributionCurrencyCode:
+        type: "string"
+      contributionAmount:
+        type: "number"
+      earmarkingResponse:
+        type: "string"
+      responseMessage:
+        type: "string"
+      recordStat:
+        type: "string"
+      id:
+        type: "string"
+      domainId: 
+        type: string        
+      domainType:
+        type: "string"
+      versionNum:
+        type: integer
+      earmarkingreference:
+        type: "string"
+      limitAvailableAmount:
+        type: "number"
+      oldContributionCurrencyCode:
+        type: "string"
+      oldContributionAmount:
+        type: "number"
+      earmarkingAmount:
+        type: "number"
+      expiryDate:
+        type: "string"
+    xml:
+      name: "FacilityDetailModel"
+  FacilityDetailDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      facilities:
+        type: array
+        items:
+          $ref: "#/definitions/FacilityDetailModel"
+    xml:
+      name: "FacilityDetailDTO"

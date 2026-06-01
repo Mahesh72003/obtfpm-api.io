@@ -1,0 +1,657 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmProductProcessDTO:
+   type: object
+   allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+   properties:
+     processCode:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+   required:
+    - processCode
+  ModListKeyDto:
+   type: object
+   properties:
+    modNos:
+     type: array
+     items:
+      type: integer
+    remarks:
+     type: string
+  KeyDto:
+   type: object
+   properties:
+    modNo:
+     type: integer
+    remarks:
+     type: string
+  ResponseDto:
+   type: object
+   properties:
+    id:
+     type: string
+    status:
+     type: string
+    codes:
+     type: array
+     items:
+      $ref: "#/definitions/ResponseCode"
+    requestId:
+     type: string
+  ResponseCode:
+   type: object
+   properties:
+    Code:
+     type: string
+    Desc:
+     type: string
+    Type:
+     type: string
+    Language:
+     type: string
+    args:
+     type: array
+     items:
+      type: object
+    arg:
+     type: string
+ 
+  BindingResult:
+   type: object
+  GenericDto:
+   allOf:
+    - type: object
+      discriminator: resource_type
+ 
+  TfpmTmProductProcessCollection: 
+   description: "Collection of productprocess."
+   type: "object"
+   properties:
+    data:
+     type: "array"
+     items: 
+      $ref: "#/definitions/TfpmTmProductProcessDTO"
+    paging:
+     $ref: "#/definitions/PagingDto"
+ 
+  PagingDto:
+   type: object
+   properties:
+    totalResults:
+     type: integer
+ 
+  ResponseDtoWrapper:
+   type: object
+   properties:
+    messages:
+     $ref: "#/definitions/ResponseDto"
+    data:
+     $ref: "#/definitions/ResponseResourceSupport"
+ 
+  ResponseResourceSupport:
+   type: object
+ 
+  TfpmTmProductProcessWrapperDTO:
+   type: object
+   properties:
+    data:
+     $ref: "#/definitions/TfpmTmProductProcessDTO"
+  ProductDetails: 
+    properties: 
+      productCode: 
+        description: productCode
+        type: string
+      productDesc: 
+        description: productDesc
+        type: string
+      productType: 
+        description: productType
+        type: string
+    type: object
+    
+  ProductCodeDetails: 
+    properties: 
+      productCodes: 
+        items: 
+          $ref: "#/definitions/ProductCode"
+        type: array
+    type: object
+    
+  ProductCode: 
+    properties: 
+      label: 
+        description: label
+        type: string
+      value: 
+        description: value
+        type: string
+    type: object
+    
+  OperationCodeDetails: 
+    properties: 
+      operationCodes: 
+        items: 
+          $ref: "#/definitions/OperationCode"
+        type: array
+    type: object
+    
+  OperationCode: 
+    properties: 
+      label: 
+        description: label
+        type: string
+      value: 
+        description: value
+        type: string
+    type: object
+    
+  
+  CmcTmBcProdDefinitionDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object 
+    properties: 
+      accrualFrequency: 
+        description: ""
+        type: string
+      accrualStartDay: 
+        description: ""
+        type: number
+      accrualStartMonth: 
+        description: ""
+        type: string
+      acpIccfColType: 
+        description: ""
+        type: string
+      acpIntComp: 
+        description: ""
+        type: string
+      acpToAdvFlag: 
+        description: ""
+        type: string
+      acpToDisFlag: 
+        description: ""
+        type: string
+      acpToForfaitFlag: 
+        description: ""
+        type: string
+      advanceByLoan: 
+        description: ""
+        type: string
+      allowBrokerage: 
+        description: ""
+        type: string
+      allowPrepay: 
+        description: ""
+        type: string
+      allowRollover: 
+        description: ""
+        type: string
+      autoAcpToAdvFlag: 
+        description: ""
+        type: string
+      autoLiqFlag: 
+        description: ""
+        type: string
+      autoLiqdRetryCount: 
+        description: ""
+        type: number
+      baSecurityFlag: 
+        description: ""
+        type: string
+      billNoticeDays: 
+        description: ""
+        type: number
+      billNoticeFlag: 
+        description: ""
+        type: string
+      billNoticeRequiredFlag: 
+        description: ""
+        type: string
+      billUnderTransferredLc: 
+        description: ""
+        type: string
+      bridgeGl: 
+        description: ""
+        type: string
+      buyersCredit: 
+        description: ""
+        type: string
+      chgClmSwift: 
+        description: ""
+        type: string
+      collToDisFlag: 
+        description: ""
+        type: string
+      collToPurFlag: 
+        description: ""
+        type: string
+      collToTrf: 
+        description: ""
+        type: string
+      collToCacFlag:
+        description: ""
+        type: string
+      collToFopFlag:
+        description: ""
+        type: string
+      accToFopFlag:
+        description: ""
+        type: string
+      crystallizationType: 
+        description: ""
+        type: string
+      defaultAsset: 
+        description: ""
+        type: string
+      disToCollFlag: 
+        description: ""
+        type: string
+      disToForfaitFlag: 
+        description: ""
+        type: string
+      discountingMethod: 
+        description: ""
+        type: string
+      docFlag: 
+        description: ""
+        type: string
+      forfaitingIntComp: 
+        description: ""
+        type: string
+      freeCollectionFlag: 
+        description: ""
+        type: string
+      goodsArrFlag: 
+        description: ""
+        type: string
+      goodsArrPdoDays: 
+        description: ""
+        type: number
+      graceDays: 
+        description: ""
+        type: number
+      iccfCollectionType: 
+        description: ""
+        type: string
+      id: 
+        description: ""
+        type: string
+      incoTerm: 
+        description: ""
+        type: string
+      lcFlag: 
+        description: ""
+        type: string
+      limitsTenorCalcType: 
+        description: ""
+        type: string
+      linkedToLoan: 
+        description: ""
+        type: string
+      liqdUsingCollat: 
+        description: ""
+        type: string
+      loanModuleCode: 
+        description: ""
+        type: string
+      loanProduct: 
+        description: ""
+        type: string
+      maxTenor: 
+        description: ""
+        type: number
+      minTenor: 
+        description: ""
+        type: number
+      operation: 
+        description: ""
+        type: string
+      prodCode: 
+        description: ""
+        type: string
+      productMasterId: 
+        description: ""
+        type: string
+      productType: 
+        description: ""
+        type: string
+      purToCollFlag: 
+        description: ""
+        type: string
+      rateCode: 
+        description: ""
+        type: string
+      rateType: 
+        description: ""
+        type: string
+      reimburseClaim: 
+        description: ""
+        type: string
+      rekeyAmountFlag: 
+        description: ""
+        type: string
+      rekeyCcyFlag: 
+        description: ""
+        type: string
+      rekeyCustomerFlag: 
+        description: ""
+        type: string
+      rekeyMaturityDate: 
+        description: ""
+        type: string
+      rekeyRequiredFlag: 
+        description: ""
+        type: string
+      rekeyTotalPaid: 
+        description: ""
+        type: string
+      rekeyValueDate: 
+        description: ""
+        type: string
+      snckRequired: 
+        description: ""
+        type: string
+      standardTenor: 
+        description: ""
+        type: number
+      statusCheckReqdFlag: 
+        description: ""
+        type: string
+      statusControlCode: 
+        description: ""
+        type: string
+      tenorCode: 
+        description: ""
+        type: string
+      tfrCollateralFromLc: 
+        description: ""
+        type: string
+      trackAccrdCompFlag: 
+        description: ""
+        type: string
+      trackDiscBillFlag: 
+        description: ""
+        type: string
+      trackIssuingBankFlag: 
+        description: ""
+        type: string
+      transitDays: 
+        description: ""
+        type: number
+      verifyFunds: 
+        description: ""
+        type: string
+      xrateOverrideLimit: 
+        description: ""
+        type: number
+      xrateStopLimit: 
+        description: ""
+        type: number
+      xrateType: 
+        description: ""
+        type: string   
+  
+  CmcTmLcProdDefinitionDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object 
+    properties: 
+      accrualDay: 
+        description: ""
+        type: number
+      accrualFrequency: 
+        description: ""
+        type: string
+      accrualMonth: 
+        description: ""
+        type: number
+      advanceByLoan: 
+        description: ""
+        type: string
+      adviceOfGuarantee: 
+        description: ""
+        type: string
+      adviceOfStandbylc: 
+        description: ""
+        type: string
+      allowPrepay: 
+        description: ""
+        type: string
+      applicableRule: 
+        description: ""
+        type: string
+      bridgeGl: 
+        description: ""
+        type: string
+      calculatedDays: 
+        description: ""
+        type: string
+      cashCollateral: 
+        description: ""
+        type: number
+      chgClmSwift: 
+        description: ""
+        type: string
+      claimDays: 
+        description: ""
+        type: number
+      closureDays: 
+        description: ""
+        type: number
+      closureNoticeDays: 
+        description: ""
+        type: number
+      closureNoticeFlag: 
+        description: ""
+        type: string
+      closureNoticeRequiredFlag: 
+        description: ""
+        type: string
+      collateralBridgeGl: 
+        description: ""
+        type: string
+      collateralTransferBridge: 
+        description: ""
+        type: string
+      commProcFlag: 
+        description: ""
+        type: string
+      commissionCalculationMethod: 
+        description: ""
+        type: string
+      commissionCollectionMethod: 
+        description: ""
+        type: string
+      confirmationRequired: 
+        description: ""
+        type: string
+      draftMaxTenor: 
+        description: ""
+        type: number
+      draftMinTenor: 
+        description: ""
+        type: number
+      exchangeRateType: 
+        description: ""
+        type: string
+      expiryNoticeDays: 
+        description: ""
+        type: number
+      expiryNoticeFlag: 
+        description: ""
+        type: string
+      expiryNoticeRequiredFlag: 
+        description: ""
+        type: string
+      id: 
+        description: ""
+        type: string
+      includeToDate: 
+        description: ""
+        type: string
+      incoTerm: 
+        description: ""
+        type: string
+      irrevocable: 
+        description: ""
+        type: string
+      lifoFifoComm: 
+        description: ""
+        type: string
+      limitsTenorCalcType: 
+        description: ""
+        type: string
+      loanModuleCode: 
+        description: ""
+        type: string
+      loanProduct: 
+        description: ""
+        type: string
+      maximumTenor: 
+        description: ""
+        type: number
+      minimumTenor: 
+        description: ""
+        type: number
+      numberOfDays: 
+        description: ""
+        type: number
+      partialConfirmationAllow: 
+        description: ""
+        type: string
+      productCode: 
+        description: ""
+        type: string
+      productMasterId: 
+        description: ""
+        type: string
+      productType: 
+        description: ""
+        type: string      
+      reimbursement: 
+        description: ""
+        type: string
+      rekeyAmount: 
+        description: ""
+        type: string
+      rekeyCurrency: 
+        description: ""
+        type: string
+      rekeyCustomer: 
+        description: ""
+        type: string
+      rekeyMaturityDate: 
+        description: ""
+        type: string
+      rekeyRequired: 
+        description: ""
+        type: string
+      rekeyTotalPaid: 
+        description: ""
+        type: string
+      rekeyValueDate: 
+        description: ""
+        type: string
+      retrospectiveFlag: 
+        description: ""
+        type: string
+      revolving: 
+        description: ""
+        type: string
+      ruleNarrative: 
+        description: ""
+        type: string
+      snckRequired: 
+        description: ""
+        type: string
+      standardTenor: 
+        description: ""
+        type: number
+      statusControlFlag: 
+        description: ""
+        type: string
+      tenorCode: 
+        description: ""
+        type: string
+      toleranceNegative: 
+        description: ""
+        type: number
+      tolerancePositive: 
+        description: ""
+        type: number
+      urrPreference: 
+        description: ""
+        type: string
+      TfpmTmLcProdTracersDTO:
+        type: array
+        items:
+         $ref: '#/definitions/TfpmTmLcProdTracersDTO'   
+    
+  TfpmTmLcProdTracersDTO:
+   type: object
+   allOf:
+   - $ref: '#/definitions/GenericDto'
+   - type: object
+   properties:
+     frequency:
+      type: number
+      description: ""
+     id:
+      type: string
+      description: ""
+     lcProdDefinitionId:
+      type: string
+      description: ""
+     noOfTracersToSend:
+      type: number
+      description: ""
+     productCode:
+      type: string
+      description: ""
+     recordStatus:
+      type: string
+      description: ""
+     required:
+      type: string
+      description: ""
+     startDays:
+      type: number
+      description: ""
+     tracerCode:
+      type: string
+      description: ""
+  TfpmTmLcProdTracersResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfpmTmListLcProdTracersDTO"
+  TfpmTmListLcProdTracersDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      productCode:
+        type: string
+        description: ""
+      data:
+        type: array
+        items:
+          $ref: '#/definitions/TfpmTmLcProdTracersDTO'  

@@ -1,0 +1,358 @@
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the discrepencies of a given Trade Finance Transaction. 
+
+This Microservice contains API's to, 
+
+1) Record the discrepencies of a given Trade Finance Transaction. 
+2) Update the discrepencies of a given Trade Finance Transaction. "
+  version: "1.0.0"
+  title: "Discrepancies Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/discrepencies/v1"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "Discrepencies"
+schemes:
+- "https"
+paths:
+  /discrepencies:
+    post:
+      tags:
+      - "Discrepencies"
+      summary: "Add Discrepancies for a transaction."
+      description: ""
+      operationId: "addDiscrepencies"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/DiscrepenciesDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created discrepancy mapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "Discrepencies"
+      summary: "Modify discrepencies for a transaction."
+      description: ""
+      operationId: "modifyDiscrepencies"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "discrepencies that need to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/DiscrepenciesDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "Discrepencies"
+      summary: "Update discrepencies for this transaction."
+      description: ""
+      operationId: "updateDiscrepencies"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Discrepencies that need to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/DiscrepenciesDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "Discrepencies"
+      summary: "Delete discrepencies for a transaction."
+      description: ""
+      operationId: "deleteDiscrepencies"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Discrepencies that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/DiscrepenciesDTO"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"          
+  /discrepencies/{domainId}: 
+    get:
+      tags:
+      - "Discrepencies"
+      summary: "Retrieve Discrepencies for a given transaction"
+      description: ""
+      operationId: "getDiscrepenciesByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"       
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/DiscrepenciesDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /discrepencies/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+        - "Discrepencies"
+      summary: "Submit Discrepencies."
+      description: "Submit Discrepencies."
+      operationId: "submitDiscrepencies"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the partyDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the partyDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the partyDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the partyDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the partyDetails have to be submitted"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "discrepancies"
+        description: "Discrepancy Details that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/DiscrepenciesDTO"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  DiscrepenciesModel:
+    $ref: "../api/discrepancyDetails.yaml#/definitions/DiscrepenciesModel" 
+  DiscrepenciesDTO:
+    $ref: "../api/discrepancyDetails.yaml#/definitions/DiscrepenciesDTO"     
+ 

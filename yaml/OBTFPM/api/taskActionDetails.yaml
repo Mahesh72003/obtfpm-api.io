@@ -1,0 +1,82 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TaskAcquireRequest: 
+    properties: 
+      applicationNumber: 
+        type: string
+    required: 
+      - applicationNumber
+    type: object
+  TaskActionRequest:
+    properties:
+      action: 
+        type: string
+      toUser:
+        type: string
+      description: 
+        type: string
+      taskList: 
+        type: array
+        items:
+          type: string
+    type: object
+  TaskActionResponse: 
+    properties:
+      action: 
+        type: string  
+      taskList: 
+            items: 
+              $ref: "#/definitions/TaskResponse"
+            type: array
+    type: object      
+  TaskActionResponseDTO: 
+    properties: 
+      taskActionResponse: 
+        items: 
+          $ref: "#/definitions/TaskActionResponse"
+        type: array
+    type: object
+    xml: 
+      name: TaskActionResponseDTO
+  UpdateTaskResponse: 
+    properties: 
+      description: 
+        type: string
+      status: 
+        type: string
+    type: object
+  TaskResponse: 
+    properties: 
+      taskId: 
+        type: string
+      status: 
+        type: string
+      description: 
+        type: string  
+    type: object
+  MainDataModel: 
+    description: "Main Data model for intermediate save"
+    properties: 
+      amount: 
+        type: number
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      currency: 
+        type: string
+      customerId: 
+        type: string
+      customerName: 
+        type: string
+      issueDate: 
+        type: string
+      processCode: 
+        type: string     

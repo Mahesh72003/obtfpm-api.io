@@ -1,0 +1,60 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  MultiLevelApprovalDTO:
+    type: object
+    properties:
+      processCode:
+        type: string
+        description: ""
+      branchCode:
+        type: string
+        description: ""
+      currency:
+        type: string
+        description: ""
+      customerId:
+        type: string
+        description: ""
+      amount:
+        type: string
+        description: ""
+      key1:
+        type: string
+        description: ""
+      key2:
+        type: string
+        description: ""
+      key3:
+        type: string
+        description: ""
+      key4:
+        type: string
+        description: ""
+      key5:
+        type: string
+        description: ""
+  
+  MultiLevelResponseDto:
+    type: object
+    properties:
+      LevelCount:
+        type: string
+      status:
+        type: string
+      key1:
+        type: string
+      key2:
+        type: string
+      key3:
+        type: string
+      key4:
+        type: string
+      key5:
+        type: string        

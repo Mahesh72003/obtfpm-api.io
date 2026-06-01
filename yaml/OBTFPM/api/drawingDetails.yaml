@@ -1,0 +1,495 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DrawingModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      processCode:
+        type: "string"
+      limitTrackingRequired:
+        type: "string"
+      rebateAmountEligible:
+        type: "string"
+      rebateAmount:
+        type: "number"
+      applicationCategoryCode:
+        type: "string"
+      processReferenceNumber:
+        type: "string"
+      branchCode:
+        type: "string"
+      branchName:
+        type: "string"
+      submissionMode:
+        type: "string"
+      initiationSource:
+        type: "string"
+      channel:
+        type: "string"
+      priority:
+        type: "string"
+      processType:
+        type: "string"
+      applicationDate:
+        type: "string"
+      lcAdvised:
+        type: "string"
+      boReferenceNumber:
+        type: "string"
+      boVersionNum:
+        type: "integer"
+        format: "int32"
+      userReferenceNumber:
+        type: "string"
+      stageCode:
+        type: "string"
+      productCode:
+        type: "string"
+      productDesc:
+        type: "string"
+      productType:
+        type: "string"
+      dcn:
+        type: "string"
+      drawerBankReference:
+        type: "string"
+      drawingDate:
+        type: "string"
+      currency:
+        type: "string"
+      amount:
+        type: "number"
+      liquidationCCY:
+        type: "string"
+      liquidationAmount:
+        type: "number"
+      presentingBankReference:
+        type: "string"
+      coAcceptanceReqd:
+        type: "string"
+      valueDate:
+        type: "string"
+      maturityDate:
+        type: "string"
+      liquidationDate:
+        type: "string"
+      tenorDays:
+        type: "integer"
+        format: "int32"
+      tenorType:
+        type: "string"
+      tenorBasis:
+        type: "string"
+      interestAmount:
+        type: "number"
+      documentReceived:
+        type: "string"
+      documentSet:
+        type: "string"
+      documentReceivedDate:
+        type: "string"
+      duplicate:
+        type: "string"
+      counterpartyId:
+        type: "string"
+      counterpartyName:
+        type: "string"
+      counterpartyReferenceNumber:
+        type: "string"
+      counterpartyType:
+        type: "string"
+      incoTerms:
+        type: "string"
+      incoTermsDescription:
+        type: "string"
+      remarks:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      recordStat:
+        type: "string"
+      makerId:
+        type: "string"
+      makerDate:
+        type: "string"
+      reimbursementClaimed:
+        type: "string"
+      reimbursementDate:
+        type: "string"
+      reimbursingBankAccBranch:
+        type: "number"
+      reimbursingBankAcc:
+        type: "string"
+      immediateAcceptanceRequired:
+        type: "string"
+      issuingBankReference:
+        type: "string"
+      additionalAmountCcy:
+        type: "string"
+      additionalAmount:
+        type: "number"
+      outstandingCcy:
+        type: "string"
+      outstandingAmount:
+        type: "number"
+      expiryDate:
+        type: "string"
+      originCountry:
+        type: "string"
+      insuranceCompanyName:
+        type: "string"
+      insuranceCompanyAddress:
+        type: "string"  
+      drawingUpdateDate:
+        type: "string" 
+      discountCurrency:
+        type: "string" 
+      discountAmount:
+        type: "number" 
+      operation:
+        type: "string"
+      unlinkedFxAmount:
+        type: "number"
+      furtherIdentification:
+        type: "string"
+      chargeSimulationRequired:
+        type: "string"
+      chargeSimulated:
+        type: "string"
+      messageSimulationRequired:
+        type: "string"
+      messageSimulated:
+        type: "string"
+      collateralCurrency:
+        type: "string"
+      collateralAmount:
+        type: "number"
+      collateralDescription:
+        type: "string"
+      transferCollateralFromLC:
+        type: "string"
+      liquidateUsingCollateral:
+        type: "string"
+      transferCollateralAmount:
+        type: "number"
+      outstandingCollateralAmount:
+        type: "number"
+      extsysSettlementAcc:
+        type: "string"
+      splitSettlementReq:
+        type: "string"
+      shippingGuaranteeReference:
+        type: "string"
+      sgCCY:
+        type: "string"
+      sgAmount:
+        type: number
+      transportDocumentDate:
+        type: "string"
+      transportDocumentRef:
+        type: "string"
+      allowSubstitutionOfDoc:
+        type: "string"
+      transferrable:
+        type: "string"
+      transferredLC:
+        type: "string"
+      transferLCReference:
+        type: "string"
+      noOfChildLC:
+        type: integer
+      billReference:
+        type: "string"
+      noOfBills:
+        type: integer
+      transferredLCAmount:
+        type: "number"
+      nonTransferredLCAmount:
+        type: "number"            
+      shipmentDetails:
+        $ref: "./shipmentDetails.yaml#/definitions/ShipmentDetailsModel"
+      tracerExceptionDetails:
+        items:
+           $ref: "./tracerExceptionDetails.yaml#/definitions/TracerExceptionDetailsModel"
+        type: array
+      additionalDetails:
+        $ref: "./additionalDetails.yaml#/definitions/AdditionalDetailsModel"
+      lcDetails:
+        $ref: "./lcDetails.yaml#/definitions/LCDetailsModel"
+      drawingAdditionalDetails:        
+        $ref: "./drawingAdditionalDetails.yaml#/definitions/DrawingAdditionalDetailsModel"
+      buyersCreditDetails:
+        $ref: "./buyersCreditDetails.yaml#/definitions/BuyersCreditDetailsModel"
+      localCurrencyCode:
+        type: "string"
+      localCurrencyAmount:
+        type: "number"
+      customerDispatch:
+        type: "string"
+      customerDispatchPref:
+        type: "string"
+    xml:
+      name: "DrawingModel"
+  DrawingQueryDTO:
+    type: "array"
+    items:
+      $ref: "#/definitions/DrawingModel"
+  DrawingDTO:
+    type: "object"
+    properties:
+      drawing:
+        $ref: "#/definitions/DrawingModel"
+    xml:
+      name: "DrawingDTO"
+  DrawingAppNumCollection:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/DrawingModel"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  DrawingList:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ApplicationNumberDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+        
+  DrawingDetailsModel: 
+    properties: 
+      additionalAmount: 
+        type: number
+      additionalAmountCcy: 
+        type: string
+      advanceByLoan: 
+        type: string
+      applicationCategoryCode: 
+        type: string
+      applicationDate: 
+        type: string
+      applicationNumber: 
+        type: string
+      autoLiquidation: 
+        type: string
+      billDueAmount: 
+        type: number
+      billLiquidatedAmount: 
+        type: number
+      branchCode: 
+        type: string
+      branchName: 
+        type: string
+      carrierName1: 
+        type: string
+      carrierName2: 
+        type: string
+      channel: 
+        type: string
+      coAcceptanceRequired: 
+        type: string
+      counterpartyId: 
+        type: string
+      counterpartyName: 
+        type: string
+      counterpartyReferenceNumber: 
+        type: string
+      counterpartyType: 
+        type: string
+      dcn:
+        type: string
+      dateOfPresentation: 
+        type: string
+      dateOfShipment: 
+        type: string
+      deferLiquidationdMode: 
+        type: string
+      documentPresentationDate: 
+        type: string
+      documentReceived: 
+        type: string
+      documentReceivedDate: 
+        type: string
+      documentSet: 
+        type: string
+      domainId: 
+        type: string
+      drawee: 
+        type: string
+      draweeDetails: 
+        items: 
+          $ref: "./draweeDetails.yaml#/definitions/DraweeDetailsDTO"
+        type: array
+      draweeName: 
+        type: string
+      draweeType: 
+        type: string
+      drawerBankReferenceNumber: 
+        type: string
+      drawingAmount: 
+        type: number
+      drawingAmountCcy: 
+        type: string
+      drawingDate: 
+        type: string
+      drawingReferenceNumber: 
+        type: string
+      duplicate: 
+        type: string
+      effectiveDate: 
+        type: string
+      expiryDate: 
+        type: string
+      externalSource: 
+        type: string
+      id: 
+        type: string
+      immediateAcceptanceRequired: 
+        type: string
+      immediateLiqdRequired: 
+        type: string
+      incoTerms: 
+        type: string
+      incoTermsDescription: 
+        type: string
+      initiationSource: 
+        type: string
+      interestAmount: 
+        type: number
+      issuingBankReferenceNumber: 
+        type: string
+      latestDateOfShipment: 
+        type: string
+      lcAdvised: 
+        type: string
+      lcDiscrepancyDetails: 
+        items: 
+          $ref: "./lcDiscrepancyDetails.yaml#/definitions/LCDiscrepancyDetailsModel"
+        type: array
+      lcReferenceNumber: 
+        type: string
+      linkedToLoan: 
+        type: string
+      liquidationDate: 
+        type: string
+      liquidationReferenceNumber: 
+        type: string
+      maturityDate: 
+        type: string
+      modeOfShipment: 
+        type: string
+      operation: 
+        type: string
+      outstandingAmount: 
+        type: number
+      outstandingAmountCcy: 
+        type: string
+      partialShipment: 
+        type: string
+      placeOfExpiry: 
+        type: string
+      placeOfFinalDestination: 
+        type: string
+      placeOfTakingCharge: 
+        type: string
+      portOfDischarge: 
+        type: string
+      portOfLoading: 
+        type: string
+      presentingBankReference: 
+        type: string
+      priority: 
+        type: string
+      processCode: 
+        type: string
+      productCode: 
+        type: string
+      productDesc: 
+        type: string
+      productType: 
+        type: string
+      recordStat: 
+        type: string
+      reimbursmentBankAccBranch: 
+        type: string
+      reimbursmentBankAccount: 
+        type: string
+      reimbursmentClaimed: 
+        type: string
+      reimbursmentDate: 
+        type: string
+      remarks: 
+        type: string
+      stage: 
+        type: string
+      statusCheckRequired: 
+        type: string
+      submissionMode: 
+        type: string
+      tenorBasis: 
+        type: string
+      tenorDays: 
+        type: string
+      tenorDetails: 
+        items: 
+          $ref: "./drawingTenorDetails.yaml#/definitions/DrawingTenorDetailsModel"
+        type: array
+      tenorType: 
+        type: string
+      tracerFrequency: 
+        type: string
+      tracerMedium: 
+        type: string
+      tracerNextDate: 
+        type: string
+      tracerPreviousDate: 
+        type: string
+      tracerReceiverPartyType: 
+        type: string
+      tracerRequired: 
+        type: string
+      tracerStartDate: 
+        type: string
+      valueDate: 
+        type: string
+      versionNumber: 
+        format: int32
+        type: integer
+      allowSubstitutionOfDoc:
+        type: "string"
+      transferrable:
+        type: "string"
+      transferredLC:
+        type: "string" 
+      transferLCReference:
+        type: "string"
+      noOfChildLC:
+        type: integer
+      billReference:
+        type: "string"
+      noOfBills:
+        type: integer
+      transferredLCAmount:
+        type: "number"
+      nonTransferredLCAmount:
+        type: "number"           
+    type: object
+    xml: 
+      name: drawingDetails              
+  GenericDto:
+    type: "object"                 
+  PagingDto:
+    type: "object"       

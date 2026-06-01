@@ -1,0 +1,82 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TenorDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: string
+      domainId:
+        type: string
+      tenorBasis:
+        type: string
+      recordStat:
+        type: string
+      interestAmount:
+        type: number
+      transitDays:
+        format: int32
+        type: integer
+      tenor:
+        format: int32
+        type: integer
+      startDate:
+        type: string
+      maturityDate:
+        type: string
+      versionNumber:
+        format: int32
+        type: integer
+      tenorDays:
+        format: int32
+        type: integer
+      usanceInterestAmount:
+        type: number
+      usanceInterestRate:
+        type: number
+      usanceInterestCcy:
+        type: string
+      interestFromDate:
+        type: string
+      interestToDate:
+        type: string
+      acceptanceFromDate:
+        type: string
+      acceptanceToDate:
+        type: string
+      liquidationAmount:
+        type: number
+      billAmount:
+        type: number
+      outstandingAmount:
+        type: number
+      liquidatedAmount:
+        type: number
+      exchangeRate:
+        type: number
+      liquidationDate:
+        type: string
+      tenorDescription:
+        type: string
+      
+    xml:
+      name: "TenorDetailsModel"
+  TenorDetailsDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"        
+      tenor:
+        type: array
+        items:
+          $ref: "#/definitions/TenorDetailsModel"
+    xml:
+      name: "TenorDetailsDTO"

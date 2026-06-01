@@ -1,0 +1,100 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ auditInput:
+    type: "object"
+    required:
+    - entityName
+    properties:
+      entityName:
+        type: "string"
+      action:
+        type: "string"
+      entityData:
+        type: "object"
+    xml:
+      name: "auditInput"
+ auditOutput:
+    type: "object"
+    properties:
+      feedResponse:
+        type: "object"
+    xml:
+      name: "auditOutput"
+ auditQueryCollection:
+    description: "Collection of audit query parameters."
+    type: "object"
+    properties:
+      entityName:
+        description: "Entity Name"
+        type: "string"
+      action:
+        description: "Action"
+        type: "string"
+      ipAddress:
+        description: "IP Address"
+        type: "string"
+      userId:
+        description: "User ID"
+        type: "string"
+      queryType:
+        description: "Entity Name"
+        type: "string"
+      auditQueryList:
+        type: "array"
+        items:
+          $ref: "#/definitions/auditQuery"
+ auditQuery:
+    description: "Model representing a single key value pair"
+    type: "object"
+    properties:
+      key:
+        description: "Audit Key"
+        type: "string"
+      value:
+        description: "Audit Value"
+        type: "string"
+      condition:
+        description: "Condition to be verified"
+        type: "string"
+ auditTrailCollection:
+    description: "Collection of results satisfying auditQueryCollection."
+    type: "object"
+    properties:
+      auditTrailList:
+        type: "array"
+        items:
+          $ref: "#/definitions/auditTrail"
+ auditTrail:
+    description: "Model representing audit trail"
+    type: "object"
+    properties:
+      id:
+        description: "Id"
+        type: "string"
+      entityId:
+        description: "Entity ID"
+      entityName:
+        description: "Entity ID"
+        type: "string"
+      actionDate:
+        description: "Action Date"
+        type: "string"
+      action:
+        description: "Action"
+        type: "string"
+      ipAddress:
+        description: "IP Address"
+        type: "string"
+      userId:
+        description: "User ID"
+        type: "string"
+      auditDetails:
+        description: "Audit Details"
+        type: "object"

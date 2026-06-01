@@ -1,0 +1,28 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CorporateContingentCategoriesWithCountModel: 
+    type: "object"
+    properties: 
+      contingentImplcCategoryWithCount: 
+        items: 
+          $ref: "./contingentImplcCategoryWithCount.yaml#/definitions/ContingentImplcCategoryWithCountModel"
+        type: array	
+      contingentGuarCategoryWithCount: 
+        items: 
+          $ref: "./contingentGuarCategoryWithCount.yaml#/definitions/ContingentGuarCategoryWithCountModel"
+        type: array	
+      contingentSblcCategoryWithCount: 
+        items: 
+          $ref: "./contingentSblcCategoryWithCount.yaml#/definitions/ContingentSblcCategoryWithCountModel"
+        type: array	
+      contingentSguaCategoryWithCount: 
+        items: 
+          $ref: "./contingentSguaCategoryWithCount.yaml#/definitions/ContingentSguaCategoryWithCountModel"
+        type: array	

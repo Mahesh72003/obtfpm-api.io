@@ -1,0 +1,557 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : tracer
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server tracer server." 
+ version: "1.0.0"
+ title: "tracer Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "tracer"
+   description: "Maintenance service for tracers. Acceptance, acknowledgement and charge  tracers are applicable for sight bills. Tracer Receiver Party: This field should be enabled only if Tracer Required has value â€œRequiredâ€? or â€œUntil Resolvedâ€?. User will be able select the value from the LOV. The values maintained in the back office system    should be available for selection here.
+
+    As per the document whatever maintaining in flexcube against each product same tracer receiver party should be maintained in mid office table."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../tracer
+
+ /tracer:
+  post:
+   tags:
+    - "tracer"
+   summary: "Adds a new tracer."
+   description: "Adds a new tracer. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "tracer" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new tracer" 
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmTracerPartyTypeDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new tracer" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created tracer" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "tracer"
+   summary: "Get all valid tracer."
+   description:  "Get all valid tracer. This endpoints will be used to Get all valid tracer maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: billType
+     required: false
+     type: string
+   - in: query
+     name: operation
+     required: false
+     type: string
+   - in: query
+     name: partyType
+     required: false
+     type: string
+   - in: query
+     name: tenorCode
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "#/definitions/TfpmTmTracerPartyTypeCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../tracer/xxx
+#   DELETE    .../tracer/xxx
+#   GET       .../tracer/xxx
+#   GET       .../tracer/xxx?version=latestrecord
+#   GET       .../tracer/xxx?version=1
+
+ /tracer/{id}:
+  put:
+   tags:
+    - "tracer"
+   summary: "Update an existing tracer."
+   description:  "Update an existing tracer."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the tracer Maintenance"
+      required: true
+      type: "string"
+    - name: "tracer"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing tracer"
+      required: true
+      schema:
+       $ref: "#/definitions/TfpmTmTracerPartyTypeDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record tracer" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated tracer"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "tracer"
+   summary: "Retrieves the tracer by ID."
+   description:  "Retrieves the tracer by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tracer based on given id."
+     schema:
+      $ref: "#/definitions/TfpmTmTracerPartyTypeWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "tracer"
+   summary: "Deletes the tracer identified by given ID."
+   description:  "Deletes the tracer identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tracer maintenance"
+      required: true
+      type: "string"
+    - name: "tracer"
+      in: "body"
+      description: Request body contain tracer and Modification no of tracer maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tracer/xxx/approve
+
+ /tracer/{id}/approve:
+  patch:
+   tags:
+    - "tracer"
+   summary: "Authorize the tracer by given ID."
+   description:  "Authorize the tracer identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tracer maintenance"
+      required: true
+      type: "string"
+    - name: "tracer"
+      in: "body"
+      description: Request body contain tracer and Modification no of tracer maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tracer/xxx/close
+ /tracer/{id}/close:
+  patch:
+   tags:
+    - "tracer"
+   summary: "Close the tracer by given ID."
+   description:  "Close the tracer identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tracer maintenance"
+      required: true
+      type: "string"
+    - name: "tracer"
+      in: "body"
+      description: Request body contain tracer and Modification no of tracer maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../tracer/xxx/reopen
+
+ /tracer/{id}/reopen:
+  patch:
+   tags:
+    - "tracer"
+   summary: "reopen the tracer by given ID."
+   description:  "reopen the tracer identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the tracer maintenance"
+      required: true
+      type: "string"
+    - name: "tracer"
+      in: "body"
+      description: Request body contain tracer and Modification no of tracer maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../tracer/xxx/unauthorized
+
+ /tracer/{id}/unauthorized:
+  get:
+   tags:
+    - "tracer"
+   summary: "Retrives the tracer by given ID."
+   description:  "Retrives the tracer identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tracer based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmTracerPartyTypeCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../tracer/xxx/history
+
+ /tracer/{id}/history:
+  get:
+   tags:
+    - "tracer"
+   summary: "Retrives the tracer by given ID."
+   description:  "Retrives the tracer by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the tracer based on given id."
+     schema:
+       $ref: "#/definitions/TfpmTmTracerPartyTypeCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ TfpmTmTracerPartyTypeDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     billType:
+      type: string
+      description: ""
+     operation:
+      type: string
+      description: ""
+     partyType:
+      type: string
+      description: ""
+     tenorCode:
+      type: string
+      description: ""
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ TfpmTmTracerPartyTypeCollection: 
+  description: "Collection of tracerpartytype."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmTracerPartyTypeDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ TfpmTmTracerPartyTypeWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfpmTmTracerPartyTypeDTO"

@@ -1,0 +1,275 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  BusinessProcessStageDsModel: 
+    description: "data segment model"
+    properties: 
+      businessProcessStageId: 
+        description: businessProcessStageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      businessProductList: 
+        description: "business Product List"
+        items: 
+          $ref: "#/definitions/BusinessProductModel"
+        type: array
+      dataSegmentCode: 
+        description: "data segment code name"
+        type: string
+      dataSegmentName: 
+        description: dataSegmentName
+        type: string
+      domain: 
+        description: "Domain Name"
+        maxLength: 36
+        minLength: 0
+        type: string
+      editFlag: 
+        default: false
+        description: mandatory
+        type: boolean
+      groupCode: 
+        description: groupCode
+        type: string
+      id: 
+        description: "id of the datasegment"
+        maxLength: 36
+        minLength: 0
+        type: string
+      mandatory: 
+        default: false
+        description: mandatory
+        type: boolean
+      sequence: 
+        description: sequence
+        format: int64
+        type: integer
+    required: 
+      - businessProductList
+    type: object
+  BusinessProcessStageModel: 
+    description: "BusinessProcessStageModel model"
+    properties: 
+      advicesList: 
+        description: "advices list"
+        items: 
+          $ref: "./adviceDetails.yaml#/definitions/AdviceModel"
+        type: array
+      checkList: 
+        description: "check list"
+        items: 
+          $ref: "./checklist.yaml#/definitions/CheckListModel"
+        type: array
+      classCode: 
+        description: "class Code"
+        items: 
+          $ref: "./classCode.yaml#/definitions/ClassCodeModel"
+        type: array
+      clausesList: 
+        description: "clauses list"
+        items: 
+          $ref: "./clauseDetails.yaml#/definitions/ClauseModel"
+        type: array
+      datasegment: 
+        description: datasegment
+        items: 
+          $ref: "#/definitions/BusinessProcessStageDsModel"
+        type: array
+      documentList: 
+        description: "document list"
+        items: 
+          $ref: "./documents.yaml#/definitions/DocumentModel"
+        type: array
+      id: 
+        description: "Id of the BusinessProcessStageModel"
+        maxLength: 36
+        minLength: 0
+        type: string
+      processId: 
+        description: processId
+        maxLength: 36
+        minLength: 0
+        type: string
+      seqOrder: 
+        description: sequence
+        type: integer
+      sourceStage: 
+        description: sourceStage
+        maxLength: 1
+        minLength: 0
+        type: string
+      stageCode: 
+        description: stageCode
+        type: string
+      stageId: 
+        description: stageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      stageName: 
+        description: stageName
+        type: string
+      taskFlag: 
+        description: taskFlag
+        maxLength: 1
+        minLength: 0
+        type: string
+    required: 
+      - stageCode
+      - stageName
+    type: object
+  ProcessCollection: 
+    description: "Collection of Process Code."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/ProcessModel"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  BusinessProductModel: 
+    description: "Business Product Model "
+    properties: 
+      businessProductCode: 
+        description: businessProductCode
+        maxLength: 16
+        minLength: 0
+        type: string
+      id: 
+        description: "id of the Business Product"
+        maxLength: 36
+        minLength: 0
+        type: string
+      parentId: 
+        description: "id of the Parent"
+        maxLength: 36
+        minLength: 0
+        type: string
+    required: 
+      - businessProductCode
+    type: object 
+    
+  ProcessModel: 
+    allOf: 
+      - 
+        $ref: "#/definitions/GenericDto"
+      - 
+        properties: 
+          businessProcessCode: 
+            description: businessProcessCode
+            maxLength: 16
+            minLength: 0
+            type: string
+          businessProcessDescription: 
+            description: businessProcessDescription
+            maxLength: 60
+            minLength: 0
+            type: string
+          businessProductCode: 
+            description: businessProductCode
+            maxLength: 16
+            minLength: 0
+            type: string
+          lifeCycleCode: 
+            description: lifeCycleCode
+            type: string
+          lifeCycleDesc: 
+            description: lifeCycleDesc
+            type: string
+          manualTasks: 
+            description: "manual tasks"
+            items: 
+              $ref: "#/definitions/BusinessProcessStageModel"
+            type: array
+          processCode: 
+            description: processCode
+            maxLength: 20
+            minLength: 0
+            type: string
+          processDesc: 
+            description: processDesc
+            maxLength: 60
+            minLength: 0
+            type: string
+          processName: 
+            description: processName
+            type: string
+          systemTasks: 
+            description: "system tasks"
+            items: 
+              $ref: "#/definitions/BusinessProcessStageModel"
+            type: array
+        required: 
+          - processCode
+          - processDesc
+          - businessProductCode
+          - businessProcessCode
+          - lifeCycleCode
+        type: object
+    description: "Process model"
+    type: object       
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"     
+    
+  TfpmProcessWrapperDTO: 
+    properties: 
+      data: 
+        $ref: "#/definitions/ProcessModel"
+    type: object    
+    
+  BusinessProcessServiceSummaryCollection:
+    description: "Collection of application category summary."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/BusinessProcessServiceSummaryModel"
+      paging:
+        $ref: "#/definitions/PagingDto"
+    
+  BusinessProcessServiceSummaryModel:
+    description: "BusinessProcessService Summary Model"
+    type: "object"
+    required:
+      - businessProcessName
+      - businessProcessDesc
+    properties:
+      businessProcessName:
+        description: "business Process Name"
+        type: "string"
+        minLength: 0
+        maxLength: 60
+      businessProcessDesc:
+        description: "business Process Description"
+        type: "string"
+        minLength: 0
+        maxLength: 60
+      lifecycleCode:
+        description: "Life Cycle Code"
+        type: "string"
+        minLength: 0
+        maxLength: 20
+      lifecycleDescription:
+       description: "Life Cycle Description"
+       type: "string"
+       minLength: 0
+       maxLength: 105
+      businessProductCode:
+       description: "business Product Code"
+       type: "string"
+       minLength: 0
+       maxLength: 16    

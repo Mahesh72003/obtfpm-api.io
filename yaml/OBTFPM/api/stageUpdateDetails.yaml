@@ -1,0 +1,137 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  StageUpdateModel: 
+    properties: 
+      KYCCheckStatus: 
+        type: string
+      LegalApprovalRequired: 
+        type: string
+      LimitEarmarkStatus: 
+        type: string
+      SightBill: 
+        type: string
+      amount: 
+        type: number
+      appSubmittedVia: 
+        type: string
+      applicationNumber: 
+        type: string
+      autoLiquidate: 
+        type: string
+      branchName: 
+        type: string
+      contractRefNo: 
+        type: string
+      currency: 
+        type: string
+      customerId: 
+        type: string
+      customerName: 
+        type: string
+      dataSegmentCode: 
+        type: string
+      discrepantFlag: 
+        type: string
+      documentDiscrepancy: 
+        type: string
+      domainId: 
+        type: string
+      duplicateDocumentFlag: 
+        type: string
+      eventCode: 
+        type: string
+      isDraftConfirmationRequired: 
+        type: string
+      isPreAdviceRequired: 
+        type: string
+      isReimbClaimAvl: 
+        type: string
+      lcCancelFlag: 
+        type: string
+      limitTrackingRequired: 
+        type: string
+      otherRefNo: 
+        type: string
+      processCode: 
+        type: string
+      stageId: 
+        type: string
+      taskId: 
+        type: string
+      workflowId: 
+        type: string
+      stageTitle: 
+        type: string
+      referToStage: 
+        type: string          
+      taskOutcome: 
+        type: string
+      taskPriority: 
+        type: string
+      customTaskFields:
+        type: object  
+    type: object
+  InitiateResponse:
+    properties:
+      workflowId: 
+        type: string
+      taskId: 
+        type: string
+      response:
+        type: string
+    type: object    
+  WorkflowInput:
+    properties:
+      transactionModel: 
+        $ref: "./transactionData.yaml#/definitions/TransactionModel"
+    type: object    
+  WorkflowOutput:
+    properties:
+      status: 
+        type: string  
+      state: 
+        type: string
+      transactionModel: 
+        $ref: "./transactionData.yaml#/definitions/TransactionModel"
+    type: object    
+  TaskUpdateModel: 
+    properties: 
+      workflowInstanceId: 
+        type: string
+      taskId: 
+        type: string
+      workerId: 
+        type: string
+      status: 
+        type: string
+      outputData: 
+        $ref: "#/definitions/WorkflowOutput"
+    type: object    
+  Transaction: 
+    properties: 
+      name: 
+        type: string
+      RejectApprovalReq: 
+        type: string
+      version: 
+        type: string
+      corelationId: 
+        type: string
+      input: 
+        $ref: "#/definitions/WorkflowInput"
+      outputParameters: 
+        type: string
+      schemaVersion: 
+        type: string
+      restartable: 
+        type: boolean
+      workflowStatusListenerEnabled: 
+        type: boolean
+    type: object

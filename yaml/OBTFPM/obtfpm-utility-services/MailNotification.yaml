@@ -1,0 +1,81 @@
+#  This source is part of the Oracle Banking.
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service addresses the mail notification requirements of OBTFPM.
+
+It allows banks to listen to customer mails and auto-process them."
+  version: "1.0.0"
+  title: "MailNotification"
+host: "ofss220206:8080"
+basePath: "/api/1.0"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: "MailNotification"
+    description: "API for Task's Operations"
+
+schemes:
+- "https"
+
+paths:
+  /mailNotification/send/:
+    post:
+      tags:
+      - "MailNotification"
+      summary: ""
+      description: "REST URI to populate swift message"
+      operationId: "mailNotification"
+      consumes:
+      - "application/json"
+
+      produces:
+      - "application/json"
+      parameters:
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "../api/emailDataMaint.yaml#/definitions/MailNotificationDetailsModel"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branch"
+        in: "header"
+        description: "Branch"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      responses:
+        200:
+         description: "Success"
+         schema:
+            $ref: "../api/emailDataMaint.yaml#/definitions/mailResponse"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

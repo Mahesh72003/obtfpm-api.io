@@ -1,0 +1,48 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmInstrMasterCollection: 
+    description: "Collection of instr."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/TfpmTmInstrMasterDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  TfpmTmInstrMasterDTO: 
+    allOf: 
+      - 
+        $ref: "#/definitions/GenericDto"
+      - 
+        properties: 
+          instrCode: 
+            description: ""
+            type: string
+          instrDesc: 
+            description: ""
+            type: string
+          langCode: 
+            description: ""
+            type: string
+        type: object
+    type: object
+  TfpmTmInstrMasterWrapperDTO: 
+    properties: 
+      data: 
+        $ref: "#/definitions/TfpmTmInstrMasterDTO"
+    type: object
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"     

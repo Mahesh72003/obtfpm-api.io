@@ -1,0 +1,77 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DrawingAdditionalDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      customerReferenceNumber:
+        type: "string"
+      dateIssue:
+        type: "string"
+      msgCreationDt:
+        type: "string"
+      dateDocumentsReceipt:
+        type: "string"
+      principalAmount:
+        type: "number"
+      principalAmountCurrency:
+        type: "string"  
+      amountCommissionCharges:
+        type: "number"
+      amountCommissionChargesCurrency:
+        type: "string"
+      totalAmountPaid:
+        type: "number"
+      totalAmountPaidCurrency:
+        type: "string"
+      fileIdentification:
+        type: "string"
+      settlementAccount:
+        type: "string"
+      chargesDebitAccountNo:
+        type: "string"
+      customerContact:
+        type: "string"
+      customerBusinessReference:
+        type: "string"
+      bankBusinessReference:
+        type: "string"      
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      corporateToBankInformation:
+        type: "string"
+      customerIdentifier:
+        type: "string"
+      swiftMessageType:
+        type: "string"
+      customerRefNum:
+        type: "string"
+      bankRefNum:
+        type: "string"
+      dcn:
+        type: "string"
+      drawingAmount:
+        type: "number"
+      drawingRefNum:
+        type: "string"
+      discrepancyDate:
+        type: "string"
+      processingBankIdentifier:
+        type: "string"
+      leadBankIdentifier:
+        type: "string"                      
+    xml:
+      name: "DrawingAdditionalDetailsModel"

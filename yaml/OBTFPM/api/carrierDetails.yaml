@@ -1,0 +1,39 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CarrierModel:
+    type: object
+    properties:
+      carrierName:
+        type: string
+      port:
+        type: string        
+      versionNum:
+        type: integer
+      id:
+        type: string
+      domainType:
+        type: string
+      recordStat:
+        type: string
+    xml:
+      name: CarrierModel
+  CarrierDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      branchCode:
+        type: string
+      carrierDetails:
+        type: array
+        items:
+          $ref: '#/definitions/CarrierModel'
+    xml:
+      name: CarrierDTO

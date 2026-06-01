@@ -1,0 +1,163 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CommonGroupMessageDetailsDTO:
+    properties: 
+      commonGroupMessageDetails: 
+        $ref: "#/definitions/CommonGroupMessageDetailsModel"
+    type: object
+    xml: 
+      name: CommonGroupMessageDetailsDTO
+  CommonGroupMessageDetailsModel: 
+    properties: 
+     id:
+        type: string
+     customerId: 
+        type: string
+     referenceNumber: 
+        type: string
+     branchDate: 
+        type: string
+     swiftMessageType: 
+        type: string
+     transactionReferenceNumber: 
+        type: string
+     relatedReferenceNumber: 
+        type: string
+     versionNumber: 
+        format: int32
+        type: integer
+     recordStat:
+        type: string
+     makerId:
+        type: string
+     makerDate:
+        type: string
+     narrative: 
+        type: string
+     submissionMode: 
+        type: string
+     priority: 
+        type: string
+     branchCode: 
+        type: string
+     applicationDate: 
+        type: string
+     customerName:
+        type: string
+     hostCode: 
+        type: string
+     countryCode: 
+        type: string        
+    type: object
+    xml: 
+      name: CommonGroupMessageDetailsModel
+  CommonGroupMessageDetailsModelDTO:
+    type: "array"
+    items:
+      $ref: "#/definitions/CommonGroupMessageDetailsModel"    
+  CommonGroupMessageAppNumCollection:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/CommonGroupMessageDetailsModel"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  CommonGroupMessageTransactionDetailsDTO:
+    properties: 
+      commonGroupMessageDetails: 
+        $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+    type: object
+    xml: 
+      name: CommonGroupMessageTransactionDetailsDTO
+  CommonGroupMessageTransactionDetailsModel: 
+    properties: 
+     id:
+        type: string
+     domainId:
+        type: string
+     customerId: 
+        type: string
+     referenceNumber: 
+        type: string
+     branchDate: 
+        type: string
+     swiftMessageType: 
+        type: string
+     transactionReferenceNumber: 
+        type: string
+     relatedReferenceNumber: 
+        type: string
+     versionNumber: 
+        format: int32
+        type: integer
+     recordStat:
+        type: string
+     makerId:
+        type: string
+     makerDate:
+        type: string
+     narrative: 
+        type: string
+     narrative1: 
+        type: string
+     narrative2: 
+        type: string
+     narrative3: 
+        type: string
+     narrative4: 
+        type: string
+     narrative5: 
+        type: string
+     submissionMode: 
+        type: string
+     priority: 
+        type: string
+     branchCode: 
+        type: string
+     hostCode: 
+        type: string
+     countryCode: 
+        type: string
+     applicationDate: 
+        type: string
+     customerName:
+        type: string
+     partyType: 
+        type: string
+     swiftAddress:
+        type: string
+     isRMACompliant: 
+        type: string       
+    type: object
+    xml: 
+      name: CommonGroupMessageTransactionDetailsModel 
+  CommonGroupMsgRefNoResponseDTO: 
+    properties:
+     customerId: 
+        type: string
+     referenceNumber: 
+        type: string
+     warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+     errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"      
+    type: object
+    xml: 
+      name: CommonGroupMsgRefNoResponseDTO                  
+  PagingDto:
+    type: "object"    

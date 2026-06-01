@@ -1,0 +1,1309 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "LetterOfCreditContractService"
+schemes:
+- "http"
+paths:
+  /service/letterofcredit:  
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the list of contracts for the given input condition."
+      description: "This service retrieves the list of contracts for the given input condition."
+      operationId: "performSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "isbRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "isbNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "cifId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "extRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custRefDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "relatedLCRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "guaranteesFlag"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "transferrable"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "transferred"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the list of Contracts for given Contract Reference Number."
+          schema:
+            $ref: "../api/lcSummary.yaml#/definitions/LcSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/letterofcredit/transferredlcsummary:  
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the list of contracts for the given input condition."
+      description: "This service retrieves the list of contracts for the given input condition."
+      operationId: "performTransferredLCSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "allowSubstnDoc"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "firstBenPartyId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"         
+      - name: "frmRef"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the list of Contracts for given Contract Reference Number."
+          schema:
+            $ref: "../api/transferredLcSummary.yaml#/definitions/TransferredLcSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/letterofcredit/amendmentsummary:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the list of contracts under amendment for the given input condition."
+      description: "This service retrieves the list of contracts under amendment for the given input condition."
+      operationId: "performLCAmendmentSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"   
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "cifId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custRefDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "custType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amndStatus"
+        in: "query"
+        description: "Used for passing amendment status.default value is U"
+        required: false
+        type: "string"
+      - name: "amndSerialNo"
+        in: "query"
+        description: "Used for amendment serial number"
+        required: false
+        type: "string"
+      - name: "transferrable"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "transferred"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "guaranteesFlag"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"          
+      responses:
+        200:
+          description: "Returns the list of Contracts for which are under amendment."
+          schema:
+            $ref: "../api/amendmentSummaryDetails.yaml#/definitions/AmendmentSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/letterofcredit/amendmentbenconsentsummary:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the list of contracts under Export LC Transfer Amendment Ben Consent for the given input condition."
+      description: "This service retrieves the list of contracts under Export LC Transfer Amendment Ben Consent for the given input condition."
+      operationId: "performExportLCAmendBenConsentSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amndStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "amndSerialNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"        
+      - name: "transferrable"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "transferred"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "transferredamt"
+        in: "query"
+        description: "Used for transferred amount"
+        required: false
+        type: "string"   
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+            
+      responses:
+        200:
+          description: "Returns the list of Contracts for which are under transfer amendment ben consent."
+          schema:
+            $ref: "../api/amendmentBenConsentSummaryDetails.yaml#/definitions/AmendmentSummaryBenConsentResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"        
+  /service/letterofcredit/performLCAmendmentDetailsQuery:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the amendment details for the given contract reference and amendment \
+        \ number."
+      description: "This service retrieves the details for the given contract reference and amendment number\
+        \ ."
+      operationId: "performLCAmendmentDetailsQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractReferenceNumber"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "amendmentNo"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the list of Contract Details for given Contract Reference Number."
+          schema:
+            $ref: "../api/contractDetails.yaml#/definitions/ContractResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error" 
+  /service/letterofcredit/licenseDetails:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "fetchLicenceDetails"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "licenseNumber"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "goodsCode"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the license Details for given license Reference Number."
+          schema:
+            $ref: "#/definitions/LicenseDetailsResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/eventDetails:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performEventQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNum"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bc Details for given bc Reference Number."
+          schema:
+            $ref: "../api/contractDetails.yaml#/definitions/ContractResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+          
+  /service/messageDetails:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given contract reference for Message"
+      description: "This service retrieves the details for the given contract reference for Message"
+      operationId: "performMsgQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNum"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bc Details for given bc Reference Number."
+          schema:
+            $ref: "../api/contractDetails.yaml#/definitions/ContractResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"          
+  /service/letterofcredit/bcSummary:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performBcSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "operation"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "stage"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "partyType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "beneficiary"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "transactionDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractBranch"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "extRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "lcRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "presentingBank"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "blAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "blCurrency"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "buyersCredit"
+        in: "query"
+        description: "buyersCredit"
+        required: false
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bc Details for given bc Reference Number."
+          schema:
+            $ref: "../api/bcSummary.yaml#/definitions/BcSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/letterofcredit/bcAndDcSummary:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number."
+      operationId: "performBcAndDcSummaryQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "drawee"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "drawer"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "billCcy"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "billAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "billDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "underLcFlag"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "stage"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "substnOfDoc"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "parentLCRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "ourLCRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "outstAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "maturityDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "tenorCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the bc or dc Details for given bc or dc Reference Number."
+          schema:
+            $ref: "../api/bcAndDcSummary.yaml#/definitions/BcAndDcSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+  /service/eventAccountingDetails:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given contract reference\
+        \ number and event code and event sequence number."
+      description: "This service retrieves the details for the given contract reference\
+        \ number and event code and event sequence number."
+      operationId: "performEventAccountingEntriesQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractRefNum"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "eventCode"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "eventSeqNum"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the accounting entries Details for given Reference Number."
+          schema:
+            $ref: "../api/contractDetails.yaml#/definitions/ContractResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server"
+  /service/letterofcredit/performbackToBackLcRef:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given customerid reference"
+      description: "This service retrieves the details for the given customerid reference"
+      operationId: "performbackToBackLcRef"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currentAvlAmt"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "currencyCode"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "expiryDate"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the customer Details for given Reference Number."
+          schema:
+            $ref: "../api/lcSummary.yaml#/definitions/BacktoBackResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server"
+  /service/letterofcredit/tradeviewsummary:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given customerid reference"
+      description: "This service retrieves the details for the given customerid reference"
+      operationId: "performTradeViewSummary"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the customer Details for given Reference Number."
+          schema:
+            $ref: "../api/tradeViewSummary.yaml#/definitions/TradeViewSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server"
+  /service/letterofcredit/corporateviewsummary:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given customerid reference"
+      description: "This service retrieves the details for the given customerid reference"
+      operationId: "performCorporateViewSummary"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the customer Details for given Reference Number."
+          schema:
+            $ref: "../api/corporateViewSummary.yaml#/definitions/CorporateViewSummaryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server"
+  /service/letterofcredit/corpviewsummarywc:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the details for the given customerid reference"
+      description: "This service retrieves the details for the given customerid reference"
+      operationId: "performCorpViewSummaryWc"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "customerId"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the customer Details for given Reference Number."
+          schema:
+            $ref: "../api/corporateViewSummaryWithCount.yaml#/definitions/CorporateViewSummaryWithCountResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server"
+  /service/letterofcredit/performLCQuery:
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the amendment details for the given contract reference and amendment \
+        \ number."
+      description: "This service retrieves the details for the given contract reference and amendment number\
+        \ ."
+      operationId: "performLCQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "contractReferenceNumber"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "processType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the list of Contract Details for given Contract Reference Number."
+          schema:
+            $ref: "../api/contractDetails.yaml#/definitions/ContractResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+          
+  /service/letterofcredit/subOfDocBCQuery:  
+    get:
+      tags:
+      - "LetterOfCreditContractService"
+      summary: "This service retrieves the list of contracts for the given input condition."
+      description: "This service retrieves the list of contracts for the given input condition."
+      operationId: "performSubOfDocBCQuery"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "substnOfDoc"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "parentLCRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "contractStatus"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "billCcy"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "ourLCRefNo"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "outstAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "billAmount"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "productType"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "lcFlag"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "maturityDate"
+        in: "query"
+        required: false
+        type: "string" 
+      - name: "drawee"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "drawer"
+        in: "query"
+        required: false
+        type: "string"
+      - name: "billDate"
+        in: "query"
+        required: false
+        type: "string"  
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the list of Contracts for given Contract Reference Number."
+          schema:
+            $ref: "../api/subOfDocBCQuery.yaml#/definitions/SubOfDocBCQueryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+                     
+definitions:
+  ErrorCodeDTO:
+    type: "object"
+  WarningCodeDTO:
+    type: "object"
+  ImportLicenseModel:
+    type: "object"
+    properties:
+      goodsCode:
+        type: string
+      goodsDescription:
+        type: string
+      licenseAmount:
+        type: "number"
+      availableLicenseAmount:
+        type: "number"
+      amountReinstated:
+        type: "number"
+      quantityReinstated:
+        type: integer
+      amountUtilized:
+        type: "number"
+      quantityUtilized:
+        type: integer
+    xml:
+      name: "ImportLicenseModel"
+  LicenseDetailsResponseDTO:
+    type: "object"
+    properties:
+      licenseUtilBasis:
+        type: "string"
+      issuingAuthority:
+        type: "string"
+      ccyNew:
+        type: "string"
+      expiryDate:
+        type: "string"
+      effectiveDate:
+        type: "string"
+      issueDate:
+        type: "string"
+      importLicenseNumber:
+        type: "string"
+      customerNumber:
+        type: "string"
+      totalLicenseAmount:
+        type: "number"
+      customerName:
+        type: "string"
+      branchCode:
+        type: "string"
+      maker:
+        type: "string"
+      makerStamp:
+        type: "string"
+      checker:
+        type: "string"
+      checkerStamp:
+        type: "string"
+      modNo:
+        type: "number"
+      transactionStatus:
+        type: "string"
+      authorizationStatus:
+        type: "string"
+      totalAmountAvailable:
+        type: "number"
+      totalAmountReinstated:
+        type: "number"
+      totalAmountUtilized:
+        type: "number"
+      goods:
+        type: array
+        items:
+          $ref: "#/definitions/ImportLicenseModel"  
+    
+    

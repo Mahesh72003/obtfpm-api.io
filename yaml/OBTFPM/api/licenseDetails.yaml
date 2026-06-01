@@ -1,0 +1,82 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmImpLicenseMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CmcTmImpLicenseMasterDTO"
+  CmcTmImpLicenseMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+       importLicenseNo:
+          type: string
+          description: ""
+       customerNo:
+          type: string
+          description: ""
+       licenseIssueDate:
+          type: string
+          description: ""
+       licenseEffectiveDate:
+          type: string
+          description: ""
+       licenseExpiryDate:
+          type: string
+          description: ""
+       issuingAuthority:
+          type: string
+          description: ""
+       licenseCcy:
+          type: string
+          description: ""
+       totalLicenseAmount:
+          type: number
+          description: ""
+       licenseUtilBasis:
+          type: string
+          description: ""
+       branchCode:
+          type: string
+          description: ""
+       goodsCode:
+          type: string
+          description: ""
+       quantity:
+          type: number
+          description: ""
+       unitOfMeasurement:
+          type: string
+          description: ""
+       ratePerUnit:
+          type: number
+          description: ""
+       licenseAmount:
+          type: number
+          description: ""
+  CmcTmImpLicenseMasterCollection: 
+    description: "Collection of implicense."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/CmcTmImpLicenseMasterDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"         

@@ -1,0 +1,214 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmProductMasterCollection: 
+    description: "Collection of product."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CmcTmProductMasterDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+    
+  CmcTmProductMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        productCode:
+          type: string
+          description: ""
+        productDescription:
+          type: string
+          description: ""
+        productRemarks:
+          type: string
+          description: ""
+        productStartDate:
+          type: string
+          format: date
+          description: ""
+        productEndDate:
+          type: string
+          format: date
+          description: ""
+        productGroup:
+          type: string
+          description: ""
+        module:
+          type: string
+          description: ""
+        branchesList:
+          type: string
+          description: ""
+        currenciesList:
+          type: string
+          description: ""
+        categoriesList:
+          type: string
+          description: ""
+        productType:
+          type: string
+          description: ""
+        locationList:
+          type: string
+          description: ""        
+        CmcTmProdDocDetailsDTO:
+          type: array
+          items:
+            $ref: '#/definitions/CmcTmProdDocDetailsDTO'
+        CmcTmLcProdDefinitionDTO:
+          $ref: './productDetails.yaml#/definitions/CmcTmLcProdDefinitionDTO'
+        CmcTmBcProdDefinitionDTO:
+          $ref: './productDetails.yaml#/definitions/CmcTmBcProdDefinitionDTO'
+        CmcTmBcProductTracersDTO:
+          $ref: './productTracers.yaml#/definitions/CmcTmBcProductTracersDTO'
+          
+          
+  CmcTmProdDocDetailsDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      originalRequired:
+        type: string
+        description: ""
+      recordStatus:
+        type: string
+        description: ""
+      productMasterId:
+        type: string
+        description: ""
+      id:
+        type: string
+        description: ""
+      documentCode:
+        type: string
+        description: ""
+      documentTypeCode:
+        type: string
+        description: ""
+      documentShortDescription:
+        type: string
+        description: ""
+      numberOfCopies:
+        type: number
+        description: ""
+      numberOfOriginals:
+        type: string
+        description: ""
+      validateShippingGuarantee:
+        type: string
+        description: ""
+      billOfLadingDoc:
+        type: string
+        description: ""
+      CmcTmProdDocClsDetailsDTO:
+        type: array
+        items:
+          $ref: '#/definitions/CmcTmProdDocClsDetailsDTO'
+          
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"                     
+  CmcTmProdDocClsDetailsDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties: 
+      clauseCode: 
+        description: ""
+        type: string
+      clauseDescription: 
+        description: ""
+        type: string
+      id: 
+        description: ""
+        type: string
+      prodDocDetailsId: 
+        description: ""
+        type: string
+      recordStatus: 
+        description: ""
+        type: string   
+  CmcTmProductMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmProductMasterDTO"
+  CmcTmLCProductResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: './productDetails.yaml#/definitions/CmcTmLcProdDefinitionDTO'
+  CmcTmBCProductResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: './productDetails.yaml#/definitions/CmcTmBcProdDefinitionDTO'
+  CmcTmProductDocResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmListProdDocDetailsDTO"
+  CmcTmProductClauseResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmListProdDocClausesDetailsDTO"
+  ResponseDto:
+    type: object
+  CmcTmListProdDocDetailsDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      productCode:
+        type: string
+        description: ""
+      data:
+        type: array
+        items:
+          $ref: '#/definitions/CmcTmProdDocDetailsDTO'
+  CmcTmListProdDocClausesDetailsDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      productCode:
+        type: string
+        description: ""
+      documentCode:
+        type: string
+        description: ""
+      data:
+        type: array
+        items:
+          $ref: '#/definitions/CmcTmProdDocClsDetailsDTO'

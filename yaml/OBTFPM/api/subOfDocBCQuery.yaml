@@ -1,0 +1,65 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  SubOfDocBCQueryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/SubOfDocBCQueryRecordDTO"
+  SubOfDocBCQueryRecordDTO:
+    type: "object"
+    properties:
+      contractRefNo: 
+        type: string
+      branchCode: 
+        type: string  
+      billCcy: 
+        type: string
+      billAmount: 
+        type: number
+      billDate: 
+        type: string  
+      contractStatus: 
+        type: string
+      authStatus: 
+        type: string
+      tenorCode:
+        type: string
+      productCode: 
+        type: string
+      productType: 
+        type: string  
+      productDesc:
+        type: string
+      stage: 
+        type: string
+      lcFlag: 
+        type: string  
+      drawee:  
+        type: string
+      draweeName:  
+        type: string
+      drawer:  
+        type: string  
+      drawerName:  
+        type: string  
+      maturityDate: 
+        type: string   
+      parentLCRefNo:  
+        type: string
+      ourLCRefNo:  
+        type: string  
+      substnOfDoc: 
+        type: string  
+      outstAmount: 
+        type: number
+      

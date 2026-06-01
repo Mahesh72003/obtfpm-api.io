@@ -1,0 +1,433 @@
+---
+basePath: /tradeFinance/aml/v1
+definitions:
+  AMLDetail:
+    $ref: "../api/amlDetails.yaml#/definitions/AMLDetail"
+externalDocs:
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"
+host: "localhost:7001"
+info:
+  description: "This is a service that details AML check details for a given transaction."
+  title: "AML Check Details Service"
+  version: "1.0.0"
+paths:
+  /aml:
+    delete:
+      consumes:
+        - application/json
+        - application/xml
+      description: deleteMappedAMLDetails
+      operationId: deleteMappedAMLDetails
+      parameters:
+        -
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        -
+          description: "AML Details that needs to be deleted for a transaction."
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/AMLDetail"
+      produces:
+        - application/xml
+        - application/json
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Deletes AML details for a transaction."
+      tags:
+        - aml
+    patch:
+      consumes:
+        - application/json
+        - application/xml
+      description: "Update AML details for a transaction."
+      operationId: updateMappedAMLDetailFields
+      parameters:
+        -
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        -
+          description: "AML Details that needs to be updated for a transaction."
+          in: body
+          name: body
+          required: true
+          schema:
+            $ref: "#/definitions/AMLDetail"
+      produces:
+        - application/xml
+        - application/json
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Update AML details for a transaction."
+      tags:
+        - aml
+    post:
+      consumes:
+        - application/json
+        - application/xml
+      description: createAMLDetails
+      operationId: createAMLDetails
+      parameters:
+        -
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        -
+          description: "AML details that needs to be mapped to a transaction."
+          in: body
+          name: body
+          required: true
+          schema:
+            $ref: "#/definitions/AMLDetail"
+      produces:
+        - application/xml
+        - application/json
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created amlmapping"
+              type: string
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+      summary: "Adds AML details for a transaction."
+      tags:
+        - aml
+    put:
+      consumes:
+        - application/json
+        - application/xml
+      description: updateMappedAMLDetails
+      operationId: updateMappedAMLDetails
+      parameters:
+        -
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        -
+          description: "AML Details that needs to be modified for a transaction"
+          in: body
+          name: body
+          required: true
+          schema:
+            $ref: "#/definitions/AMLDetail"
+      produces:
+        - application/xml
+        - application/json
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Modifies AML details for a transaction."
+      tags:
+        - aml
+  ? "/aml/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/"
+  :
+    post:
+      description: "Submit AMLDetails."
+      operationId: submitAMLDetails
+      parameters:
+        -
+          description: "domainId for which the AML details have to be retrieved"
+          in: path
+          name: domainId
+          required: true
+          type: string
+        -
+          description: "latest domainId"
+          in: path
+          name: latestDomainId
+          required: true
+          type: string
+        -
+          description: "old domainId"
+          in: path
+          name: oldDomainId
+          required: true
+          type: string
+        -
+          description: "version Number for which the AML details have to be retrieved"
+          in: path
+          name: versionNumber
+          required: true
+          type: integer
+          format: int32
+        - name: "actionFlag"
+          in: "path"
+          description: "actionFlag for which the partyDetails have to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Submit AMLDetails."
+      tags:
+        - aml
+  ? "/aml/{domainId}"
+  :
+    get:
+      description: getAMLDetailsByDomainId
+      operationId: getAMLDetailsByDomainId
+      parameters:
+        -
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        -
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        -
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+          default: "OBTFPM"
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        -
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        -
+          description: "domainId for which the AML details have to be retrieved"
+          in: path
+          name: domainId
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/AMLDetail"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+      summary: "Retrieve AML details for a transaction."
+      tags:
+        - aml
+  /aml/delete/{domainId}/:
+    delete:
+      tags:
+        - "aml"
+      summary: "Delete amlDetailsByDomainId"
+      description: "Delete amlDetailsByDomainId"
+      operationId: "deleteAMLDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the amlDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error" 
+schemes:
+  - http
+swagger: "2.0"
+tags:
+  -
+    description: "This service maps AML check details to a transaction."
+    name: amlCheckMapping

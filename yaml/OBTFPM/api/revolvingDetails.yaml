@@ -1,0 +1,39 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  RevolvingDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      parentId:
+        type: "string"
+      revolvingFlag:
+        type: "string"
+      revolvingInFlag:
+        type: "string"
+      revolvingUnits:
+        type: "string"
+      revolvingFrequency:
+        type: "integer"
+        format: "int32"
+      nextReinstatementDate:
+        type: "string"
+      cumulativeFlag:
+        type: "string"
+      automaticReinstatementFlag:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: "integer"
+        format: "int32"
+        
+    xml:
+      name: "revolvingDetails"

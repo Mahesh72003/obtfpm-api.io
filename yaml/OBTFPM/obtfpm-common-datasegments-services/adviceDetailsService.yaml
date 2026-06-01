@@ -1,0 +1,412 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service maintains advice details of a transaction."
+  version: "1.0.0"
+  title: "advice Details Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/advice/v1"
+tags:
+  - name: "adviceDetails"
+    description: "This service maintains advice details of a transaction."
+schemes:
+- "http"
+paths:
+  /advice:
+    post:
+      tags:
+      - "advice"
+      summary: "Add advice details for a transaction."
+      description: ""
+      operationId: "addAdviceDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/AdviceDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fftmapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/AdviceResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "Advice"
+      summary: "Modify advice details for a transaction."
+      description: ""
+      operationId: "modifyAdviceDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/AdviceDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fftmapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/AdviceResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+      - "advice"
+      summary: "Update advice Details for this transaction."
+      description: ""
+      operationId: "updateAdviceDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/AdviceDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fftmapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/AdviceResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "advice"
+      summary: "Delete advice Details for a transaction."
+      description: ""
+      operationId: "deleteAdviceDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/AdviceDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fftmapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/AdviceResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /advice/{domainId}:
+    get:
+      tags:
+      - "advice"
+      summary: "Retrieve advice Details for a given transaction"
+      description: ""
+      operationId: "getAdviceDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordId"
+        in: "query"
+        type: "string"
+        required: false        
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/AdviceDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /advice/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "advice"
+      summary: "Submit adviceDetails."
+      description: "Submit adviceDetails."
+      operationId: "submitAdviceDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the advice details have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the advice details have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the advice details have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the advice details have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the advice details have to be submitted"
+        required: true
+        type: "string"
+        
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fftmapping"
+              type: "string"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"        
+  /advice/delete/{domainId}/:
+    delete:
+      tags:
+        - "advice"
+      summary: "Delete adviceDetailsByDomainId"
+      description: "Delete adviceDetailsByDomainId"
+      operationId: "deleteAdviceDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the adviceDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  FFTDetails:
+    $ref: "../api/fftDetails.yaml#/definitions/FFTDetails" 
+  AdviceResponse:
+    $ref: "../api/adviceDetails.yaml#/definitions/AdviceResponse" 
+  AdviceDetailsModel:   
+    $ref: "../api/adviceDetails.yaml#/definitions/AdviceDetailsModel" 
+  AdviceDetailsDTO:
+    $ref: "../api/adviceDetails.yaml#/definitions/AdviceDetailsDTO"       

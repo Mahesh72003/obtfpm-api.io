@@ -1,0 +1,391 @@
+swagger: "2.0"
+info:
+  description: "common group message transaction details "
+  version: "1.0.0"
+  title: "Common Group Message Transaction details Service"
+host: "localhost:7001"
+basePath: "/v1/"
+tags:
+  - name: "commonGroupMessageTransactionDetails"
+    description: "This service maintains Common Group Message  details of a transaction."
+schemes:
+- "http"
+paths:
+  /commonGroupMessageTransactionDetails:
+    post:
+      tags:
+      - "commonGroupMessageTransactionDetails"
+      summary: "Add Common Group Message  details for a transaction."
+      description: ""
+      operationId: "addcommonGroupMessageTransactionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created fxmapping"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "commonGroupMessageTransactionDetails"
+      summary: "Modify Common Group Message  details for a transaction."
+      description: ""
+      operationId: "modifycommonGroupMessageTransactionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Common Group Message  details that need to be modified for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"         
+    patch:
+      tags:
+      - "commonGroupMessageTransactionDetails"
+      summary: "Update Common Group Message  details for this transaction."
+      description: ""
+      operationId: "updatecommonGroupMessageTransactionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Common Group Message  details that need to be updated for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "commonGroupMessageTransactionDetails"
+      summary: "Delete Common Group Message  details for a transaction."
+      description: ""
+      operationId: "deletecommonGroupMessageTransactionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        description: "Common Group Message  details that need to be deleted for a transaction."
+        required: true
+        schema:
+            $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"          
+  /commonGroupMessageTransactionDetails/{domainId}: 
+    get:
+      tags:
+      - "commonGroupMessageTransactionDetails"
+      summary: "Retrieve Common Group Message  details for a given transaction"
+      description: ""
+      operationId: "getcommonGroupMessageTransactionDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"       
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/CommonGroupMessageTransactionDetailsModel"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /commonGroupMessageTransactionDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "commonGroupMessageTransactionDetails"
+      summary: "Submit commonGroupMessageTransactionDetails."
+      description: "Submit commonGroupMessageTransactionDetails."
+      operationId: "submitcommonGroupMessageTransactionDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the commonGroupMessageTransactionDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the commonGroupMessageTransactionDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the commonGroupMessageTransactionDetails have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the commonGroupMessageTransactionDetails have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the commonGroupMessageTransactionDetails have to be submitted"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /commonGroupMessageTransactionDetails/delete/{domainId}/:
+    delete:
+      tags:
+        - "commonGroupMessageTransactionDetails"
+      summary: "Delete commonGroupMessageTransactionDetailsByDomainId"
+      description: "Delete commonGroupMessageTransactionDetailsByDomainId"
+      operationId: "deletecommonGroupMessageTransactionDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the commonGroupMessageTransactionDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  CommonGroupMessageTransactionDetailsModel:
+    $ref: "../api/commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageTransactionDetailsModel"

@@ -1,0 +1,182 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AdditionalDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      tracerRequired:
+        type: "string"
+      tracerFrequency:
+        type: "string"
+      tracerMedium:
+        type: "string"
+      tracerReceiverPartyType:
+        type: "string"
+      tracerStartDate:
+        type: "string"
+      tracerPreviousDate:
+        type: "string"
+      tracerNextDate:
+        type: "string"
+      interestAmount:
+        type: "number"
+      tenorType:
+        type: "string"
+      tenorBasis:
+        type: "string"
+      tenorStartDate:
+        type: "string"
+      tenorTransitDays:
+        type: "integer"
+        format: "int32"
+      financeRequired:
+        type: "string"
+      financeCcy:
+        type: "string"
+      financeAmount:
+        type: "number"
+      liqdPreshipmentCredit:
+        type: "string"
+      preshipmentCreditNo:
+        type: "string"
+      reimbursementDate:
+        type: "string"
+      billDueAmount:
+        type: "number"
+      billLiquidatedAmount:
+        type: "number"
+      statusCheckReqd:
+        type: "string"
+      operation:
+        type: "string"
+      stage:
+        type: "string"
+      immediateLiqdRequired:
+        type: "string"
+      autoLiquidation:
+        type: "string"
+      linkedToLoan:
+        type: "string"
+      advanceByLoan:
+        type: "string"
+      deferLiquidationMode:
+        type: "string"
+      liqdReferenceNumber:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      recordStat:
+        type: "string"
+      reimbusementDays:
+        type: integer
+      reimbusementToBeClaim:
+        type: string
+      preshipmentClaimAvailed:
+        type: string
+      preShipmentCreditRepay:
+        type: string
+      preshipmentCrOutstandingCurrency:
+        type: string
+      preshipmentCrOutstandingAmount:
+        type: integer
+      preshipmentCrRepayCurrency:
+        type: string
+      preshipmentCrRepayAmount:
+        type: integer
+      reimbusementAvailable:
+        type: string
+      reimbusementBank:
+        type: string
+      unlinkedFXRate:
+        type: number        
+      reimbusementAmount:
+        type: integer
+      reimbursementDays:
+        type: integer        
+      reimbusementCurrency:
+        type: string
+      acceptanceFromDate:
+        type: string
+      acceptanceToDate:
+        type: string
+      interestFromDate:
+        type: string
+      interestToDate:
+        type: string
+      usanceInterestCCY:
+        type: string
+      usanceInterestAmount:
+        type: integer
+      usanceInterestRate:
+        type: number
+      maturityDate:
+        type: string
+      tenorDays:
+        type: integer   
+      acceptanceDate:
+        type: string
+      acceptanceReceived:
+        type: string
+      otherBankChargeCCY1:
+        type: string
+      otherBankChargeAmount1:
+        type: number
+      otherBankChargeAmount2:
+        type: number
+      otherBankChargeCCY2:
+        type: string
+      otherBankChargeAmount3:
+        type: number
+      otherBankChargeCCY3:
+       type: string
+      otherBankProfitCCY1:
+        type: string
+      otherBankProfit2:
+        type: number
+      otherBankProfit1:
+        type: number
+      otherBankProfitCCY2:
+        type: string
+      otherBankProfit3:
+        type: number
+      otherBankProfitCCY3:
+       type: string
+      valueDate:
+       type: string
+      debitValueDate:
+       type: string
+      creditValueDate:
+       type: string
+      allowIntPrepmnt:
+        type: string
+      refundInt:
+        type: string
+      transferCollatFromLC:
+        type: string
+      assignedByUs:
+        type: string
+      tenorDescription:
+        type: string
+      futureFinDate:
+        type: "string"
+      futureFinAmnt:
+          type: "number"
+      otherBankChargeDesc1:
+       type: string
+      otherBankChargeDesc2:
+       type: string 
+      otherBankChargeDesc3:
+       type: string    
+    xml:
+      name: "AdditionalDetailsModel"

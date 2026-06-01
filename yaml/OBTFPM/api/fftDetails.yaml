@@ -1,0 +1,53 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  FFTDetails: 
+    properties: 
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      fftCode: 
+        type: string
+      fftDesc: 
+        type: string
+      fftType:
+        type: "string"
+      id:
+        type: "string"
+      domainType:
+        type: "string"
+      versionNum:
+        type: "integer"
+      recordStat:
+        type: "string"
+      receivedDescription:
+        type: "string"
+      discrepant:
+        type: "string"
+      serialNum:
+        type: "integer"        
+    type: object
+    required: 
+      - fftCode
+    xml: 
+      name: fftDetails
+  FFTDetailsDTO:
+    type: "object"
+    required:
+    - "domainId"
+    properties:
+      domainId:
+        type: "string"
+      ffts:
+        type: array
+        items:
+          $ref: "#/definitions/FFTDetails"
+    xml:
+      name: "FFTDetailsDTO" 

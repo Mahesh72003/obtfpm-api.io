@@ -1,0 +1,231 @@
+
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "Bookmark Widget Service"
+  version: "1.0.0"
+  title: "Bookmark Widget Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/widget/v1"
+consumes:
+  - "application/json"
+  - "application/xml"
+produces:
+  - "application/json"
+  - "application/xml"
+tags:
+  - name: widget
+    description: "API for Bookmark Widget service Operations"
+schemes:
+- "https"
+paths:
+  /widget:
+    post:
+      tags:
+        - widget
+      summary: Adds widget for a transaction.
+      description: ''
+      operationId: saveBookmarkDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: Widget that needs to be mapped to a transaction.
+          required: true
+          schema:
+            $ref: '#/definitions/WidgetDTO'
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+    get:
+      tags:
+        - widget
+      summary: Retrieve widget for a given transaction
+      description: ''
+      operationId: getAll
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "query"
+          required: false
+          type: "string"
+        - name: "rmId"
+          in: "query"
+          required: false
+          type: "string"
+        - name: "customerId"
+          in: "query"
+          required: false
+          type: "string"  
+        - name: "widgetName"
+          in: "query"
+          required: false
+          type: "string"
+        - name: "pinned"
+          in: "query"
+          required: false
+          type: "string"
+        - name: "customerName"
+          in: "query"
+          required: false  
+          type: "string"  
+        - name: "recordStat"
+          in: "query"
+          required: false
+          type: "string"
+          default: "O"
+      responses:
+         200:
+          description: "successful operation"
+          schema:
+            $ref: '#/definitions/WidgetDTO'
+         400:
+          description: "Malformed syntax."
+         401:
+          description: "Request does not have sufficient credentials."
+         403:
+          description: "Request is not authorized."
+         405:
+          description: "Invalid input"
+         500:
+          description: "Internal error"      
+    
+  /widget/{id}:
+    put:
+      tags:
+        - widget
+      summary: Modify widget for a transaction.
+      description: ''
+      operationId: modifyBookmarkDetails
+      consumes:
+        - application/json
+        - application/xml
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "id"
+          in: "path"
+          required: true
+          type: "string"  
+        - in: body
+          name: body
+          description: widget that needs to be modified for a transaction.
+          required: true
+          schema:
+            $ref: '#/definitions/WidgetDTO'
+      responses:
+         200:
+          description: "successful operation"
+         400:
+          description: "Malformed syntax."
+         401:
+          description: "Request does not have sufficient credentials."
+         403:
+          description: "Request is not authorized."
+         405:
+          description: "Invalid input"
+         500:
+          description: "Internal error"
+definitions:
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+externalDocs:
+  description: Find out more about Swagger
+  url: 'http://swagger.io'

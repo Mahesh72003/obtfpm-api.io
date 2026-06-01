@@ -1,0 +1,70 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ExtensibleDTO: 
+    properties: 
+      applicationId: 
+        type: string
+      dataReferenceKey: 
+        type: string
+      fieldData: 
+        items: 
+          $ref: "#/definitions/ExtensibleFieldModel"
+        type: array
+      fieldMetaDataVersion: 
+        type: string
+      id: 
+        type: string
+      uiKey: 
+        type: string
+    type: object
+    xml: 
+      name: ExtensibleDTO
+  ExtensibleFieldModel: 
+    properties: 
+      id: 
+        type: string
+      label: 
+        type: string
+      type: 
+        type: string
+      value: 
+        type: string
+    type: object
+    xml: 
+      name: ExtensibleFieldModel
+  ExtensibleInputDTO: 
+    properties: 
+      applicationId: 
+        type: string
+      dataReferenceKey: 
+        type: string
+      fieldData: 
+        type: string
+      fieldMetaDataVersion: 
+        type: string
+      id: 
+        type: string
+      uiKey: 
+        type: string
+    required: 
+      - uiKey
+      - dataReferenceKey
+    type: object
+    xml: 
+      name: ExtensibleInputDTO
+  ExtensibleResponseModel: 
+    properties: 
+      ExtensibleDTO: 
+        items: 
+          $ref: "#/definitions/ExtensibleDTO"
+        type: array
+    type: object
+    xml: 
+      name: ExtensibleResponseModel

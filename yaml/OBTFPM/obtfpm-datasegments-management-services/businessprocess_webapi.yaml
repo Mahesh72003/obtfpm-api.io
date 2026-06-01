@@ -1,0 +1,589 @@
+definitions: 
+  BindingResult: 
+    type: object
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object
+  KeyDto: 
+    type: object
+  ModListKeyDto: 
+    type: object
+  PagingDto: 
+    type: object
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "whf00bfw:9000"
+info: 
+  description: "You can find out more about Swagger at [swagger.io](http://swagger.io) and about data types at [Swagger Data Types](https://swagger.io/docs/specification/data-models/data-types/)"
+  title: "Business Process Service"
+  version: "1.0.0"
+paths:
+  /business-process-service/businessprocesses: 
+    get: 
+      description: "Get all valid Process Definition. This endpoints will be used to Get all valid business Process maintanence records."
+      operationId: getBusinessProcesses
+      parameters: 
+        - 
+          description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+          in: query
+          name: includecloseandunauth
+          required: false
+          type: boolean
+        - 
+          description: "offset is starting no of records to be fetched"
+          in: query
+          name: offset
+          required: false
+          type: integer
+        - 
+          description: "limit is maximum no of records to be fetched"
+          in: query
+          name: limit
+          required: false
+          type: integer
+        - 
+          description: "Business Process Code need to be set to fetch getall record"
+          in: query
+          name: businessProcessCode
+          required: false
+          type: string
+        - 
+          description: "Process Code need to be set to fetch getall record"
+          in: query
+          name: processCode
+          required: false
+          type: string
+        - 
+          description: "Life Cycle Code need to be set to fetch getall record"
+          in: query
+          name: lifeCycleCode
+          required: false
+          type: string
+        - 
+          description: "Business Product Code need to be set to fetch getall record"
+          in: query
+          name: businessProductCode
+          required: false
+          type: string
+        - 
+          in: query
+          name: authStatus
+          required: false
+          type: string
+        - 
+          in: query
+          name: recordStatus
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns message of succes or failure"
+          headers: 
+            Location: 
+              description: ""
+              type: string
+          schema: 
+            $ref: "../api/businessProcessStage.yaml#/definitions/ProcessCollection"
+            type: object
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Get all valid Process Definition."
+      tags: 
+        - businessprocesses 
+  /business-process-service/businessprocess: 
+    get: 
+      description: "Get all valid Process Definition. This endpoints will be used to Get all valid business Process maintanence records."
+      operationId: getAll
+      parameters: 
+        - 
+          description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+          in: query
+          name: includecloseandunauth
+          required: false
+          type: boolean
+        - 
+          description: "offset is starting no of records to be fetched"
+          in: query
+          name: offset
+          required: false
+          type: integer
+        - 
+          description: "limit is maximum no of records to be fetched"
+          in: query
+          name: limit
+          required: false
+          type: integer
+        - 
+          description: "Business Process Code need to be set to fetch getall record"
+          in: query
+          name: businessProcessCode
+          required: false
+          type: string
+        - 
+          description: "Process Code need to be set to fetch getall record"
+          in: query
+          name: processCode
+          required: false
+          type: string
+        - 
+          description: "Life Cycle Code need to be set to fetch getall record"
+          in: query
+          name: lifeCycleCode
+          required: false
+          type: string
+        - 
+          description: "Business Product Code need to be set to fetch getall record"
+          in: query
+          name: businessProductCode
+          required: false
+          type: string
+        - 
+          in: query
+          name: authStatus
+          required: false
+          type: string
+        - 
+          in: query
+          name: recordStatus
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns message of succes or failure"
+          headers: 
+            Location: 
+              description: ""
+              type: string
+          schema: 
+            $ref: "../api/businessProcessStage.yaml#/definitions/ProcessCollection"
+            type: object
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Get all valid Process Definition."
+      tags: 
+        - businessprocess
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Adds a new businessprocess Definition. Add additional information here for this endpoint."
+      operationId: saveRecord
+      parameters: 
+        - 
+          description: "Request Body that contains data required for creating a new Process Definition"
+          in: body
+          name: "business Process"
+          required: true
+          schema: 
+            $ref: "../api/businessProcessStage.yaml#/definitions/ProcessModel"
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created  Process Definition"
+          headers: 
+            Location: 
+              description: "URL of newly created  Process Definition"
+              type: string
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Adds a new businessprocess Definition."
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{businessProcessCode}/advices:
+    get: 
+      description: "Retrieves the advices associated with the specified Process Definition"
+      operationId: getAdvicesBybusinessprocesscode
+      parameters: 
+        - 
+          description: "businessProcessCode of the Process Definition that needs to be fetched"
+          in: path
+          name: businessProcessCode
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns the Process Definition advices list based on given id."
+          schema: 
+            $ref: "../api/adviceDetails.yaml#/definitions/AdviceCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves the advices associated with the specified Process Definition"
+      tags: 
+        - businessprocess
+  
+  /business-process-service/businessprocess/{businessProcessCode}/checklists:
+    get: 
+      description: "Retrieves the checklists associated with the specified process Definition"
+      operationId: getChecklistBybusinessprocesscode
+      parameters: 
+        - 
+          description: "Id of the process Definition that needs to be fetched"
+          in: path
+          name: businessProcessCode
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns the process Definition check list based on given id."
+          schema: 
+            $ref: "../api/checklist.yaml#/definitions/CheckListCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves the checklists associated with the specified process Definition"
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{businessProcessCode}/clauses:
+    get: 
+      description: "Retrieves the clauses associated with the specified process Definition"
+      operationId: getClauseBybusinessprocesscode
+      parameters: 
+        - 
+          description: "businessProcessCode of the process Definition that needs to be fetched"
+          in: path
+          name: businessProcessCode
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns the process Definition clause list based on given id."
+          schema: 
+            $ref: "../api/clauseDetails.yaml#/definitions/ClauseCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves the clauses associated with the specified process Definition"
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{businessProcessCode}/documents: 
+    get: 
+      description: "Retrieves the s associated with the specified Process Definition"
+      operationId: getDocumentsBybusinessprocesscode
+      parameters: 
+        - 
+          description: "businessProcessCode of the Process Definition that needs to be fetched"
+          in: path
+          name: businessProcessCode
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns the Process Definition document list based on given id."
+          schema: 
+            $ref: "../api/documents.yaml#/definitions/DocumentCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves the documents associated with the specified Process Definition"
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{id}: 
+    delete: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Deletes the process definition identified by given ID. Add additional information here for the this endpoint."
+      operationId: delete
+      parameters: 
+        - 
+          description: "id of the process definition Maintenance"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: "Request body contain Modification no of process definition Maintenance which need to be deleted\""
+          in: body
+          name: "business Process"
+          required: true
+          schema: 
+            $ref: "#/definitions/ModListKeyDto"
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Successful operation."
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Deletes the process definition identified by given ID."
+      tags: 
+        - businessprocess
+    get: 
+      description: "Retrieves the businessprocess  by id. Add additional information here for the this endpoint."
+      operationId: getById
+      parameters: 
+        - 
+          description: "id of the Process Definition that needs to be fetched"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: "version of the Process Definition that needs to be fetched"
+          in: query
+          name: version
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns the Process Definition based on given id."
+          schema: 
+            $ref: "../api/businessProcessStage.yaml#/definitions/TfpmProcessWrapperDTO"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrieves the businessprocess Definition  by id."
+      tags: 
+        - businessprocess
+    put: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Update an existing Process Definition. Add additional information here for the this endpoint."
+      operationId: modifyRecord
+      parameters: 
+        - 
+          description: "id of the Process Definition that need to be updated"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: "Request Body that contains data required for updating an existing Process Definition"
+          in: body
+          name: processModel
+          required: true
+          schema: 
+            $ref: "../api/businessProcessStage.yaml#/definitions/ProcessModel"
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns updated Process Definition"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Update an existing Process Definition."
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{id}/approve: 
+    patch: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Authorize the businessprocess identified by given ID."
+      operationId: authorize
+      parameters: 
+        - 
+          description: "Id of the business Process Maintenance"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: "Request body contain business Process and Modification no of business Process Maintenance which need to be authorized\""
+          in: body
+          name: "business Process"
+          required: true
+          schema: 
+            $ref: "#/definitions/ModListKeyDto"
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Successful operation."
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Authorize the businessprocess by given ID."
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{id}/unauthorized: 
+    get: 
+      description: "Retrives the process Definition unauthorized records identified by given ID."
+      operationId: authQuery
+      parameters: 
+        - 
+          description: "Id of the process Definition that needs to be fetched"
+          in: path
+          name: id
+          required: true
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Returns the process Definition based on given id."
+          schema: 
+            $ref: "../api/businessProcessStage.yaml#/definitions/ProcessCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Retrives the process Definition unauthorized records by given ID."
+      tags: 
+        - businessprocess
+  /business-process-service/businessprocess/{id}/{action}: 
+    patch: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Close/reopen the business process identified by given ID."
+      operationId: performCloseAndReopen
+      parameters: 
+        - 
+          description: "action of the business process Maintenance"
+          in: path
+          name: action
+          required: true
+          type: string
+        - 
+          description: "Id of the business process Maintenance"
+          in: path
+          name: id
+          required: true
+          type: string
+        - 
+          description: "Request body contain business process and Modification no of business process Maintanence which need to be deleted\""
+          in: body
+          name: businessprocess
+          required: true
+          schema: 
+            $ref: "#/definitions/KeyDto"
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: "Successful operation."
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        500: 
+          description: "Internal error"
+      summary: "Close/reopen the business process by given ID."
+      tags: 
+        - businessprocess
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    description: "API for business Process Operations"
+    name: BusinessProcessAPI

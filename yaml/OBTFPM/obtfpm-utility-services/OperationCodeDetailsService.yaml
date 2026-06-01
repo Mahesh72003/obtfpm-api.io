@@ -1,0 +1,78 @@
+
+basePath: /tradeFinance/operationcodedetails-services
+host: "localhost:7001"
+info: 
+  title: "Operation Code Details Microservice"
+  version: "1.0.0"
+paths: 
+  /operationcodedetails: 
+    get: 
+      description: "Service for getting Operation Code details for a product and operation code"
+      operationId: getoperationcodedetails
+      parameters: 
+        - 
+          in: query
+          name: operationCode
+          required: true
+          type: string
+        - 
+          in: query
+          name: productCode
+          required: true
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/productDetails.yaml#/definitions/OperationCodeDetails"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting operation types"
+      tags: 
+        - operationcodedetails
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: operationCodeDetailsService

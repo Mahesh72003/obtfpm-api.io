@@ -1,0 +1,28 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: "1.0.0"
+paths: {}
+definitions:
+  CustomerQueryResponseDTO:
+    type: "object"
+    properties:
+      customerNo:
+        type: string
+      customerName:
+        type: string
+      customerDispatchPreference:
+        type: string
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"

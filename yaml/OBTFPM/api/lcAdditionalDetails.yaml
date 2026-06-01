@@ -1,0 +1,68 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LetterOfCreditAdditionalDetailsModelDTO:
+    type: "object"
+    $ref: "#/definitions/LetterOfCreditAdditionalDetailsModel"
+  LetterOfCreditAdditionalDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      transferDate:
+        type: "string"
+      allowSubsDocReq:
+        type: "string"
+      transferAmount: 
+        type: "number"
+      transferCurrencyCode:
+        type: "string"
+      creditAvailableWith:
+        type: "string"
+      condForBeneficiary:
+        type: "string"
+      condForRecBank:
+        type: "string"
+      narrative:
+        type: "string"
+      preAdviceDsc:
+        type: "string"
+      shipmentFrom:
+        type: "string"
+      shipmentTo:
+        type: "string"
+      shipmentMarks:
+        type: "string"
+      fromRef:
+        type: "string"
+      toRef:
+        type: "string"
+      shipmentDetails:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+      latestVersionNumber:
+        type: "string"
+      latestVersionSeqNumber:
+        type: "string"
+
+    xml:
+      name: "LetterOfCreditAdditionalDetailsModel"
+  LetterOfCreditAdditionalDetailsDTO:
+    type: "object"
+    properties:
+      letterOfCreditAdditionalDetails:
+        $ref: "#/definitions/LetterOfCreditAdditionalDetailsModel"
+    xml:
+      name: "LetterOfCreditAdditionalDetailsDTO"

@@ -1,0 +1,171 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DocumentsModel:
+    type: object
+    properties:
+      documentCode:
+        type: string
+      noOfCopies:
+        type: number
+      noOfOriginals:
+        type: string
+      documentDescription:
+        type: string
+      documentName:
+        type: string
+      documentTypeCode:
+        type: string
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+      id:
+        type: string
+      domainType:
+        type: string
+      documentReferenceNumber:
+        type: string
+      receivedOriginal:
+        type: string
+      receivedCopy:
+        type: number
+      receivedDocumentDescription:
+        type: string
+      discrepant:
+        type: string
+      documentDate:
+        type: string
+      serialNum:
+        type: integer
+      receivedSecondOriginal:
+        type: string
+      receivedSecondCopy:
+        type: number
+      reimBankCopy:
+        type: number
+      coverLetterRefNumber:
+        type: string
+      coverLetterDate:
+        type: string
+      isExisting:
+        type: string
+      validateShippingGuarantee:
+        type: string
+      billOfLadingDoc:
+        type: string
+      documentRequired:
+        type: string
+      clauses:
+        type: array
+        items:
+          $ref: './clauseDetails.yaml#/definitions/ClausesModel'
+    xml:
+      name: DocumentsModel
+  DocumentDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      branchCode:
+        type: string
+      documents:
+        type: array
+        items:
+          $ref: '#/definitions/DocumentsModel'
+    xml:
+      name: DocumentDTO
+      
+  DocumentDetailsModel: 
+    properties: 
+      documentRefId: 
+        type: string
+    type: object
+    xml: 
+      name: DocumentDetailsModel
+  DocumentLinkageDTO: 
+    properties: 
+      documents: 
+        items: 
+          $ref: "#/definitions/DocumentDetailsModel"
+        type: array
+      domainId: 
+        type: string
+    type: object
+    xml: 
+      name: DocumentLinkageDTO
+  DocumentModel: 
+    description: "Document model"
+    properties: 
+      documentTypeCategory: 
+        description: documentTypeCategory
+        type: string
+      documentTypeDesc: 
+        description: documentTypeDesc
+        maxLength: 255
+        minLength: 0
+        type: string
+      documentTypeName: 
+        description: documentTypeName
+        type: string
+      eventId: 
+        description: eventId
+        maxLength: 36
+        minLength: 0
+        type: string
+      mandatory: 
+        default: false
+        description: mandatory
+        type: boolean
+      originalRequired: 
+        description: originalRequired
+        maxLength: 1
+        minLength: 0
+        type: string
+      status: 
+        $ref: "./transactionControllerDetails.yaml#/definitions/TransactionControllerStatus"
+      uploadType: 
+        description: uploadType
+        type: string
+      versioning: 
+        description: versioning
+        maxLength: 1
+        type: string
+      businessProcessStageId: 
+        description: businessProcessStageId
+        maxLength: 36
+        minLength: 0
+        type: string
+      businessProductList: 
+        description: "business Product List"
+        items: 
+          $ref: "./businessProcessStage.yaml#/definitions/BusinessProductModel"
+        type: array
+      id: 
+        description: "id of the advice"
+        maxLength: 36
+        minLength: 0
+        type: string         
+    required: 
+      - documentTypeName
+      - businessProductList
+    type: object      
+  DocumentCollection: 
+    description: "Collection of Documents."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/DocumentModel"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object    
+    
+  PagingDto:
+    type: object      

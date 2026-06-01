@@ -1,0 +1,155 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  completedTaskDetails: 
+      type: object
+      properties: 
+        taskId: 
+          description: ""
+          type: string
+        functionId: 
+          description: ""
+          type: string
+        title: 
+          description: ""
+          type: string
+        branchCode: 
+          description: ""
+          type: string
+        status: 
+          description: ""
+          type: string
+  completedTaskDetailsList: 
+    description: "Collection of completedTaskDetails."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/completedTaskDetails"
+        type: array
+    type: object
+  TfpmTmProcRuleDefDTO: 
+    allOf: 
+    - $ref: "#/definitions/GenericDto"
+    - type: object
+      properties: 
+        amtRangeId: 
+          description: ""
+          type: string
+        approvalCode: 
+          description: ""
+          type: string
+        aprLvlId: 
+          description: ""
+          type: string
+        branchCode: 
+          description: ""
+          type: string
+        ccy: 
+          description: ""
+          type: string
+        customerId: 
+          description: ""
+          type: string
+        priority: 
+          description: ""
+          type: number
+        processCode: 
+          description: ""
+          type: string
+    type: object
+  TfpmTmProcRuleAmtrngCollection: 
+    description: "Collection of procruleamtrng."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/TfpmTmProcRuleAmtrngDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  TfpmTmProcRuleAmtrngDTO: 
+    allOf: 
+    - $ref: "#/definitions/GenericDto"
+    - type: object
+      properties: 
+        amountRange: 
+          description: ""
+          type: string
+        processCode: 
+          description: ""
+          type: string
+        rangeBegin: 
+          description: ""
+          type: number
+        rangeEnd: 
+          description: ""
+          type: number
+    type: object
+  TfpmTmProcRuleApprlvlCollection: 
+    description: "Collection of procruleapprlvl."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/TfpmTmProcRuleApprlvlDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  TfpmTmProcRuleApprlvlDTO: 
+    allOf: 
+    - $ref: "#/definitions/GenericDto"
+    - type: object
+      properties: 
+        aprovalCount: 
+          description: ""
+          type: number
+        description: 
+          description: ""
+          type: string
+        levelCode: 
+          description: ""
+          type: string
+        processCode: 
+          description: ""
+          type: string
+    type: object
+  TfpmTmProcRuleDefCollection: 
+    description: "Collection of procruledef."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/TfpmTmProcRuleDefDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  TfpmTmProcRuleDefWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmProcRuleDefDTO"
+    
+  TfpmTmProcRuleApprlvlWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmProcRuleApprlvlDTO"    
+  TfpmTmProcRuleAmtrngWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmProcRuleAmtrngDTO"
+            
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object
+  PagingDto:
+    type: "object"             

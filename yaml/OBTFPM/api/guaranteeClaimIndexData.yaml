@@ -1,0 +1,95 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  GuaranteeClaimIndexModelDTO:
+    type: "object"
+    $ref: "#/definitions/GuaranteeClaimIndexDataModel"
+  GuaranteeClaimIndexDataModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"  
+      msgIndex:
+        type: "string"
+      customerReferenceNumber:  
+        type: "string"
+      customerBusinessReference: 
+        type: "string"
+      undertakingNo:
+        type: "string"
+      fileIdentification:
+        type: "string"
+      customerIdentifier:
+        type: "string"
+      processingBankIdentifier:
+        type: "string"
+      leadBankIdentifier:
+        type: "string"
+      bankReferenceNo:
+        type: "string"
+      bankBusinessReference:
+        type: "string"  
+      transactionReferenceNumber:
+        type: "string" 
+      amountClaimed:
+        type: "string" 
+      extendOrPayInstructions:
+        type: "string" 
+      dateOfExtendOrPayRequest:
+        type: "string" 
+      newValidityExpiryDate:
+        type: "string"        
+      msgCreationDt:
+        type: "string"
+      chargeAccount:
+        type: "string"
+      customerContact:
+        type: "string"
+      corporateToBankInfo:
+        type: "string"
+      settlementAccount:
+        type: "string"
+      dateOfIssue:
+        type: "string"
+      issuer:
+        type: "string"
+      undertakingAmt:
+        type: "string"
+      proprietaryMessage:
+        type: "string"
+      swiftMessageType:
+          type: "string"
+      subMsgType:
+        type: "string"
+      isDebitAccNoValid:
+        type: "string"
+      isSettlementValid:
+        type: "string"
+      isDebitAccNoSimulated:
+        type: "string"
+      isSettlementAccNoSimulated:
+        type: "string"
+      alternativeChargesAccount:
+        type: "string"
+    xml:
+      name: "GuaranteeClaimIndexDetailsModel"     
+  GuaranteeClaimIndexDataDTO:
+    type: "object"
+    properties:
+      guaranteeClaimIndexData:
+        $ref: "#/definitions/GuaranteeClaimIndexDataModel"
+    xml:
+      name: "GuaranteeClaimIndexDataDTO"

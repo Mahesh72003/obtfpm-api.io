@@ -1,0 +1,46 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfcTmRekeyConfigDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        fieldOrder:
+          type: number
+          description: ""
+        processCode:
+          type: string
+          description: ""
+        field:
+          type: string
+          description: ""    
+  TfcTmRekeyConfigCollection: 
+    description: "Collection of rekeyconfig."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfcTmRekeyConfigDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  TfcTmRekeyConfigWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfcTmRekeyConfigDTO"       
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"         

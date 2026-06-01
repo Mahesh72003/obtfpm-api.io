@@ -1,0 +1,406 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service maintains customer instruction details of a transaction."
+  version: "1.0.0"
+  title: "customer instruction Details Service"
+host: "localhost:7001"
+basePath: "/tradeFinance/customerInstruction/v1"
+tags:
+  - name: "customerInstructionDetails"
+    description: "This service maintains customer instruction details of a transaction."
+schemes:
+- "http"
+paths:
+  /customerInstruction:
+    post:
+      tags:
+      - "customerInstruction"
+      summary: "Add customerInstruction details for a transaction."
+      description: ""
+      operationId: "addCustomerInstructionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/CustomerInstructionDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created customerInstruction mapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/CustomerInstructionDetailsResponse"
+        405:
+          description: "Invalid input"
+    put:
+      tags:
+      - "customerInstruction"
+      summary: "Modify customerInstruction details for a transaction."
+      description: ""
+      operationId: "modifyCustomerInstructionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/CustomerInstructionDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL for updating customerInstruction mapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/CustomerInstructionDetailsResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+      - "customerInstruction"
+      summary: "Update customerInstruction Details for this transaction."
+      description: ""
+      operationId: "updateCustomerInstructionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/CustomerInstructionDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL for modifying customerInstruction mapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/CustomerInstructionDetailsResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+      - "customerInstruction"
+      summary: "Delete customerInstruction Details for a transaction."
+      description: ""
+      operationId: "deleteCustomerInstructionDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "#/definitions/CustomerInstructionDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL for deleting customerInstruction mapping"
+              type: "string"
+          schema:
+            $ref: "#/definitions/CustomerInstructionDetailsResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /customerInstruction/{domainId}:
+    get:
+      tags:
+      - "customerInstruction"
+      summary: "Retrieve customerInstruction Details for a given transaction"
+      description: ""
+      operationId: "getCustomerInstructionDetailsByDomainId"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false       
+      - name: "recordStat"
+        in: "query"
+        type: "string"
+        required: false
+        default: "W"
+      - name: "domainId"
+        in: "path"
+        description: "Status values that need to be considered for filter"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+              $ref: "#/definitions/CustomerInstructionDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /customerInstruction/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    patch:
+      tags:
+        - "customerInstruction"
+      summary: "Submit customerInstruction Details."
+      description: "Submit customerInstruction Details."
+      operationId: "submitCustomerInstructionDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the customerInstruction details have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "domainId for which the customerInstruction details have to be submitted"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "domainId for which the customerInstruction details have to be submitted"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the customerInstruction details have to be submitted"
+        required: true
+        type: "integer"
+        format: "int32"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the customerInstruction details have to be submitted"
+        required: true
+        type: "string"
+        
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL for submitting customerInstruction mapping"
+              type: "string"
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"        
+  /customerInstruction/delete/{domainId}/:
+    delete:
+      tags:
+        - "customerInstruction"
+      summary: "Delete customerInstruction DetailsByDomainId"
+      description: "Delete customerInstruction DetailsByDomainId"
+      operationId: "deleteCustomerInstructionDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the customerInstruction Details have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+definitions:
+  CustomerInstructionDetailsResponse:
+    $ref: "../api/customerInstructionDetails.yaml#/definitions/CustomerInstructionDetailsResponse" 
+  CustomerInstructionDetailsModel:   
+    $ref: "../api/customerInstructionDetails.yaml#/definitions/CustomerInstructionDetailsModel" 
+  CustomerInstructionDetailsDTO:
+    $ref: "../api/customerInstructionDetails.yaml#/definitions/CustomerInstructionDetailsDTO"

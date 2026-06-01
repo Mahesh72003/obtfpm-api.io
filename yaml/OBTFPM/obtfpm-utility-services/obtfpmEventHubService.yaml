@@ -1,0 +1,86 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service tracks all events happening for a given Trade Finance transaction.
+
+This Microservice contains API's to,
+
+1) Track events
+2) Retrieve events for a give application number."
+  version: "1.0.0"
+  title: "OBTFPM Event Hub Service"
+host: "localhost:7001"
+tags:
+  - name: "OBTFPM Event Hub Service"
+    description: "This is the event hub service of OBTFPM."
+schemes:
+- "http"
+
+paths:
+  /eventhub:
+    post:
+      tags:
+      - "eventhub"
+      summary: "API to event hub interface of OBTFPM mid-office"
+      description: ""
+      operationId: "post"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/events.yaml#/definitions/eventInput"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+        405:
+          description: "Invalid input"
+    get:
+      tags:
+      - "eventhub"
+      summary: "API to query event details from OBTFPM mid-office for a given application number."
+      description: ""
+      operationId: "query"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+        - name: "applicationNumber"
+          in: "query"
+          required: false
+          type: "string"
+        - name: "externalSystemId"
+          in: "query"
+          required: false
+          type: "string"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/eventTrailDetails.yaml#/definitions/eventTrailCollection"
+        405:
+          description: "Invalid input"

@@ -1,0 +1,369 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the Split Settlement details of a given Trade Finance Transaction. This Microservice contains API's to,
+
+1) Record the Split Settlements data segments for a given Trade Finance Transaction.
+2) Update the Split Settlements data segments for a given Trade Finance Transaction. "
+  version: "1.0.1"
+  title: "Split SettlementDetails REST service"
+host: "localhost:7001"
+basePath: "/tradeFinance/splitsettlement/v1"
+tags:
+  - name: SplitSettlementDetails
+    description: "API for Split SettlementDetails service Operations"
+schemes:
+- "https"
+paths:
+  /splitSettlementDetails:
+    post:
+      tags:
+        - SplitSettlementDetails
+      summary: Adds Split SettlementDetails for a transaction.
+      description: ''
+      operationId: addSplitSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: body
+        name: body
+        description: Split SettlementDetails that needs to be mapped to a transaction.
+        required: true
+        schema:
+          $ref: "../api/splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsDTO"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created collateral"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+  /splitSettlementDetails/{domainId}:
+    put:
+      tags:
+        - SplitSettlementDetails
+      summary: Modify split settlementDetails for a transaction.
+      description: ''
+      operationId: modifySplitSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: Split SettlementDetails that needs to be modified for a transaction.
+          required: true
+          schema:
+            $ref: "../api/splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsDTO"
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+        - SplitSettlementDetails
+      summary: Update split settlementDetails for this transaction.
+      description: ''
+      operationId: updateSplitSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: SplitSettlementDetails that needs to be updated for a transaction.
+          required: true
+          schema:
+            $ref: "../api/splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsDTO"
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+        - SplitSettlementDetails
+      summary: Delete split settlementDetails for a transaction.
+      description: ''
+      operationId: deleteSplitSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  
+    get:
+      tags:
+        - SplitSettlementDetails
+      summary: Retrieve split settlementDetails for a given transaction
+      description: ''
+      operationId: getSplitSettlementDetailsByDomainId
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "recordStat"
+          in: "query"
+          type: "string"
+          required: false
+          default: "W"
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "../api/splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /splitSettlementDetails/final/{domainId}:
+    post:
+      tags:
+        - SplitSettlementDetails
+      summary: "Submit Split SettlementDetails."
+      description: "Submit Split SettlementDetails."
+      operationId: "submitSplitSettlementDetails"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the split SettlementDetails have to be retrieved"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"  
+    

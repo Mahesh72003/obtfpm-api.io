@@ -1,0 +1,519 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : obtfpm
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service is used to generate tokens for security in OBTFPM.
+
+Exposes API's to,
+1) It allows token generator algorithms to be configured for individual entities
+2) Use the configured token generator algorithm to generate tokens for the entities
+3) API's to validate the incoming token." 
+ version: "1.0.0"
+ title: "obtfpm-token-management-services Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "obtfpm-token-management-services"
+   description: "This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM.This is a service to maintain different token generators in OBTFPM."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../obtfpm-token-management-services
+
+ /obtfpm-token-management-services:
+  post:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Adds a new obtfpm-token-management-services."
+   description: "Adds a new obtfpm-token-management-services. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "obtfpm-token-management-services" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new obtfpm-token-management-services" 
+      required: true
+      schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/TfcTmTokenMasterDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created obtfpm-token-management-services" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Get all valid obtfpm-token-management-services."
+   description:  "Get all valid obtfpm-token-management-services. This endpoints will be used to Get all valid obtfpm-token-management-services maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: algorithm
+     required: false
+     type: string
+   - in: query
+     name: entityCode
+     required: false
+     type: string
+   - in: query
+     name: entityDesc
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/TfcTmTokenMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../obtfpm-token-management-services/xxx
+#   DELETE    .../obtfpm-token-management-services/xxx
+#   GET       .../obtfpm-token-management-services/xxx
+#   GET       .../obtfpm-token-management-services/xxx?version=latestrecord
+#   GET       .../obtfpm-token-management-services/xxx?version=1
+
+ /obtfpm-token-management-services/{id}:
+  put:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Update an existing obtfpm-token-management-services."
+   description:  "Update an existing obtfpm-token-management-services."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the obtfpm-token-management-services Maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpm-token-management-services"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing obtfpm-token-management-services"
+      required: true
+      schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/TfcTmTokenMasterDTO"
+   responses:
+    200:
+     description: "Returns updated obtfpm-token-management-services"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Retrieves the obtfpm-token-management-services by ID."
+   description:  "Retrieves the obtfpm-token-management-services by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the obtfpm-token-management-services based on given id."
+     schema:
+      $ref: "../api/tokenMasterDetails.yaml#/definitions/TfcTmTokenMasterWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Deletes the obtfpm-token-management-services identified by given ID."
+   description:  "Deletes the obtfpm-token-management-services identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpm-token-management-services maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpm-token-management-services"
+      in: "body"
+      description: Request body contain obtfpm-token-management-services and Modification no of obtfpm-token-management-services maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../obtfpm-token-management-services/xxx/approve
+
+ /obtfpm-token-management-services/{id}/approve:
+  patch:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Authorize the obtfpm-token-management-services by given ID."
+   description:  "Authorize the obtfpm-token-management-services identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpm-token-management-services maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpm-token-management-services"
+      in: "body"
+      description: Request body contain obtfpm-token-management-services and Modification no of obtfpm-token-management-services maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../obtfpm-token-management-services/xxx/close
+ /obtfpm-token-management-services/{id}/close:
+  patch:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Close the obtfpm-token-management-services by given ID."
+   description:  "Close the obtfpm-token-management-services identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpm-token-management-services maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpm-token-management-services"
+      in: "body"
+      description: Request body contain obtfpm-token-management-services and Modification no of obtfpm-token-management-services maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../obtfpm-token-management-services/xxx/reopen
+
+ /obtfpm-token-management-services/{id}/reopen:
+  patch:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "reopen the obtfpm-token-management-services by given ID."
+   description:  "reopen the obtfpm-token-management-services identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the obtfpm-token-management-services maintenance"
+      required: true
+      type: "string"
+    - name: "obtfpm-token-management-services"
+      in: "body"
+      description: Request body contain obtfpm-token-management-services and Modification no of obtfpm-token-management-services maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../obtfpm-token-management-services/xxx/unauthorized
+
+ /obtfpm-token-management-services/{id}/unauthorized:
+  get:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Retrives the obtfpm-token-management-services by given ID."
+   description:  "Retrives the obtfpm-token-management-services identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the obtfpm-token-management-services based on given id."
+     schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/TfcTmTokenMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../obtfpm-token-management-services/xxx/history
+
+ /obtfpm-token-management-services/{id}/history:
+  get:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Retrives the obtfpm-token-management-services by given ID."
+   description:  "Retrives the obtfpm-token-management-services by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the obtfpm-token-management-services based on given id."
+     schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/TfcTmTokenMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+ /obtfpm-token-management-services/retrieveToken/:
+  post:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Adds a new obtfpm-token-management-services."
+   description: "Adds a new obtfpm-token-management-services. Add additional information here for this endpoint."
+   operationId: "retrieveToken"
+   parameters:
+    - name: "obtfpm-token-management-services" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new obtfpm-token-management-services" 
+      required: true
+      schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/tokenGeneratorInput"
+   responses:
+    200: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created obtfpm-token-management-services" 
+       type: "string"
+     schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/tokenGeneratorOutput"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /obtfpm-token-management-services/validateToken/:
+  post:
+   tags:
+    - "obtfpm-token-management-services"
+   summary: "Adds a new obtfpm-token-management-services."
+   description: "Adds a new obtfpm-token-management-services. Add additional information here for this endpoint."
+   operationId: "validateToken"
+   parameters:
+    - name: "obtfpm-token-management-services" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new obtfpm-token-management-services" 
+      required: true
+      schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/tokenGeneratorInput"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created obtfpm-token-management-services" 
+       type: "string"
+     schema:
+       $ref: "../api/tokenMasterDetails.yaml#/definitions/tokenGeneratorOutput"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"          
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ BindingResult:
+  type: object
+ ResponseDtoWrapper:
+  type: object

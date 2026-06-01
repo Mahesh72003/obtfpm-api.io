@@ -1,0 +1,72 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ AmendmentDocumentDetailModel: 
+    properties: 
+      amendmentStatus: 
+        type: string
+      initialClauses: 
+        items: 
+          $ref: "./clauseDetails.yaml#/definitions/ClausesModel"
+        type: array
+      initialDiscrepant: 
+        type: string
+      initialDocumentCode: 
+        type: string
+      initialDocumentDescription: 
+        type: string
+      initialDocumentName: 
+        type: string
+      initialDocumentReferenceNumber: 
+        type: string
+      initialDocumentTypeCode: 
+        type: string
+      initialDomainType: 
+        type: string
+      initialNoOfCopies: 
+        type: number
+      initialNoOfOriginals: 
+        type: string
+      initialReceivedCopy: 
+        type: number
+      initialReceivedDocumentDescription: 
+        type: string
+      initialReceivedOriginal: 
+        type: string
+      latestClauses: 
+        items: 
+          $ref: "./clauseDetails.yaml#/definitions/ClausesModel"
+        type: array
+      latestDiscrepant: 
+        type: string
+      latestDocumentCode: 
+        type: string
+      latestDocumentDescription: 
+        type: string
+      latestDocumentName: 
+        type: string
+      latestDocumentReferenceNumber: 
+        type: string
+      latestDocumentTypeCode: 
+        type: string
+      latestDomainType: 
+        type: string
+      latestNoOfCopies: 
+        type: number
+      latestNoOfOriginals: 
+        type: string
+      latestReceivedCopy: 
+        type: number
+      latestReceivedDocumentDescription: 
+        type: string
+      latestReceivedOriginal: 
+        type: string
+    type: object
+    xml: 
+      name: amendmentDocumentDetailsSummary

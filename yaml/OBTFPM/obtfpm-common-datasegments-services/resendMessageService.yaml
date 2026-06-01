@@ -1,0 +1,707 @@
+basePath: /tradeFinance/resendMessage/v1
+definitions: 
+  ResendMessageMasterModel:
+    $ref: "../api/resendMessageMasterModel.yaml#/definitions/ResendMessageMasterModel"
+  ResendMessageDetails: 
+    $ref: "../api/resendMessageDetails.yaml#/definitions/ResendMessageDetailsModel"
+  PriceMappingDetails: 
+    $ref: "../api/pricingDetails.yaml#/definitions/PricingDetailDTO"
+externalDocs: 
+  description: "Find out more about Swagger"
+  url: "http://swagger.io"
+host: "localhost:7001"
+info: 
+  description: "Service for resendMessage."
+  title: "ResendMessage Service"
+  version: "1.0.0"
+paths:
+  /resendMessage:
+    get: 
+      description: "getAll"
+      operationId: getAll
+      parameters: 
+      - name: includecloseandunauth
+        in: query
+        description: includecloseandunauth need to be set to fetch summary record, defult value is false
+        required: false
+        type: boolean
+      - name: offset
+        in: query
+        description: offset is starting no of records to be fetched
+        required: false
+        type: integer
+      - name: limit
+        in: query
+        description: limit is maximum no of records to be fetched
+        required: false
+        type: integer
+      - description: "Product Type"
+        in: query
+        name: productType
+        required: false
+        type: string
+      - description: "Customer No"
+        in: query
+        name: customerNo
+        required: false
+        type: string
+      - description: "Contract Reference Number"
+        in: query
+        name: contractRefNo
+        required: false
+        type: string
+      - description: "Record Stat"
+        in: query
+        name: recordStat
+        required: false
+        type: string
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResendMessageCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve ResendMessage details for a mail messsage."
+      tags: 
+        - resendMessage 
+        
+    delete: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "deleteResendMessage"
+      operationId: deleteResendMessage
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "ResendMessage Delete"
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/ResendMessageMasterModel"
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        200: 
+          description: "successful operation"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Deletes ResendMessage details for a mail message."
+      tags: 
+        - resendMessage
+    patch: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Update ResendMessage details for a mail message."
+      operationId: modifyResendMessage
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "ResendMessage Update"
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/ResendMessageMasterModel"
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Update resendmessage details for mail message."
+      tags: 
+        - resendMessage
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "saveResendMessage"
+      operationId: saveResendMessage
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "ResendMessage details that needs to be mapped to a transaction."
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/ResendMessageMasterModel"
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        201: 
+          description: "successful operation"
+          headers: 
+            Location: 
+              description: "URL of newly created resendmessagemapping"
+              type: string
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405: 
+          description: "Invalid input"
+      summary: "Adds resendmessage details for a mail message."
+      tags: 
+        - resendMessage
+    put: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "updateResendMessage"
+      operationId: updateResendMessage
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          description: "Modify ResendMessage"
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "#/definitions/ResendMessageMasterModel"
+      produces: 
+        - application/xml
+        - application/json
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Modifies resendMessage details for a transaction."
+      tags: 
+        - resendMessage
+  ? "/resendMessage/{id}"
+  : 
+    get: 
+      description: "getResendMessageByDomainId"
+      operationId: getResendMessageByDomainId
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          description: "Record Status"
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          default: U
+          description: "Auth Status"
+          in: query
+          name: authStat
+          required: false
+          type: string
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: "Id for which the resend message details have to be retrieved"
+          in: path
+          name: id
+          required: true
+          type: string
+        -
+          default: latest
+          description: "version of the record"
+          in: query
+          name: version
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResendMessageCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve ResendMessage details for a mail messsage."
+      tags: 
+        - resendMessage
+  /resendMessage/{domainId}:
+    delete:
+      tags:
+        - "resendMessage"
+      summary: "Delete ResendMessageByDomainId"
+      description: "Delete ResendMessageByDomainId"
+      operationId: "deleteResendMessageByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the ResendMessage have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "ModListKey"
+        in: "body"
+        description: Request body contain Approve and Modification no of resend message"
+        required: true
+        schema:
+          $ref: "#/definitions/ModListKeyDto"
+      responses:
+        200:
+          description: ""
+          schema:
+              $ref: "#/definitions/ResponseDtoWrapper"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /resendMessage/service:
+    get: 
+      description: "findByAppno"
+      operationId: findByAppno
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: O
+          description: "Record Status"
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          default: U
+          description: "Auth Status"
+          in: query
+          name: authStat
+          required: false
+          type: string
+        -
+          description: "application Number"
+          in: query
+          name: applicationNumber
+          required: false
+          type: string
+        -          
+          description: "Contract Reference Number"
+          in: query
+          name: contractRefNo
+          required: false
+          type: string
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: branchCode
+          required: true
+          type: string
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResendMessageMasterModel"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve ResendMessage details for a mail messsage."
+      tags: 
+        - resendMessage    
+        
+  /resendMessage/{id}/unauthorized:
+    get:
+     tags:
+      - "resendMessage"
+     summary: "Retrives the resendMessage by given ID."
+     description:  "Retrives the resendMessage identified by given ID."
+     operationId: "authQuery"
+     parameters:
+       - name: "id"
+         in: "path"
+         description: "Id of the user that needs to be fetched"
+         required: true
+         type: "string"
+     responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResendMessageCollection"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+ 
+  /resendMessage/{id}/approve:
+    patch:
+     tags:
+     - "resendMessage"
+     summary: "Authorize the resendMessage by given ID."
+     description:  "Authorize the resendMessage identified by given ID."
+     operationId: "authorize"
+   
+     parameters:
+       - description: "User Id"
+         in: header
+         name: userId
+         required: true
+         type: string
+       - default: OBTFPM
+         description: Source
+         in: header
+         name: sourceCode
+         required: false
+         type: string
+       - in: header
+         name: branchCode
+         required: true
+         type: string
+       - name: id
+         in: "path"
+         description: "Key of the resendMessage maintenance"
+         required: true
+         type: "string"
+       - name: "ModListKey"
+         in: "body"
+         description: Request body contain Approve and Modification no of resend message"
+         required: true
+         schema:
+            $ref: "#/definitions/ModListKeyDto"
+     responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"  
+          
+  ? "/resendMessages/{id}"
+  : 
+    get: 
+      description: "getResendMessageById"
+      operationId: getResendMessageById
+      parameters: 
+        - 
+          description: "User Id"
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          default: OBTFPM
+          description: Source
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+        - 
+          default: W
+          description: "Record Status"
+          in: query
+          name: recordStat
+          required: false
+          type: string
+        - 
+          default: U
+          description: "Auth Status"
+          in: query
+          name: authStat
+          required: false
+          type: string
+        -
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          description: "Id for which the resend message details have to be retrieved"
+          in: path
+          name: id
+          required: true
+          type: string
+        -
+          default: latest
+          description: "version of the record"
+          in: query
+          name: version
+          required: false
+          type: string
+      responses: 
+        200: 
+          description: "successful operation"
+          schema: 
+            $ref: "#/definitions/ResendMessageMasterModel"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Retrieve ResendMessage details for a mail messsage."
+      tags: 
+        - resendMessage          
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    description: "This is a service for ResendMessage"
+    name: resendMessageMapping

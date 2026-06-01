@@ -1,0 +1,70 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  FFTDiscrepancyDetailsDTO: 
+    properties: 
+      domainId: 
+        type: string
+      ffts: 
+        items: 
+          $ref: "#/definitions/FFTDiscrepancyDetailsModel"
+        type: array
+    type: object
+    xml: 
+      name: FFTDiscrepancyDetailsDTO
+  FFTDiscrepancyDetailsModel: 
+    properties: 
+      discrepancyAdditional: 
+        type: string
+      discrepancyCategory: 
+        type: string
+      discrepancyCode: 
+        type: string
+      discrepancyDescription: 
+        type: string
+      discrepancyId: 
+        type: string
+      discrepancyReceivedDate: 
+        type: string
+      discrepancyResolutionDate: 
+        type: string
+      discrepancyResolutionRemarks: 
+        type: string
+      discrepancyResolved: 
+        type: string
+      discrepancyResolvedBySwift: 
+        type: string
+      discrepant: 
+        type: string
+      domainType: 
+        type: string
+      fftCode: 
+        type: string
+      fftDesc: 
+        type: string
+      fftType: 
+        type: string
+      id: 
+        type: string
+      receivedDescription: 
+        type: string
+      recordStat: 
+        type: string
+      serialNum: 
+        type: integer
+      subDomainId: 
+        type: string
+      versionNum: 
+        type: integer
+    required: 
+      - fftType
+      - fftCode
+    type: object
+    xml: 
+      name: FFTDiscrepancyDetailsModel

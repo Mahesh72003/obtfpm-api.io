@@ -1,0 +1,55 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ResponseDTO:
+    type: "object"
+    properties:
+      field1:
+        type: "string"
+      field2:
+        type: "string"
+      field3:
+        type: "string"
+      field4:
+        type: "string"
+      field5:
+        type: "string"
+      processCode:
+        type: "string"
+      product_ext:
+        type: "string"
+      data:
+        type: "object"
+      overrides:
+        type: "object"        
+  RequestDTO:
+    type: "object"
+    properties:
+      field1:
+        type: "string"
+      field2:
+        type: "string"
+      field3:
+        type: "string"
+      field4:
+        type: "string"
+      field5:
+        type: "string"  
+      orchestrator:
+        type: "string"
+      processCode:
+        type: "string"
+      product_ext:
+        type: "string"
+      data:
+        type: "object"
+      reCalculationFlag:
+        type: "string"
+      resetDefaultFlag:
+        type: "string"                

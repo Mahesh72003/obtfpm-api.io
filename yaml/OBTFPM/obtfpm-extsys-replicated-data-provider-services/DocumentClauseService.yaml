@@ -1,0 +1,245 @@
+#  This source is part of the Oracle Banking Software Product. 
+#  Copyright  2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#  
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#  
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East), 
+#  Mumbai - 400 063, India. 
+#  
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : cmc
+#  ** 
+
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This is a sample server product server." 
+ version: "1.0.0"
+ title: "documentclause"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "documentclause"
+   description: "Maintenance service for lov product  . Maintenance service for lov documentclause "
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../product
+
+ /service/documentclause:
+  post:
+   tags:
+    - "documentclause"
+   summary: "Adds a new documentclause."
+   description: "Adds a new documentclause. Add additional information here for this endpoint."
+   operationId: "saveDocumentClause"
+   parameters:
+    - name: "sourceCode"
+      in: "header"
+      description: "Source from which request is initiated"
+      type: "string"
+      required: true   
+    - name: "clause" 
+      in: "body" 
+      description: "Request Body that contains data required for creating  new product" 
+      required: true
+      schema:
+       $ref: "../api/documentMasterDetails.yaml#/definitions/TfpmTmListDocClausesDetailsDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created product" 
+       type: "string"
+     schema:
+       $ref: "../api/documentMasterDetails.yaml#/definitions/TfpmTmDocumentClauseMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /service/documentclause/:
+  put:
+   tags:
+    - "documentclause"
+   summary: "Modify an existing  documentclause."
+   description: "Modify an existing  documentclause"
+   operationId: "modifyDocumentClause"
+   parameters:    
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "clause"
+      in: "body"
+      description: "Request body contains data required to update an existing product"
+      required: true
+      schema:
+       $ref: "../api/documentMasterDetails.yaml#/definitions/TfpmTmListDocClausesDetailsDTO"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created product" 
+       type: "string"
+     schema:
+       $ref: "../api/documentMasterDetails.yaml#/definitions/TfpmTmDocumentClauseMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /service/documentclause/{documentCode}/close:
+  patch:
+   tags:
+    - "productclause"
+   summary: "product an existing  productCode."
+   description: "product an existing  productCode"
+   operationId: "closeRecord"
+   parameters:
+    - name: "documentCode"
+      in: "path"
+      description: "documentCode of the document Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "document"
+      in: "body"
+      description: "Request body contains data required to update  existing documentCode"
+      required: true
+      schema:
+       $ref: "#/definitions/CloseDto"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created product" 
+       type: "string"
+     schema:
+       $ref: "../api/documentMasterDetails.yaml#/definitions/TfpmTmDocumentClauseMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+ /service/documentclause/{documentCode}/reopen:
+  patch:
+   tags:
+    - "documentclause"
+   summary: "Reopen an existing  documentclause."
+   description: "Reopen an existing  documentclause"
+   operationId: "reopenRecord"
+   parameters:
+    - name: "documentCode"
+      in: "path"
+      description: "documentCode of the product Maintenance"
+      required: true
+      type: "string"
+    - name: "sourceCode"
+      in: "header"
+      description: "includecloseandunauth need to be set to fetch summary record, defult value is false"
+      required: true
+      type: "string"      
+    - name: "document"
+      in: "body"
+      description: "Request body contains data required to update an existing documentCode"
+      required: true
+      schema:
+       $ref: "#/definitions/ReOpenDto"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created product" 
+       type: "string"
+     schema:
+       $ref: "../api/documentMasterDetails.yaml#/definitions/TfpmTmDocumentClauseMasterResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ ReOpenDto:
+    type: object
+ CloseDto:
+    type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object
+   
+ 

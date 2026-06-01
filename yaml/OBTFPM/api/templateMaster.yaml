@@ -1,0 +1,731 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfcTmTemplateMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     content:
+      type: string
+      description: ""
+     name:
+      type: string
+      description: ""
+     type:
+      type: string
+      description: ""
+ TfcTmTemplateMasterCollection:
+  description: "Collection of template."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items:
+     $ref: "#/definitions/TfcTmTemplateMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ TfcTmTemplateMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfcTmTemplateMasterDTO"
+ input:
+    type: "object"
+    required:
+    - templateName
+    properties:
+      templateName:
+        type: "string"
+      message:
+        type: "object"
+    xml:
+      name: "input"
+ output:
+    type: "object"
+    properties:
+      message:
+        type: "object"
+    xml:
+      name: "output"
+      
+ TftTmGtiTemplateMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     advBank:
+      type: string
+      description: ""
+      maxLength: 64
+     advBankName:
+      type: string
+      description: ""
+     advTBank:
+      type: string
+      description: ""
+     advTBankName:
+      type: string
+      description: ""      
+     applicableRule:
+      type: string
+      description: ""
+     applicableRuleNarrative:
+      type: string
+      description: ""
+     applicant:
+      type: string
+      description: ""
+      maxLength: 50
+     applicantName:
+      type: string
+      description: ""
+     appBank:
+      type: string
+      description: ""
+     appBankName:
+      type: string
+      description: ""
+     availableWith:
+      type: string
+      description: ""
+     autoExtnPeriod:
+      type: string
+      description: ""
+     beneficary:
+      type: string
+      description: ""
+      maxLength: 50
+     beneficaryName:
+      type: string
+      description: ""
+     branchCode:
+      type: string
+      description: ""
+      maxLength: 32
+     branchName:
+      type: string
+      description: ""
+     charges:
+      type: string
+      description: ""
+     confirmingBank:
+      type: string
+      description: ""      
+     confirmationInstructions:
+      type: string
+      description: ""
+     counterGuaranteeIssuingBank:
+      type: string
+      description: ""
+     counterGuaranteeIssuingName:
+      type: string
+      description: ""      
+     deliveryOfOriginalUndertaking:
+      type: string
+      description: "" 
+     deliveryOfOriginalUndertakingNarrative:
+      type: string
+      description: "" 
+     deliveryToCollectionBy:
+      type: string
+      description: "" 
+     deliveryToCollectionByNarrative:
+      type: string
+      description: ""
+     demandIndicator:
+      type: string
+      description: ""
+     draftConfRequired:
+      type: string
+      description: ""
+     guaranteeText:
+      type: string
+      description: ""
+     extensionDetails:
+      type: string
+      description: ""      
+     egExtensionPeriod:
+      type: string
+      description: ""
+     evergreenGuarantee:
+      type: string
+      description: ""
+     expiryCondition:
+      type: string
+      description: ""
+     expiryType:
+      type: string
+      description: ""
+     fileIdentification:
+      type: string
+      description: ""      
+     fileIdentificationNarrative:
+      type: string
+      description: ""      
+     formOfUndertaking:
+      type: string
+      description: ""            
+     gteeDetails:
+      type: string
+      description: ""
+     gteeType:
+      type: string
+      description: ""
+     guaranteeLanguage:
+      type: string
+      description: ""
+     governingLaw:
+      type: string
+      description: ""
+     governingLawDesc:
+      type: string
+      description: ""
+     instructions:
+      type: string
+      description: ""
+     instructionsDesc:
+      type: string
+      description: ""      
+     instructionsToOtherBank:
+      type: string
+      description: ""
+     languageCode:
+      type: string
+      description: ""
+     localGuaranteeIssuingBank:
+      type: string
+      description: ""
+     localGuaranteeIssuingName:
+      type: string
+      description: ""
+     localGteApplicableRule:
+      type: string
+      description: ""
+     localGteAutoExtnPeriod:
+      type: string
+      description: ""
+     localGteExtnDetails:
+      type: string
+      description: ""
+     localGtedelivery:
+      type: string
+      description: ""
+     localGtedeliveryNarrative:
+      type: string
+      description: ""
+     localGteDeliveryTo:
+      type: string
+      description: ""
+     localGteDeliveryToNarrative:
+      type: string
+      description: ""
+     paymAdvThBk:
+      type: string
+      description: ""
+     paymAdvThBkName:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+      maxLength: 8
+     productDescription:
+      type: string
+      description: ""
+     purposeOfMessage:
+      type: string
+      description: ""
+     issueDate:
+      type: string
+      description: ""
+     requestedConfirmationParty:
+      type: string
+      description: ""      
+     reqLocalTermsAndConditions:
+      type: string
+      description: ""      
+     stdWordingReq:
+      type: string
+      description: ""    
+     senderToRecvInfo:
+      type: string
+      description: ""
+     templateDesc:
+      type: string
+      description: ""
+      maxLength: 1024
+     templateId:
+      type: string
+      description: ""
+      maxLength: 64
+     textFormat:
+      type: string
+      description: ""
+     transferableIndicator:
+      type: string
+      description: ""
+     transferIndicator:
+      type: string
+      description: ""      
+     termsAndConditions:
+      type: string
+      description: ""      
+     transferCondition:
+      type: string
+      description: ""      
+     guaranteeType:
+      type: string
+      description: ""      
+     typeOfUndertakingNarrative:
+      type: string
+      description: ""
+     undTransDetails:
+      type: string
+      description: ""
+     undTransDetailsDesc:
+      type: string
+      description: ""
+     validity:
+      type: string
+      description: ""
+     receivedFromApplicantBank:
+      type: string
+      description: ""
+     receivedFromCustomerId:
+      type: string
+      description: ""
+     receivedFromCustomerName:
+      type: string
+      description: ""
+     TftTmGtiAllFftDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TftTmGtiAllFftDetailsDTO'
+    required:
+     - templateId
+     - templateDesc
+     - branchCode
+     - applicant
+     - beneficary
+     - productCode
+ TftTmGtiAllFftDetailsDTO:
+  type: object
+  properties:
+   fftCode:
+    type: string
+    description: ""
+    maxLength: 40
+   fftDesc:
+    type: string
+    description: ""
+   gtiTemplateMasterId:
+    type: string
+    description: ""
+   id:
+    type: string
+    description: ""
+  required:
+   - fftCode
+ TftTmGtiTemplateMasterCollection: 
+  description: "Collection of gtitemplate."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TftTmGtiTemplateMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ TftTmGtiTemplateMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TftTmGtiTemplateMasterDTO"     
+ GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+ PagingDto:
+  type: "object"       
+  
+ TftTmIlcTemplateMasterDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     applicableRules:
+      type: string
+      description: ""
+     placeExpiry:
+      type: string
+      description: ""
+      maxLength: 200
+     appBank:
+      type: string
+      description: ""
+     appBankName:
+      type: string
+      description: ""
+     beneficary:
+      type: string
+      description: ""
+      maxLength: 50
+     beneficaryName:
+      type: string
+      description: ""
+     applicant:
+      type: string
+      description: ""
+      maxLength: 50
+     applicantName:
+      type: string
+      description: ""
+     branchCode:
+      type: string
+      description: ""
+      maxLength: 32
+     branchName:
+      type: string
+      description: ""
+     productCode:
+      type: string
+      description: ""
+      maxLength: 8
+     productDesc:
+      type: string
+      description: ""
+     advBank:
+      type: string
+      description: ""
+      maxLength: 50
+     advBankName:
+      type: string
+      description: ""
+     formOfDocCredit:
+      type: string
+      description: ""
+     lcType:
+      type: "string"
+      maxLength: 50  
+     tollerancePositive:
+      type: number
+      description: ""
+     tollerenceNegative:
+      type: number
+      description: ""
+     additionalAmtCvrd:
+      type: string
+      description: ""
+     availWith:
+      type: string
+      description: ""
+      maxLength: 160
+     availBy:
+      type: string
+      description: ""
+      maxLength: 160
+     availDraftsAt:
+      type: string
+      description: ""  
+     availDrawee:
+      type: string
+      description: ""
+     availDraweeName:
+      type: string
+      description: ""
+     shipPartialShipment:
+      type: string
+      description: ""
+     shipTranshipment:
+      type: string
+      description: ""
+     shipPlaceTakingChrg:
+      type: string
+      description: ""
+     shipPortOfLoading:
+      type: string
+      description: ""
+     shipPortOfDchrg:
+      type: string
+      description: ""
+     shipFinalDestination:
+      type: string
+      description: ""
+     shipLatestDate:
+      type: string
+      description: ""  
+     shipPeriod:
+      type: number
+      description: ""
+     incoTerms:
+      type: string
+      description: ""
+      maxLength: 120
+     incoDesc:
+      type: string
+      description: ""
+     revolveYn:
+      type: string
+      description: ""
+     revolveIn:
+      type: string
+      description: ""
+     revolveUnit:
+      type: string
+      description: ""
+     revolveFreq:
+      format: int32
+      type: integer
+      description: ""
+     revolveAuto:
+      type: string
+      description: ""
+     draftLang:
+      type: string
+      description: ""
+     draftConfYn:
+      type: string
+      description: ""
+     draftMailRecipient:
+      type: string
+      description: ""
+     shipPartialShipmentYn:
+      type: string
+      description: ""
+     paymAdvThBk:
+      type: string
+      description: ""
+     paymAdvThBkName:
+      type: string
+      description: ""  
+     periodOfPresentation:
+      type: "number"
+     periodOfPresentationFrequency:
+      type: "string"   
+     confirmationInstruction:
+      type: "string"  
+     paymConfirmPartyType:
+      type: string
+      description: ""  
+     paymRequConfirmParty:
+      type: string
+      description: ""
+     paymRequConfirmPartyName: 
+      type: string
+      description: ""
+     paymSplPayBene:
+      type: string
+      description: ""
+     paymSplPayRecvBk:
+      type: string
+      description: ""
+     paymReimbursing:
+      type: string
+      description: ""
+     paymReimbursingName:
+      type: string
+      description: ""
+     paymInstr:
+      type: string
+      description: ""
+     paymSendToRecvInfo:
+      type: string
+      description: ""
+     paymCharges:
+      type: string
+      description: ""
+     templateId:
+      type: string
+      description: ""
+      maxLength: 64
+     templateDesc:
+      type: string
+      description: ""
+      maxLength: 25
+     TftTmAllDocDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TftTmAllDocDetailsDTO'
+     TftTmAllFftDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TftTmAllFftDetailsDTO'
+     TftTmIlcDefrpayDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TftTmIlcDefrpayDetailsDTO'
+     TftTmIlcGoodsDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TftTmIlcGoodsDetailsDTO'
+     TftTmIlcMixpayDetailsDTO:
+      type: array
+      items:
+       $ref: '#/definitions/TftTmIlcMixpayDetailsDTO'
+    required:
+     - templateId
+     - templateDesc
+     - branchCode
+     - lcType
+     - applicant
+     - beneficary
+     - placeExpiry
+     - productCode
+     - availBy
+     - availWith
+     - incoTerms
+ TftTmAllDocDetailsDTO:
+  type: object
+  properties:
+     id:
+      type: string
+      description: ""
+      maxLength: 64
+     ilcTemplateMasterId:
+      type: string
+      description: ""
+     documentCode:
+      type: string
+      description: ""
+      maxLength: 64
+     documentName:
+      type: string
+      description: ""
+     copy:
+      type: number
+      description: ""
+     original:
+      type: string
+      description: ""
+     description:
+      type: string
+      description: ""
+      maxLength: 1020
+  required:
+   - documentCode
+   - description
+ TftTmAllFftDetailsDTO:
+  type: object
+  properties:
+     fftDesc:
+      type: string
+      description: ""
+     id:
+      type: string
+      description: ""
+      maxLength: 256
+     ilcTemplateMasterId:
+      type: string
+      description: ""
+     fftCode:
+      type: string
+      description: ""
+      maxLength: 40
+  required:
+   - fftCode
+ TftTmIlcDefrpayDetailsDTO:
+  type: object
+  properties:
+     id:
+      type: string
+      description: ""
+     ilcTemplateMasterId:
+      type: string
+      description: ""
+     percentage:
+      type: number
+      description: ""
+     ccy:
+      type: string
+      description: ""
+     amount:
+      type: number
+      description: ""
+     tenor:
+      type: number
+      description: ""
+ TftTmIlcGoodsDetailsDTO:
+  type: object
+  properties:
+     goodsCode:
+      type: string
+      description: ""
+      maxLength: 50
+     goodsDescription:
+      type: string
+      description: ""
+      maxLength: 1020
+     goodsType:
+      type: string
+      description: ""
+      maxLength: 32
+     id:
+      type: string
+      description: ""
+     ilcTemplateMasterId:
+      type: string
+      description: ""
+     licenseRef:
+      type: string
+      description: ""
+  required:
+   - goodsType
+   - goodsCode
+   - goodsDesc
+ TftTmIlcMixpayDetailsDTO:
+  type: object
+  properties:
+     id:
+      type: string
+      description: ""
+     ilcTemplateMasterId:
+      type: string
+      description: ""
+     percentage:
+      type: number
+      description: ""
+     ccy:
+      type: string
+      description: ""
+     amt:
+      type: number
+      description: ""
+     tenor:
+      type: number
+      description: ""
+     billType:
+      type: string
+      description: ""  
+ TftTmIlcTemplateMasterCollection: 
+  description: "Collection of ilctemplate."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TftTmIlcTemplateMasterDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"      
+    
+ TftTmIlcTemplateMasterWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TftTmIlcTemplateMasterDTO"    
+
+ TemplateResponse:
+  type: object
+  properties:
+   status:
+    type: string       

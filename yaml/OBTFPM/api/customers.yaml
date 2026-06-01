@@ -1,0 +1,307 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CustomersCollection: 
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CustomerResponse"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  CustomersResponse: 
+    properties: 
+      CustomerResponse: 
+        items: 
+          $ref: "#/definitions/CustomerResponse"
+        type: array
+    type: object
+  CustomerResponse: 
+    properties: 
+      KYCReferenceNo: 
+        description: "KYC reference number"
+        type: string
+      KYCVerify: 
+        description: "KYC verify flag"
+        type: string
+      addressLine1: 
+        description: "First line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+        type: string
+      addressLine2: 
+        description: "Second line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+        type: string
+      addressLine3: 
+        description: "Third line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+        type: string
+      addressLine4: 
+        description: "Fourth line of the customer?s address"
+        maxLength: 35
+        minLength: 0
+        type: string
+      branchCode: 
+        description: "Customer's branch"
+        type: string
+      city: 
+        description: "Customer's place"
+        type: string
+      country: 
+        description: "Country code of the customer?s address"
+        pattern: "([a-zA-Z0-9]+)?"
+        type: string
+      customerCategory: 
+        description: "Category to which the customer belongs to"
+        type: string
+      customerName1: 
+        description: "Name of the external customer"
+        maxLength: 35
+        minLength: 0
+        pattern: "([a-zA-Z0-9\\s]+)?"
+        type: string
+      customerNo: 
+        description: "Customer Number of the external customer"
+        maxLength: 20
+        minLength: 1
+        pattern: "[a-zA-Z0-9]+"
+        type: string
+      customerType: 
+        description: "Customer type can be Individual,Corporate or Bank"
+        pattern: "[I,C,B]"
+        type: string
+      deceased: 
+        description: "Identifies that customer is deceased"
+        type: string
+      frozen: 
+        description: "Identifies that the customer's account is frozen"
+        pattern: "[Y,N]"
+        type: string
+      hostCode: 
+        description: "Displays the host code that is linked to the transaction branch of the customer"
+        type: string
+      language: 
+        description: "Customer's preferred language of communication"
+        type: string
+      nationality: 
+        description: "Nationality of the customer"
+        type: string
+      pincode: 
+        description: "Pincode of the customer?s address"
+        maxLength: 15
+        minLength: 0
+        pattern: "([a-zA-Z0-9]+)?"
+        type: string
+      primaryEmail: 
+        description: "Customer type can be Individual,Corporate or Bank"
+        format: email
+        type: string
+      rmId: 
+        description: "Relational Manager's Id"
+        maxLength: 12
+        minLength: 0
+        pattern: "([a-zA-Z0-9]+)?"
+        type: string
+      sanctionsChecksRequired: 
+        description: "Indicates that the sanction check should be done or not"
+        pattern: "[Y,N]"
+        type: string
+      secondaryEmail: 
+        description: "Category to which the customer belongs to"
+        format: email
+        type: string
+      shortName: 
+        description: "Short name of the custome"
+        maxLength: 20
+        minLength: 0
+        pattern: "([a-zA-Z0-9\\s]+)?"
+        type: string
+      sourceSystem: 
+        description: "Name of the source system"
+        type: string
+      sourceSystemCustNo: 
+        description: "Customer identification details as per the source system."
+        maxLength: 35
+        minLength: 1
+        pattern: "[a-zA-Z0-9]+"
+        type: string
+      swiftCode: 
+        description: "Name of the external customer"
+        type: string
+      walkinCustomer: 
+        description: "Walkin Customer"
+        type: string
+      whereaboutsUnknown: 
+        description: "Identifies that the customer's whareabouts not known"
+        pattern: "[Y,N]"
+        type: string
+    type: object
+    required:
+     - sourceSystem
+     - sourceSystemCustNo
+     - customerNo
+     - customerType
+     - customerName1    
+     
+  CustomerUpdateDTO: 
+    properties: 
+      additionalInfo: 
+        type: string
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      customerRemarks: 
+        type: string
+      outcome: 
+        type: string
+      priority: 
+        type: string
+      stageId: 
+        type: string
+    type: object       
+  PagingDto:
+    type: "object"     
+    
+  CoreCustomerDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+       country:
+        type: string
+        description: "Country code of the customer?s address"
+        pattern: '([a-zA-Z0-9]+)?'
+       language:
+        type: string
+        description: "Customer's preferred language of communication"
+       nationality:
+        type: string
+        description: "Nationality of the customer"
+       deceased:
+        type: string
+        description: "Identifies that customer is deceased"
+       frozen:
+        type: string
+        description: "Identifies that the customer's account is frozen"
+        pattern: '[Y,N]'
+       whereaboutsUnknown:
+        type: string
+        description: "Identifies that the customer's whareabouts not known"
+        pattern: '[Y,N]'
+       rmId:
+        type: string
+        description: "Relational Manager's Id"
+        minLength: 0
+        maxLength: 12
+        pattern: '([a-zA-Z0-9]+)?'
+       sanctionsChecksRequired:
+        type: string
+        description: "Indicates that the sanction check should be done or not"
+        pattern: '[Y,N]'
+       walkinCustomer:
+        type: string
+        description: "Walkin Customer"
+       sourceSystem:
+        type: string
+        description: "Name of the source system"
+       sourceSystemCustNo:
+        type: string
+        description: "Customer identification details as per the source system."
+        minLength: 1
+        maxLength: 35
+        pattern: '[a-zA-Z0-9]+'
+       customerNo:
+        type: string
+        description: "Customer Number of the external customer"
+        minLength: 1
+        maxLength: 20
+        pattern: '[a-zA-Z0-9]+'
+       hostCode:
+        type: string
+        description: "Displays the host code that is linked to the transaction branch of the customer"
+       customerType:
+        type: string
+        description: "Customer type can be Individual,Corporate or Bank"
+        pattern: '[I,C,B]'
+       customerCategory:
+        type: string
+        description: "Category to which the customer belongs to"
+       customerName1:
+        type: string
+        description: "Name of the external customer"
+        minLength: 0
+        maxLength: 35
+        pattern: '([a-zA-Z0-9\s]+)?'
+       shortName:
+        type: string
+        description: "Short name of the custome"
+        minLength: 0
+        maxLength: 20
+        pattern: '([a-zA-Z0-9\s]+)?'
+       addressLine1:
+        type: string
+        description: "First line of the customer?s address"
+        minLength: 0
+        maxLength: 35
+       addressLine2:
+        type: string
+        description: "Second line of the customer?s address"
+        minLength: 0
+        maxLength: 35
+       addressLine3:
+        type: string
+        description: "Third line of the customer?s address"
+        minLength: 0
+        maxLength: 35
+       addressLine4:
+        type: string
+        description: "Fourth line of the customer?s address"
+        minLength: 0
+        maxLength: 35          
+       pincode:
+        type: string
+        description: "Pincode of the customer?s address"
+        minLength: 0
+        maxLength: 15
+        pattern: '([a-zA-Z0-9]+)?'
+      required:
+       - sourceSystem
+       - sourceSystemCustNo
+       - customerNo
+       - customerType
+       - customerName1    
+       
+  CoreCustomerCollection: 
+    description: "Collection of corecustomer."
+    type: "object"
+    properties:
+     data:
+      type: "array"
+      items: 
+       $ref: "#/definitions/CoreCustomerDTO"
+     paging:
+      $ref: "#/definitions/PagingDto"       
+      
+  CoreCustomerWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CoreCustomerDTO"      
+        
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object

@@ -1,0 +1,47 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  LCLinkedLoanDetailsModel:
+    type: object
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      drawingReferenceNumber:
+        type: "string"
+      drawingCurrency:
+        type: "string"
+      drawingAmount:
+        type: "number"
+      loanAccount:
+        type: "string"
+      loanCurrency:
+        type: "string"
+      loanAmount:
+        type: "number"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+    xml:
+      name: "LCLinkedLoanDetailsModel"
+  LCLinkedLoanDetailsDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      linkedLoanDetails:
+        type: array
+        items:
+          $ref: '#/definitions/LCLinkedLoanDetailsModel'
+    xml:
+      name: LCLinkedLoanDetailsDTO
+             

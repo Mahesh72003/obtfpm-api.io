@@ -1,0 +1,119 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: 
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  ShippingGuaranteeDetailsDTO:
+    properties: 
+      shippingGuaranteeDetails: 
+        $ref: "#/definitions/ShippingGuaranteeDetailsModel"
+    type: object
+    xml: 
+      name: ShippingGuaranteeDetailsDTO
+  ShippingGuaranteeDetailsModel: 
+    properties: 
+      amount: 
+        type: number
+      applicationDate: 
+        type: string
+      applicationNumber: 
+        type: string
+      availableWith:
+        type: string
+      billOfLadingNumber: 
+        type: string
+      branchCode: 
+        type: string
+      branchName: 
+        type: string
+      cargoArrivalDtls: 
+        type: string
+      carrierName: 
+        type: string
+      contractRefNo: 
+        type: string
+      creditReferenceNumber: 
+        type: string
+      currency: 
+        type: string
+      dcn:
+        type: string
+      expiryDate: 
+        type: string
+      id: 
+        type: string
+      incoTerms: 
+        type: string
+      incoTermsDesc: 
+        type: string
+      issuedAgainst: 
+        type: string
+      linkedAmount: 
+        type: number
+      linkedCurrency: 
+        type: string
+      placeOfExpiry: 
+        type: string
+      portOfDischarge: 
+        type: string
+      portOfLoading: 
+        type: string
+      priority: 
+        type: string
+      productCode: 
+        type: string
+      productDesc: 
+        type: string
+      processCode:
+        type: "string"  
+      recordStat: 
+        type: string
+      shippingAgentName: 
+        type: string
+      shippingDate: 
+        type: string
+      shippingGuaranteeText: 
+        type: string
+      shippingMarks: 
+        type: string
+      shippingMode: 
+        type: string
+      submissionMode: 
+        type: string
+      versionNumber: 
+        format: int32
+        type: integer
+      counterpartyName:
+        type: string
+      counterpartyId:
+        type: string
+      counterpartyReferenceNumber:
+        type: string
+      localCurrencyCode:
+        type: "string"
+      localCurrencyAmount:
+        type: "number"        
+    type: object
+    xml: 
+      name: ShippingGuaranteeDetailsModel
+  ShippingGuaranteeDetailsModelDTO:
+    type: "array"
+    items:
+      $ref: "#/definitions/ShippingGuaranteeDetailsModel"    
+  ShippingGuaranteeAppNumCollection:
+    type: object
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/ShippingGuaranteeDetailsModel"
+      paging:
+        $ref: "#/definitions/PagingDto"
+                   
+  PagingDto:
+    type: "object"    
+     

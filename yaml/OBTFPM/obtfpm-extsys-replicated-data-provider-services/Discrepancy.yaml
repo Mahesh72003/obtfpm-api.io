@@ -1,0 +1,462 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : tfc
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service caters to providing the list of discrepancies which are replicated from the back-office system." 
+ version: "1.0.0"
+ title: "discrepancyservice Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "discrepancyservice"
+   description: "This service caters to providing the list of discrepancies which are replicated from the back-office system."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../discrepancyservice
+
+ /discrepancies:
+  post:
+   tags:
+    - "discrepancies"
+   summary: "Adds a new discrepancyservice."
+   description: "Adds a new discrepancyservice. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "discrepancyservice" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new discrepancyservice" 
+      required: true
+      schema:
+       $ref: "../api/discrepancyMasterDetails.yaml#/definitions/TfcTmDiscrepancyMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new discrepancyservice" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created discrepancyservice" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "discrepancies"
+   summary: "Get all valid discrepancyservice."
+   description:  "Get all valid discrepancyservice. This endpoints will be used to Get all valid discrepancyservice maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: discrepancyCode
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/discrepancyMasterDetails.yaml#/definitions/TfcTmDiscrepancyMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../discrepancies/xxx
+#   DELETE    .../discrepancies/xxx
+#   GET       .../discrepancies/xxx
+#   GET       .../discrepancies/xxx?version=latestrecord
+#   GET       .../discrepancies/xxx?version=1
+
+ /discrepancies/{id}:
+  put:
+   tags:
+    - "discrepancies"
+   summary: "Update an existing discrepancyservice."
+   description:  "Update an existing discrepancyservice."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the discrepancyservice Maintenance"
+      required: true
+      type: "string"
+    - name: "discrepancyservice"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing discrepancyservice"
+      required: true
+      schema:
+       $ref: "../api/discrepancyMasterDetails.yaml#/definitions/TfcTmDiscrepancyMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record discrepancyservice" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated discrepancyservice"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "discrepancies"
+   summary: "Retrieves the discrepancyservice by ID."
+   description:  "Retrieves the discrepancyservice by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the discrepancyservice based on given id."
+     schema:
+      $ref: "../api/discrepancyMasterDetails.yaml#/definitions/TfcTmDiscrepancyMasterWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "discrepancies"
+   summary: "Deletes the discrepancyservice identified by given ID."
+   description:  "Deletes the discrepancyservice identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the discrepancyservice maintenance"
+      required: true
+      type: "string"
+    - name: "discrepancyservice"
+      in: "body"
+      description: Request body contain discrepancyservice and Modification no of discrepancyservice maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../discrepancyservice/xxx/approve
+
+ /discrepancies/{id}/approve:
+  patch:
+   tags:
+    - "discrepancies"
+   summary: "Authorize the discrepancyservice by given ID."
+   description:  "Authorize the discrepancyservice identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the discrepancyservice maintenance"
+      required: true
+      type: "string"
+    - name: "discrepancyservice"
+      in: "body"
+      description: Request body contain discrepancyservice and Modification no of discrepancyservice maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../discrepancies/xxx/close
+ /discrepancies/{id}/close:
+  patch:
+   tags:
+    - "discrepancies"
+   summary: "Close the discrepancyservice by given ID."
+   description:  "Close the discrepancyservice identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the discrepancyservice maintenance"
+      required: true
+      type: "string"
+    - name: "discrepancyservice"
+      in: "body"
+      description: Request body contain discrepancyservice and Modification no of discrepancyservice maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../discrepancies/xxx/reopen
+
+ /discrepancies/{id}/reopen:
+  patch:
+   tags:
+    - "discrepancyservice"
+   summary: "reopen the discrepancyservice by given ID."
+   description:  "reopen the discrepancyservice identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the discrepancyservice maintenance"
+      required: true
+      type: "string"
+    - name: "discrepancyservice"
+      in: "body"
+      description: Request body contain discrepancyservice and Modification no of discrepancyservice maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../discrepancies/xxx/unauthorized
+
+ /discrepancies/{id}/unauthorized:
+  get:
+   tags:
+    - "discrepancyservice"
+   summary: "Retrives the discrepancyservice by given ID."
+   description:  "Retrives the discrepancyservice identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the discrepancyservice based on given id."
+     schema:
+       $ref: "../api/discrepancyMasterDetails.yaml#/definitions/TfcTmDiscrepancyMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../discrepancies/xxx/history
+
+ /discrepancies/{id}/history:
+  get:
+   tags:
+    - "discrepancies"
+   summary: "Retrives the discrepancyservice by given ID."
+   description:  "Retrives the discrepancyservice by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the discrepancyservice based on given id."
+     schema:
+       $ref: "../api/discrepancyMasterDetails.yaml#/definitions/TfcTmDiscrepancyMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object

@@ -1,0 +1,67 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  VerificationDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      responseRequired:
+        type: "string"
+      response:
+        type: "string"
+      verificationDate:
+        type: "string"
+      domainType:
+        type: string
+      versionNumber:
+        type: integer
+      verificationType:
+        type: "string"
+      remarks:
+        type: "string"
+      toEmailId:
+        type: "string"
+      ccEmailId:
+        type: "string"
+      draftMessage:
+        type: "string"
+      recordStat:
+        type: string
+      language:
+        type: string
+      verificationSequenceNumber:
+        type: integer
+      verificationRequestedDate:
+        type: string
+      initialResponse:
+        type: string
+      messageCategory:
+        type: string
+      messageType:
+        type: string
+      receiver:
+        type: string
+      eventSeqNo:
+        type: integer  
+      tag20Mask:  
+        type: string 
+    xml:
+      name: "VerificationDetailsModel"
+  VerificationDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      verification:
+        type: array
+        items:
+          $ref: "#/definitions/VerificationDetailsModel"
+    xml:
+      name: "VerificationDTO"

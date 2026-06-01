@@ -1,0 +1,35 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+host: "localhost:7001"
+paths: {}
+definitions:
+  MT798Model:
+    type: "object"
+    properties:
+      subMsgtransactionReferenceNum:
+        type: "string"
+      subMessageType:
+        type: "string"
+      propertiaryMessage:
+        type: "string"
+      customReferenceNo:
+        type: "string"
+      subMsgIndexandTotalPage:
+        type: "string"
+      subSwiftMessage:
+        type: "string"
+      mt798IndexandTotalPage:
+        type: "string"
+      mt798ReferenceNumber:
+        type: "string"
+      mt798TransactionReferenceNum:
+        type: "string"
+      message:
+        type: "string"
+      swiftmessage:
+        type: "string"                 

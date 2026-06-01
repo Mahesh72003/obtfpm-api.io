@@ -1,0 +1,16 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  OtherImpcncaSubCategoryModel: 
+    type: "object"
+    properties: 
+      otherImpcnca: 
+        items: 
+          $ref: "./corporateCommonSubCategoryList.yaml#/definitions/CorporateCommonSubCategoryModel"
+        type: array	

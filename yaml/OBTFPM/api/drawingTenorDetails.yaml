@@ -1,0 +1,36 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DrawingTenorDetailsModel: 
+    properties: 
+      domainId: 
+        type: string
+      id: 
+        type: string
+      interestAmount: 
+        type: number
+      maturityDate: 
+        type: string
+      recordStat: 
+        type: string
+      startDate: 
+        type: string
+      tenor: 
+        format: int32
+        type: integer
+      tenorBasis: 
+        type: string
+      tenorTransitDays: 
+        type: string        
+      versionNumber: 
+        format: int32
+        type: integer
+    type: object
+    xml: 
+      name: tenorDetails

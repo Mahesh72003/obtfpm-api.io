@@ -1,0 +1,116 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  KeyValsModel:
+    type: "object"
+    properties:
+      tagDispSeq:
+        type: "integer"
+      displayLabel:
+        type: "string"
+      tagName:
+        type: "string"
+      annotateTag:
+        type: "string"
+      value:
+        type: "string"
+    xml:
+      name: "KeyValsModel"
+  NlpInput:
+    type: "object"
+    properties:
+      docId:
+        type: "string"
+      applicationNumber:
+        type: "string"
+      text:
+        type: "string"
+      docType:
+        type: "string"
+      keyvals:
+        items:
+          $ref: "#/definitions/KeyValsModel"
+        type: "array"
+    xml:
+      name: "NlpInput"
+  ExtractedDataValue:
+    type: "object"
+    properties:
+      displayLabel:
+        type: "string"
+      value:
+        type: "string"
+  ExtractedDataResponse:
+    type: "object"
+    properties:
+      data:
+        items:
+          $ref: "#/definitions/ExtractedData"
+        type: "object"  
+  ExtractedData:
+    type: "object"
+    properties:
+      docId:
+        type: "string"
+      pkId:
+        type: "string"
+      text:
+        type: "string"
+      docType:
+        type: "string"
+      extractedData:
+        items:
+          $ref: "#/definitions/KeyValsModel"
+        type: "array"
+      enrichedTags:
+        items:
+          $ref: "#/definitions/KeyValsModel"
+        type: "array"  
+      keyvals:
+        items:
+          $ref: "#/definitions/KeyValsModel"
+        type: "array"
+  NLPProcessingRequest:
+    type: "object"
+    properties:
+      docId:
+        type: "string"
+      usecase:
+        type: "string"    
+      additionalDocuments:
+        items:
+          $ref: "#/definitions/documentDetails"
+        type: "array"
+  documentDetails:
+    type: "object"
+    properties:
+      docId:
+        type: "string"
+  NLPProcessingResponse:
+    type: "object"
+    properties:
+      applicationNumber:
+        type: "string"
+  ExtendedResponseDTOWrapper:
+    type: "object"
+    properties:
+      data:
+        items:
+          $ref: "#/definitions/NlpInput"
+        type: "object"
+      messages:
+        type: "object"
+      text:
+        type: "string"
+      docType:
+        type: "string"
+      keyvals:
+        items:
+          $ref: "#/definitions/KeyValsModel"
+        type: "array"

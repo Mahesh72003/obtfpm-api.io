@@ -1,0 +1,46 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AMLDetail: 
+    properties: 
+      amlCheckRemarks: 
+        type: string
+      amlCheckResponse: 
+        type: string
+      amlExceptionApproved: 
+        type: string
+      amlExceptionApprovedRemarks: 
+        type: string
+      amlMatchingDataElements: 
+        type: string
+      amlResponseDate: 
+        type: string
+      amlSourceName: 
+        type: string
+      branchCode: 
+        type: string
+      domainId: 
+        type: string
+      domainType: 
+        type: string
+      id: 
+        type: string
+      recordStat: 
+        type: string
+      versionNum: 
+        type: integer
+      amlApprovalDate: 
+        type: string
+      referenceNumber: 
+        type: string
+      test: 
+        type: string        
+    type: object
+    xml: 
+      name: AMLDetail

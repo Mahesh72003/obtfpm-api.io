@@ -1,0 +1,47 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+host: "localhost:7001"
+paths: {}
+definitions:
+  SwiftParsingDTO:
+    type: "object"
+    properties:
+      msgTypefrmMsgField:
+        type: "string"
+      msgDcnTag:
+        type: "string"
+      msgSeqTag:
+        type: "string"
+      pageNo:
+        type: "string"
+      totalPage:
+        type: "string"
+      msgDcnVal:
+        type: "string"
+      msgSeqVal:
+        type: "string"
+      mt798GetExistingResp:
+        type: "string"
+      seqListVal:
+        type: "array"
+        items:
+            $ref: "#/definitions/SeqList"
+      seqMatch:
+        type: "boolean"
+      depencencyMsgType:
+        type: "string"
+      seqMismatched:
+        type: "boolean"
+      dependentDcnList:
+        type: "array"
+        items:
+            $ref: "#/definitions/DepDCNList"   
+  SeqList:
+    type: "string"       
+  DepDCNList:
+    type: "string"                 

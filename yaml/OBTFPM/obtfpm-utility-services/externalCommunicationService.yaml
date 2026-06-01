@@ -1,0 +1,212 @@
+
+basePath: /tradeFinance
+definitions:
+  InlineResponse: 
+    type: object
+  ResponseCode: 
+    type: object
+  ResponseDto: 
+    type: object
+  ResponseDtoWrapper: 
+    type: object
+  ResponseResourceSupport: 
+    type: object
+host: "localhost:7001"
+info: 
+  title: "Clariification/Conversation Details Microservice"
+  version: "1.0.0"
+paths: 
+  /customerclarification: 
+    get: 
+      description: "Service for getting Clariification details for an application number"
+      operationId: getClarificationBySearchParam
+      parameters: 
+        - 
+          in: query
+          name: applicationNumber
+          required: false
+          type: string
+        - 
+          in: query
+          name: customerId
+          required: false
+          type: string
+        - 
+          in: query
+          name: id
+          required: false
+          type: string
+        - 
+          in: query
+          name: status
+          required: false
+          type: string
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        
+        - 
+          default: OBTFPM
+          description: sourceCode
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ClarificationDetailsList"
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting BiDirectional details for an application number"
+      tags: 
+        - clarificationDetailsservice
+    put: 
+      description: "Service for updating mutliple sub resources of ClarificationDetails Details  ."
+      operationId: updateClarificationDetailsFields
+      parameters: 
+        
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ClarificationDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          in: header
+          name: source
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for updating mutliple sub resources of ClarificationDetails Details  ."
+      tags: 
+        - clarificationDetailsservice
+    post: 
+      consumes: 
+        - application/json
+        - application/xml
+      description: "Service for saving ClarificationDetails details."
+      operationId: createClarificationDetails
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: false
+          schema: 
+            $ref: "../api/externalcommunication.yaml#/definitions/ClarificationDetailsModel"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        201: 
+          description: "Returns the Id of the newly created bidding"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        400: 
+          description: "Bad Request"
+          schema: 
+            $ref: "#/definitions/ResponseDtoWrapper"
+        500: 
+          description: "Internal Server Error"
+      summary: "Service for saving ClarificationDetails details."
+      tags: 
+        - clarificationDetailservice
+ 
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: ClarificationDetailsService

@@ -1,0 +1,41 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  BCLinkedLoanDetailsModel:
+    type: object
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      loanAccount:
+        type: "string"
+      loanCurrency:
+        type: "string"
+      loanAmount:
+        type: "number"
+      recordStat:
+        type: "string"
+      versionNum:
+        type: "integer"
+        format: "int32"
+    xml:
+      name: "BCLinkedLoanDetailsModel"
+  BCLinkedLoanDetailsDTO:
+    type: object
+    properties:
+      domainId:
+        type: string
+      linkedLoanDetails:
+        type: array
+        items:
+          $ref: '#/definitions/BCLinkedLoanDetailsModel'
+    xml:
+      name: BCLinkedLoanDetailsDTO
+             

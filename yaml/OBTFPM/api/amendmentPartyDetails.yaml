@@ -1,0 +1,54 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ AmendmentPartyDetailModel: 
+    properties: 
+      amendmentStatus: 
+        type: string
+      initialAddressLine1: 
+        type: string
+      initialAddressLine2: 
+        type: string
+      initialAddressLine3: 
+        type: string
+      initialAddressLine4: 
+        type: string
+      initialCity: 
+        type: string
+      initialCountry: 
+        type: string
+      initialCustomerReference: 
+        type: string
+      initialPartyId: 
+        type: string
+      initialPartyName: 
+        type: string
+      latestAddressLine1: 
+        type: string
+      latestAddressLine2: 
+        type: string
+      latestAddressLine3: 
+        type: string
+      latestAddressLine4: 
+        type: string
+      latestCity: 
+        type: string
+      latestCountry: 
+        type: string
+      latestCustomerReference: 
+        type: string
+      latestPartyId: 
+        type: string
+      latestPartyName: 
+        type: string
+      partyType: 
+        type: string
+    type: object
+    xml: 
+      name: amendmentPartyDetailsSummary

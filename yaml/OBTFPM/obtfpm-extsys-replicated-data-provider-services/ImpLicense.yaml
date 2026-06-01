@@ -1,0 +1,466 @@
+#-----------------------------------------------------------------------------------------------------
+#  **
+#  ** File Name  : common.yaml
+#  **
+#  ** Module     : tradeFinance
+#  ** 
+#  ** This source is part of the Oracle FLEXCUBE  and is copyrighted by Oracle Financial Services Software Limited.  ** 
+#  ** 
+#  ** All rights reserved. No part of this work may be reproduced, stored in a retrieval system,
+#  ** adopted or transmitted in any form or by any means, electronic, mechanical, photographic,
+#  ** graphic, optic recording or otherwise, translated in any language or computer language,
+#  ** without the prior written permission of Oracle Financial Services Software Limited.
+#  ** 
+#  ** Oracle Financial Services Software Limited.
+#  ** 10-11, SDF I, SEEPZ, Andheri (East),
+#  ** Mumbai - 400 096.
+#  ** India
+#  ** Copyright 2017-2018 Oracle Financial Services Software Limited. All rights reserved.
+#  -------------------------------------------------------------------------------------------------------
+#
+#  CHANGE HISTORY
+#
+#  Created By         :  System
+#
+#  Bug Number         :  
+#  Changed By         :  
+#  Change Description :  
+#  Change On          :  
+#  Search String      :  
+#  
+#  -------------------------------------------------------------------------------------------------------
+  
+
+swagger: "2.0"
+info:
+ description: "This service caters to providing the list of Licenses which are replciated from the back-office system." 
+ version: "1.0.0"
+ title: "licenseservices Service"
+host: "api-plato.us.oracle.com:8080"
+basePath: "/api/1.0"
+consumes:
+ - "application/json"
+produces:
+ - "application/json"
+tags:
+ - name: "licenseservices"
+   description: "This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses.This is the service to maintain licenses."
+
+schemes:
+- "https"
+
+paths:
+
+# path to create a new record and fetch all valid records or by intent
+#
+#  supprorted http methods POST and GET
+#
+# path example ../licenseservices
+
+ /licenseservices:
+  post:
+   tags:
+    - "licenseservices"
+   summary: "Adds a new licenseservices."
+   description: "Adds a new licenseservices. Add additional information here for this endpoint."
+   operationId: "saveRecord"
+   parameters:
+    - name: "licenseservices" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new licenseservices" 
+      required: true
+      schema:
+       $ref: "../api/licenseDetails.yaml#/definitions/CmcTmImpLicenseMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for creating a new licenseservices" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    201: 
+     description: "Returns message of succes or failure " 
+     headers:
+      Location:
+       description: "URL of newly created licenseservices" 
+       type: "string"
+     schema:
+       $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "licenseservices"
+   summary: "Get all valid licenseservices."
+   description:  "Get all valid licenseservices. This endpoints will be used to Get all valid licenseservices maintenance records."
+   operationId: "getAll"
+   parameters:
+   - name: includecloseandunauth
+     in: query
+     description: includecloseandunauth need to be set to fetch summary record, defult value is false
+     required: false
+     type: boolean
+   - name: offset
+     in: query
+     description: offset is starting no of records to be fetched
+     required: false
+     type: integer
+   - name: limit
+     in: query
+     description: limit is maximum no of records to be fetched
+     required: false
+     type: integer
+   - in: query
+     name: customerNo
+     required: false
+     type: string
+   - in: query
+     name: goodsCode
+     required: false
+     type: string
+   responses:
+    201:
+     description: "Returns message of succes or failure"
+     headers: 
+      Location:
+       description: ""
+       type: "string"
+     schema:
+       $ref: "../api/licenseDetails.yaml#/definitions/CmcTmImpLicenseMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+
+# path to modify existing record, delete existing record and fetch valid records by id or by intent( includes latestRecord, version no)
+#
+#  supprorted http methods PUT, DELETE and GET
+#
+# path examples----
+#   PUT       .../licenseservices/xxx
+#   DELETE    .../licenseservices/xxx
+#   GET       .../licenseservices/xxx
+#   GET       .../licenseservices/xxx?version=latestrecord
+#   GET       .../licenseservices/xxx?version=1
+
+ /licenseservices/{id}:
+  put:
+   tags:
+    - "licenseservices"
+   summary: "Update an existing licenseservices."
+   description:  "Update an existing licenseservices."
+   operationId: "modifyRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "key of the licenseservices Maintenance"
+      required: true
+      type: "string"
+    - name: "licenseservices"
+      in: "body"
+      description: "Request Body that contains data required for updating an existing licenseservices"
+      required: true
+      schema:
+       $ref: "../api/licenseDetails.yaml#/definitions/CmcTmImpLicenseMasterDTO"
+    - name: "bindingResult" 
+      in: "body" 
+      description: "Request Body that contains data required for modify an existing record licenseservices" 
+      required: false
+      schema:
+       $ref: "#/definitions/BindingResult"
+   responses:
+    200:
+     description: "Returns updated licenseservices"
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    405:
+     description: "Invalid input"
+    500:
+     description: "Internal error"
+  get:
+   tags:
+    - "licenseservices"
+   summary: "Retrieves the licenseservices by ID."
+   description:  "Retrieves the licenseservices by ID."
+   operationId: "getById"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+    - name: "version"
+      in: "query"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the licenseservices based on given id."
+     schema:
+      $ref: "../api/licenseDetails.yaml#/definitions/CmcTmImpLicenseMasterWrapperDTO"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+  delete:
+   tags:
+    - "licenseservices"
+   summary: "Deletes the licenseservices identified by given ID."
+   description:  "Deletes the licenseservices identified by given ID. Add additional information here for the this endpoint."
+   operationId: "delete"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the licenseservices maintenance"
+      required: true
+      type: "string"
+    - name: "licenseservices"
+      in: "body"
+      description: Request body contain licenseservices and Modification no of licenseservices maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to Authorize existing record.
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../licenseservices/xxx/approve
+
+ /licenseservices/{id}/approve:
+  patch:
+   tags:
+    - "licenseservices"
+   summary: "Authorize the licenseservices by given ID."
+   description:  "Authorize the licenseservices identified by given ID."
+   operationId: "authorize"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the licenseservices maintenance"
+      required: true
+      type: "string"
+    - name: "licenseservices"
+      in: "body"
+      description: Request body contain licenseservices and Modification no of licenseservices maintenance which need to be deleted"
+      required: true
+      schema:
+       $ref: "#/definitions/ModListKeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to close existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../licenseservices/xxx/close
+ /licenseservices/{id}/close:
+  patch:
+   tags:
+    - "licenseservices"
+   summary: "Close the licenseservices by given ID."
+   description:  "Close the licenseservices identified by given ID."
+   operationId: "closeRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the licenseservices maintenance"
+      required: true
+      type: "string"
+    - name: "licenseservices"
+      in: "body"
+      description: Request body contain licenseservices and Modification no of licenseservices maintenance which need to be closed"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to reopen existing record
+#
+#  supprorted http methods PATCH
+#
+# path examples----
+#   PATCH       .../licenseservices/xxx/reopen
+
+ /licenseservices/{id}/reopen:
+  patch:
+   tags:
+    - "licenseservices"
+   summary: "reopen the licenseservices by given ID."
+   description:  "reopen the licenseservices identified by given ID."
+   operationId: "reopenRecord"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Key of the licenseservices maintenance"
+      required: true
+      type: "string"
+    - name: "licenseservices"
+      in: "body"
+      description: Request body contain licenseservices and Modification no of licenseservices maintenance which need to be reopen"
+      required: true
+      schema:
+       $ref: "#/definitions/KeyDto"
+   responses:
+    200:
+     description: "Successful operation."
+     schema:
+      $ref: "#/definitions/ResponseDtoWrapper"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to get all unauthorized records
+#
+#  supprorted http methods GET
+#
+# path examples----
+#   GET       .../licenseservices/xxx/unauthorized
+
+ /licenseservices/{id}/unauthorized:
+  get:
+   tags:
+    - "licenseservices"
+   summary: "Retrives the licenseservices by given ID."
+   description:  "Retrives the licenseservices identified by given ID."
+   operationId: "authQuery"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the licenseservices based on given id."
+     schema:
+       $ref: "../api/licenseDetails.yaml#/definitions/CmcTmImpLicenseMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+
+# path to  history record for remitterid
+#
+#  supprorted http methods GETS
+#
+# path examples----
+#   GET       .../licenseservices/xxx/history
+
+ /licenseservices/{id}/history:
+  get:
+   tags:
+    - "licenseservices"
+   summary: "Retrives the licenseservices by given ID."
+   description:  "Retrives the licenseservices by ID."
+   operationId: "getHistory"
+   parameters:
+    - name: "id"
+      in: "path"
+      description: "Id of the user that needs to be fetched"
+      required: true
+      type: "string"
+   responses:
+    200:
+     description: "Returns the licenseservices based on given id."
+     schema:
+       $ref: "../api/licenseDetails.yaml#/definitions/CmcTmImpLicenseMasterCollection"
+    400:
+     description: "Malformed syntax."
+    401:
+     description: "Request does not have sufficient credentials."
+    403:
+     description: "Request is not authorized."
+    500:
+     description: "Internal error"
+definitions:
+ ModListKeyDto:
+  type: object
+ KeyDto:
+  type: object
+ ResponseDto:
+  type: object
+ ResponseCode:
+  type: object
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ ResponseDtoWrapper:
+  type: object
+ ResponseResourceSupport:
+  type: object

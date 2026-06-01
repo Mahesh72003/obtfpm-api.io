@@ -1,0 +1,131 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TransactionData: 
+    properties: 
+      moduleData: 
+        items: 
+          $ref: "./moduleData.yaml#/definitions/moduleData"
+        type: object
+    type: object
+  TransactionHeaderModel: 
+    properties: 
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      currentStage: 
+        type: string
+      currentUser: 
+        type: string
+      isKYCRequired: 
+        type: boolean
+      processName: 
+        type: string
+      processRefNo: 
+        type: string
+      source: 
+        type: string
+      stageUpdateFlag: 
+        type: boolean
+      submitFlag: 
+        type: boolean
+      taskCreationDate: 
+        format: date-time
+        type: string
+      taskId: 
+        type: string
+      taskOutcome: 
+        type: string
+      updateCategory: 
+        type: string
+      customTaskFields:
+        type: object  
+    type: object
+  TransactionModel: 
+    properties: 
+      additionalFields: 
+        $ref: "./additionalFields.yaml#/definitions/AdditionalFields"
+      exceptions: 
+        $ref: "./common.yaml#/definitions/Exceptions"
+      transactionData: 
+        $ref: "#/definitions/TransactionData"
+      txnIdentification: 
+        $ref: "#/definitions/TxnIdentification"
+    title: transaction
+    type: object
+    xml: 
+      namespace: "http://bpel.ofss.com"
+  TxnIdentification: 
+    properties: 
+      appId: 
+        type: string
+      appKey: 
+        type: string
+      branchCode: 
+        type: string
+      currentStage: 
+        type: string
+      currentUser: 
+        type: string
+      externalSource: 
+        type: string
+      instanceId: 
+        type: string
+      key1: 
+        type: string
+      key2: 
+        type: string
+      key3: 
+        type: string
+      key4: 
+        type: string
+      key5: 
+        type: string
+      stageTitle: 
+        type: string
+      referToStage: 
+        type: string        
+      moduleCode: 
+        type: string
+      processName: 
+        maxLength: 10
+        minLength: 4
+        type: string
+      processRefNo: 
+        type: string
+      workflowId: 
+        type: string
+      sourceRefNo: 
+        type: string
+      applicationDate: 
+        format: date-time
+        type: string        
+      taskCreationDate: 
+        format: date-time
+        type: string
+      taskOutcome: 
+        type: string
+      taskPrioirty: 
+        type: string
+      tenantId: 
+        type: string
+      isPreProcessingRequired:
+        type: string
+      customTaskFields:
+        type: object    
+    required: 
+      - processRefNo
+      - processName
+      - branchCode
+      - currentStage
+      - currentUser
+      - key1
+      - taskOutcome
+    type: object

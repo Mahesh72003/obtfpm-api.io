@@ -1,0 +1,145 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ CmcTmProcessCodeDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     processCode:
+      type: string
+      description: ""
+     processDesc:
+      type: string
+      description: ""
+     processName:
+      type: string
+      description: ""
+     ruleId:
+      type: string
+      description: ""
+     processVersion:
+      type: number
+      description: ""
+     ruleDescription:
+      type: string
+      description: ""
+     defaultVersion:
+      type: string
+      description: ""
+     CmcTmProcessStageDto:
+      type: array
+      items:
+       $ref: '#/definitions/CmcTmProcessStageDto'
+    required:
+     - processCode
+     - processVersion
+ CmcTmProcessStageDto:
+  type: object
+  properties:
+     processCodeId:
+      type: string
+      description: ""
+     id:
+      type: string
+      description: ""
+     seqOrder:
+      type: number
+      description: ""
+     stageId:
+      type: string
+      description: ""
+     stageDesc:
+      type: string
+      description: ""
+     sourceStage:
+      type: string
+      description: ""
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ CmcTmProcessCodeCollection: 
+  description: "Collection of processcode."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/CmcTmProcessCodeDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ CmcTmProcessCodeWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/CmcTmProcessCodeDTO"

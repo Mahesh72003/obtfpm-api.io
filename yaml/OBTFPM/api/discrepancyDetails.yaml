@@ -1,0 +1,98 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DiscrepancyDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"  
+      domainId:
+        type: "string"  
+      subDomainId:
+        type: "string"
+      category:
+        type: string
+      discrepancyCode:
+        type: string
+      discrepancyDescription:
+        type: string
+      discrepancyReceivedDate:
+        type: string
+      discrepancyResolved:
+        type: string
+      discrepancyResolvedDate:
+        type: string
+      discrepancyResolvedRemarks:
+        type: string  
+      versionNumber:
+        type: integer
+        format: int32                                      
+      recordStat:
+        type: string
+      resolvedBySwift:
+        type: string
+      additional:
+        type: string 
+      original:
+        type: string               
+    xml:
+      name: "DiscrepancyDetailsModel"
+  DiscrepancyDetailsDTO:
+    properties:
+      branchCode:
+        type: string
+      discrepancies:
+        items:
+          $ref: "#/definitions/DiscrepancyDetailsModel"
+        type: array
+      domainId:
+        type: string
+    type: object
+    xml:
+      name: "DiscrepancyDetailsDTO"      
+  
+  DiscrepenciesModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"  
+      domainId:
+        type: "string"  
+      fieldId:
+        type: "string"
+      initialValue:
+        type: string
+      receivedValue:
+        type: string
+      discrepant:
+        type: string  
+      versionNumber:
+        type: integer
+        format: int32                                      
+      recordStat:
+        type: string
+      fieldOrder:
+        type: integer
+        format: int32 
+    xml:
+      name: "DiscrepenciesModel"  
+      
+  DiscrepenciesDTO:
+    properties:
+      branchCode:
+        type: string
+      discrepancies:
+        items:
+          $ref: "#/definitions/DiscrepenciesModel"
+        type: array
+      domainId:
+        type: string
+    type: object
+    xml:
+      name: "DiscrepenciesDTO"

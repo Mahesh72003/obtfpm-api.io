@@ -1,0 +1,134 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service performs auditting of all Trade Finance transactions.
+
+This Microservice contains API's to,
+
+1) Auditting
+2) Retrieve audit details based on filter conditions."
+  version: "1.0.0"
+  title: "OBTFPM Audit Service"
+host: "localhost:7001"
+tags:
+  - name: "OBTFPM Audit Service"
+    description: "This is the audit service of OBTFPM."
+schemes:
+- "http"
+
+paths:
+  /audit:
+    post:
+      tags:
+      - "audit"
+      summary: "API to audit interface of OBTFPM mid-office"
+      description: ""
+      operationId: "post"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/auditDetails.yaml#/definitions/auditInput"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/auditDetails.yaml#/definitions/auditOutput"
+        405:
+          description: "Invalid input"
+  /audit/query:
+    post:
+      tags:
+      - "audit"
+      summary: "API to query audit details of OBTFPM mid-office"
+      description: ""
+      operationId: "query"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/xml"
+      - "application/json"
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+            $ref: "../api/auditDetails.yaml#/definitions/auditQueryCollection"
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              type: "string"
+          schema:
+            $ref: "../api/auditDetails.yaml#/definitions/auditTrailCollection"
+        405:
+          description: "Invalid input"

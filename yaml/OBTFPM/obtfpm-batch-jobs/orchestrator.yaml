@@ -1,0 +1,68 @@
+# ---
+# swagger: "2.0"
+# info:
+#   description: "This service caters to the orchestrating needs of Trade Finance.
+
+# It provides an orchestrating framework through which multiple services interact for completing various business requirements of Trade Finance.
+
+# Be it,
+
+# 1) Simulation
+# 2) Amount Block
+# 3) Earmark
+# 4) Handoff"
+#   version: "1.0.0"
+#   title: ""
+# host: "ofss312859:7001"
+# basePath: "/obtfpm-orchestrator-service-api"
+# tags:
+# - name: "OrchestratorAPI"
+# schemes:
+# - "http"
+# paths:
+#   /:
+#     post:
+#       tags:
+#       - "OrchestratorAPI"
+#       operationId: "orchestrate"
+#       consumes:
+#       - "application/json"
+#       - "application/xml"
+#       produces:
+#       - "application/json"
+#       - "application/xml"
+#       parameters:
+#         - name: "userId"
+#           in: "header"
+#           description: "User Id"
+#           required: true
+#           type: "string"
+#         - name: "branchCode"
+#           in: "header"
+#           description: "Branch Code"
+#           required: true
+#           type: "string"
+#         - name: "sourceCode"
+#           in: "header"
+#           description: "Source"
+#           required: false
+#           type: "string"
+#           default: "OBTFPM"
+#         - name: "appId"
+#           in: "header"
+#           type: "string"
+#           required: true
+#         - name: "tenantId"
+#           in: "header"
+#           type: "string"
+#           required: false
+#         - in: "body"
+#           name: "requestDTO"
+#           required: false
+#           schema:
+#             $ref: "../api/orchestratorReqDetails.yaml#/definitions/RequestDTO"
+#       responses:
+#         200:
+#           description: "successful operation"
+#           schema:
+#             $ref: "../api/orchestratorReqDetails.yaml#/definitions/ResponseDTO"

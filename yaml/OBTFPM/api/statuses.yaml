@@ -1,0 +1,26 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  StatusModel: 
+    description: StatusModel
+    properties: 
+      code: 
+        description: "Code against status to be updated"
+        type: string
+      status: 
+        $ref: "./transactionControllerDetails.yaml#/definitions/TransactionControllerStatus"
+    type: object
+  StatusModelCollection: 
+    description: "Collection of StatusModel."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/StatusModel"
+        type: array
+    type: object

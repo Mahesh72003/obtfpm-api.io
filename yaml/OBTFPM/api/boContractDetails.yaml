@@ -1,0 +1,36 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  BOContractDetailsDTO: 
+    properties: 
+      boContractDetails: 
+        $ref: "#/definitions/BOContractDetailsModel"
+    type: object
+    xml: 
+      name: BOContractDetailsDTO
+  BOContractDetailsModel: 
+    properties: 
+      applicationNumber: 
+        type: string
+      boVersionNumber: 
+        type: number
+      boReferenceNumber: 
+        type: string
+      contractJson:
+        $ref: "./tradeFinanceMasterModel.yaml#/definitions/TradeFinanceMasterModel"
+        type: object
+      domainId: 
+        type: string
+      id: 
+        type: string
+      recordStat: 
+        type: string
+    xml: 
+      name: BOContractDetailsModel
+      

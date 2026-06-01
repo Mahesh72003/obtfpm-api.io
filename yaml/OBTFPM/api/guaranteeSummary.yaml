@@ -1,0 +1,52 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  GuaranteeSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/GuaranteeSummaryRecordDTO"
+  GuaranteeSummaryRecordDTO:
+    type: "object"
+    properties:
+      recordNo:
+        type: "string"
+      authStat:
+        type: "string"
+      contractStatus:
+        type: "string"
+      contractRefNo:
+        type: "string"
+      productCode:
+        type: "string"
+      currency:
+        type: "string"
+      amount:
+        type: "number"
+      userRefNo:
+        type: "string"
+      extRefNo:
+        type: "string"
+      custRefDate:
+        type: "string"
+      customerType:
+        type: "string"
+      issueDate:
+        type: "string"
+      expiryDate:
+        type: "string"
+      branch:
+        type: "string"
+      operationCode:
+        type: "string"
+      cifId:
+        type: "string"

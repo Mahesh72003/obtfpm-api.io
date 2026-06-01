@@ -1,0 +1,136 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmBcProductTracersDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+    properties:
+      accexcFrequency:
+        type: number
+        description: ""
+      accexcMedium:
+        type: string
+        description: ""
+      accexcNumTracers:
+        type: number
+        description: ""
+      accexcStartDay:
+        type: number
+        description: ""
+      accexcTracerFlag:
+        type: string
+        description: ""
+      chgexcFrequency:
+        type: number
+        description: ""
+      chgexcMedium:
+        type: string
+        description: ""
+      chgexcNumTracers:
+        type: number
+        description: ""
+      chgexcStartDay:
+        type: number
+        description: ""
+      chgexcTemplateId:
+        type: string
+        description: ""
+      chgexcTracerFlag:
+        type: string
+        description: ""
+      ackexcFrequency:
+        type: number
+        description: ""
+      ackexcMedium:
+        type: string
+        description: ""
+      ackexcNumTracers:
+        type: number
+        description: ""
+      ackexcStartDay:
+        type: number
+        description: ""
+      ackexcTemplateId:
+        type: string
+        description: ""
+      ackexcTracerFlag:
+        type: string
+        description: ""
+      id:
+        type: string
+        description: ""
+      payexcFrequency:
+        type: number
+        description: ""
+      payexcMedium:
+        type: string
+        description: ""
+      payexcNumTracers:
+        type: number
+        description: ""
+      payexcStartDay:
+        type: number
+        description: ""
+      payexcTracerFlag:
+        type: string
+        description: ""
+      prodId:
+        type: string
+        description: ""
+      resexcFrequency:
+        type: number
+        description: ""
+      resexcMedium:
+        type: string
+        description: ""
+      resexcNumTracers:
+        type: number
+        description: ""
+      resexcStartDay:
+        type: number
+        description: ""
+      resexcTracerFlag:
+        type: string
+        description: ""     
+      payexcStartDate:
+        type: string
+        format: date
+        description: ""      
+      resexcStartDate:
+        type: string
+        format: date
+        description: ""      
+      ackexcStartDate:
+        type: string
+        format: date
+        description: ""      
+      chgexcStartDate:
+        type: string
+        format: date
+        description: ""      
+      accexcStartDate:
+        type: string
+        format: date
+        description: ""
+  CmcTmProductTracerResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/CmcTmBcProductTracersDTO"
+  ResponseDto:
+    type: object
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object

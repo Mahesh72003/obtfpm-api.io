@@ -1,0 +1,69 @@
+swagger: "2.0"
+info:
+  version: "1.0.0"
+  title: ""
+host: "localhost:7001"
+basePath: "/tradeFinance/obtfpm-adapter-services/v1/"
+tags:
+- name: "customerReferenceNumberservice"
+schemes:
+- "http"
+paths:
+  /service/customerreferencenumber:  
+    get:
+      tags:
+      - "GuaranteeContractValidation"
+      summary: "This service retrieves the list of contracts for the given input condition."
+      description: "This service retrieves the list of contracts for the given input condition."
+      operationId: "getByCustRefNum"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "applicantId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "benId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "cibId"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "custRefNum"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "Branch Code"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "Returns the list of Contracts for given Contract Reference Number."
+          schema:
+            $ref: "../api/guaranteeDetails.yaml#/definitions/GuaranteeContractQueryResponseDTO"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"

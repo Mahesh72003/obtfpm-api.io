@@ -1,0 +1,239 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ TfpmTmTracerPartyTypeDTO:
+  type: object
+  allOf:
+  - $ref: '#/definitions/GenericDto'
+  - type: object
+    properties:
+     billType:
+      type: string
+      description: ""
+     operation:
+      type: string
+      description: ""
+     partyType:
+      type: string
+      description: ""
+     tenorCode:
+      type: string
+      description: ""
+ ModListKeyDto:
+  type: object
+  properties:
+   modNos:
+    type: array
+    items:
+     type: integer
+   remarks:
+    type: string
+ KeyDto:
+  type: object
+  properties:
+   modNo:
+    type: integer
+   remarks:
+    type: string
+ ResponseDto:
+  type: object
+  properties:
+   id:
+    type: string
+   status:
+    type: string
+   codes:
+    type: array
+    items:
+     $ref: "#/definitions/ResponseCode"
+   requestId:
+    type: string
+ ResponseCode:
+  type: object
+  properties:
+   Code:
+    type: string
+   Desc:
+    type: string
+   Type:
+    type: string
+   Language:
+    type: string
+   args:
+    type: array
+    items:
+     type: object
+   arg:
+    type: string
+ BindingResult:
+  type: object
+ GenericDto:
+  allOf:
+   - type: object
+     discriminator: resource_type
+ TfpmTmTracerPartyTypeCollection: 
+  description: "Collection of tracerpartytype."
+  type: "object"
+  properties:
+   data:
+    type: "array"
+    items: 
+     $ref: "#/definitions/TfpmTmTracerPartyTypeDTO"
+   paging:
+    $ref: "#/definitions/PagingDto"
+ PagingDto:
+  type: object
+  properties:
+   totalResults:
+    type: integer
+ ResponseDtoWrapper:
+  type: object
+  properties:
+   messages:
+    $ref: "#/definitions/ResponseDto"
+   data:
+    $ref: "#/definitions/ResponseResourceSupport"
+ ResponseResourceSupport:
+  type: object
+ TfpmTmTracerPartyTypeWrapperDTO:
+  type: object
+  properties:
+   data:
+    $ref: "#/definitions/TfpmTmTracerPartyTypeDTO"
+ TracerDetails: 
+    properties: 
+      acceptanceFrequency: 
+        type: integer
+      acceptanceMedium: 
+        type: string
+      acceptanceNextDate: 
+        type: string
+      acceptanceNumberOfTracers: 
+        type: integer
+      acceptancePreviousDate: 
+        type: string
+      acceptanceReceiverPartyType: 
+        type: string
+      acceptanceRequired: 
+        type: string
+      acceptanceStartDate: 
+        type: string
+      acceptanceStartDay: 
+        type: integer
+      acknowledgementFrequency: 
+        type: integer
+      acknowledgementMedium: 
+        type: string
+      acknowledgementNextDate: 
+        type: string
+      acknowledgementNumberOfTracers: 
+        type: integer
+      acknowledgementPreviousDate: 
+        type: string
+      acknowledgementReceiverPartyType: 
+        type: string
+      acknowledgementRequired: 
+        type: string
+      acknowledgementStartDate: 
+        type: string
+      acknowledgementStartDay: 
+        type: integer
+      chargeFrequency: 
+        type: number
+      chargeMedium: 
+        type: string
+      chargeNextDate: 
+        type: string
+      chargeNumberOfTracers: 
+        type: number
+      chargePreviousDate: 
+        type: string
+      chargeReceiverPartyType: 
+        type: string
+      chargeRequired: 
+        type: string
+      chargeStartDate: 
+        type: string
+      chargeStartDay: 
+        type: integer
+      confirmationFrequency: 
+        type: number
+      confirmationMedium: 
+        type: string
+      confirmationNextDate: 
+        type: string
+      confirmationNumberOfTracers: 
+        type: number
+      confirmationPreviousDate: 
+        type: string
+      confirmationReceiverPartyType: 
+        type: string
+      confirmationRequired: 
+        type: string
+      confirmationStartDate: 
+        type: string
+      confirmationStartDay: 
+        type: integer
+      discrepancyFrequency: 
+        type: integer
+      discrepancyMedium: 
+        type: string
+      discrepancyNextDate: 
+        type: string
+      discrepancyNumberOfTracers: 
+        type: integer
+      discrepancyPreviousDate: 
+        type: string
+      discrepancyReceiverPartyType: 
+        type: string
+      discrepancyRequired: 
+        type: string
+      discrepancyStartDate: 
+        type: string
+      discrepancyStartDay: 
+        type: integer
+      domainId: 
+        type: string
+      id: 
+        type: string
+      paymentFrequency: 
+        type: integer
+      paymentMedium: 
+        type: string
+      paymentNextDate: 
+        type: string
+      paymentNumberOfTracers: 
+        type: integer
+      paymentPreviousDate: 
+        type: string
+      paymentReceiverPartyType: 
+        type: string
+      paymentRequired: 
+        type: string
+      paymentStartDate: 
+        type: string
+      paymentStartDay: 
+        type: integer
+      recordStat: 
+        type: string
+      acceptanceTemplateId:
+        type: string
+      acknowledgementTemplateId:
+       type: string
+      chargeTemplateId:
+       type: string
+      confirmationTemplateId:
+       type: string
+      discrepancyTemplateId:
+       type: string
+      paymentTemplateId:
+       type: string
+    type: object
+    xml: 
+      name: TracerDetails

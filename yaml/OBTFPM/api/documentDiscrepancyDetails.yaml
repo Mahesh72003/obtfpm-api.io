@@ -1,0 +1,97 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DocumentDiscrepancyDetailsDTO: 
+    properties: 
+      branchCode: 
+        type: string
+      documentDetails: 
+        items: 
+          $ref: "#/definitions/DocumentDiscrepancyDetailsModel"
+        type: array
+      domainId: 
+        type: string
+    type: object
+  DocumentDiscrepancyDetailsModel: 
+    properties: 
+      clauses: 
+        items: 
+          $ref: "./clauseDetails.yaml#/definitions/ClausesModel"
+        type: array
+      coverLetterDate: 
+        type: string
+      coverLetterRefNumber: 
+        type: string
+      discrepancyAdditional: 
+        type: string
+      discrepancyCategory: 
+        type: string
+      discrepancyCode: 
+        type: string
+      discrepancyDescription: 
+        type: string
+      discrepancyId: 
+        type: string
+      discrepancyReceivedDate: 
+        type: string
+      discrepancyResolutionDate: 
+        type: string
+      discrepancyResolutionRemarks: 
+        type: string
+      discrepancyResolved: 
+        type: string
+      discrepancyResolvedBySwift: 
+        type: string
+      discrepant: 
+        type: string
+      documentCode: 
+        type: string
+      documentDate: 
+        type: string
+      documentDescription: 
+        type: string
+      documentName: 
+        type: string
+      documentReferenceNumber: 
+        type: string
+      documentTypeCode: 
+        type: string
+      domainType: 
+        type: string
+      id: 
+        type: string
+      noOfCopies: 
+        type: number
+      noOfOriginals: 
+        type: string
+      receivedCopy: 
+        type: number
+      receivedDocumentDescription: 
+        type: string
+      receivedOriginal: 
+        type: string
+      receivedSecondCopy: 
+        type: number
+      receivedSecondOriginal: 
+        type: string
+      recordStat: 
+        type: string
+      reimBankCopy: 
+        type: number
+      serialNum: 
+        type: integer
+      subDomainId: 
+        type: string
+      versionNum: 
+        type: integer
+      isExisting:
+        type: string
+    type: object
+    xml: 
+      name: DocumentDiscrepancyDetailsModel  

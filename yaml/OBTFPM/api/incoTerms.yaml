@@ -1,0 +1,79 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TfpmTmIncotermsMasterWrapperDTO:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TfpmTmIncotermsMasterDTO"        
+  TfpmTmIncotermsMasterCollection: 
+    description: "Collection of incoterms."
+    type: "object"
+    properties:
+      data:
+        type: "array"
+        items: 
+          $ref: "#/definitions/TfpmTmIncotermsMasterDTO"
+      paging:
+        $ref: "#/definitions/PagingDto"
+  TfpmTmIncotermsMasterDTO:
+    type: object
+    allOf:
+    - $ref: '#/definitions/GenericDto'
+    - type: object
+      properties:
+        incoDescription:
+          type: string
+          description: ""
+        incoTerm:
+          type: string
+          description: ""
+    required:
+      - id
+      - incoTerm
+  GenericDto: 
+    allOf: 
+      - 
+        discriminator: resource_type
+        type: object   
+  PagingDto:
+    type: "object"
+  ResponseDto:
+    type: object
+  NKValuesDto:
+   type: object
+   properties:
+    id:
+     type: string
+    modNo:
+     type: integer
+    wrapper:
+     $ref: "#/definitions/ResponseDto"
+  TfpmTmIncotermsMasterResponseDtoWrapper:
+    type: object
+    properties:
+      messages:
+        $ref: "#/definitions/ResponseDto"
+      data:
+        $ref: "#/definitions/TfpmTmIncotermsMasterDTO"
+  CloseDto:
+    type: object
+    properties:
+      modNo:
+        type: integer  
+      remarks:
+        type: string
+  ReOpenDto:
+   type: object
+   properties:
+      modNo:
+        type: integer  
+      remarks:
+        type: string 
+           

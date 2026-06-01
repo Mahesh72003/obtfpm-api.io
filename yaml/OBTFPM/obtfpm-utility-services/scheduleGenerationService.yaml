@@ -1,0 +1,74 @@
+
+basePath: /tradeFinance/operationcodedetails-services
+host: "localhost:7001"
+info: 
+  title: "Schedule Generation Microservice"
+  version: "1.0.0"
+paths: 
+  /generatedschedule: 
+    post: 
+      description: "Service to generate schedule"
+      operationId: getGeneratedSchedule
+      parameters: 
+        - 
+          in: body
+          name: body
+          required: true
+          schema: 
+            $ref: "../api/liabilityScheduleDetails.yaml#/definitions/ScheduleGeneratorDto"
+        - 
+          description: appId
+          in: header
+          name: appId
+          required: true
+          type: string
+        - 
+          description: userId
+          in: header
+          name: userId
+          required: true
+          type: string
+        - 
+          description: branchCode
+          in: header
+          name: branchCode
+          required: true
+          type: string
+        - 
+          in: header
+          name: tenantId
+          required: false
+          type: string
+        - 
+          default: OBTFPM
+          in: header
+          name: sourceCode
+          required: false
+          type: string
+      produces: 
+        - application/json
+        - application/xml
+      responses: 
+        200: 
+          description: Success
+          schema: 
+            type: object          
+        400: 
+          description: "Malformed syntax."
+        401: 
+          description: "Request does not have sufficient credentials."
+        403: 
+          description: "Request is not authorized."
+        405: 
+          description: "Invalid input"
+        500: 
+          description: "Internal error"
+      summary: "Service for getting operation types"
+      tags: 
+        - scheduleGenerationService
+schemes: 
+  - http
+swagger: "2.0"
+tags: 
+  - 
+    name: scheduleGenerationService

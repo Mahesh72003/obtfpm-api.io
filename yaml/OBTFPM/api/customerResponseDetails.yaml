@@ -1,0 +1,40 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CustomerResponseDetailsModel: 
+    properties: 
+      ccEmailId: 
+        type: string
+      customerRemarks: 
+        type: string
+      customerResponse: 
+        type: string
+      customerResponseDate: 
+        type: string
+      domainId: 
+        type: string
+      domainType: 
+        type: string
+      draftConfirmByCustomer: 
+        type: string
+      draftMessage: 
+        type: string
+      id: 
+        type: string
+      recordStat: 
+        type: string
+      toEmailId: 
+        type: string
+      versionNum: 
+        type: integer
+    required: 
+      - domainId
+    type: object
+    xml: 
+      name: CustomerResponseDetailsModel      

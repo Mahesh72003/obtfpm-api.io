@@ -1,0 +1,64 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  DepositLinkageMasterDTO:
+    type: "object"
+    properties:
+      applicationNumber:
+        type: "string"
+      amount:
+        type: "number"
+      txnCurrency:
+        type: "string"
+      depositLinkageDTOLs:
+        type: "array"
+        items:
+          $ref: "#/definitions/DepositLinkageDTO"
+  DepositLinkageDTO:
+    type: "object" 
+    properties:
+      account:
+        type: "string"
+      linkageAmountInTransactionCcy:
+        type: "number"
+      linkedToBranch:
+        type: "string"
+      accountCurrency:
+        type: "string"      
+      applicationNumber:
+        type: "string"     
+      transactionStatus:
+        type: "string"      
+  DepositLinkageMasterResponseDTO:
+    type: "object"
+    properties:
+      depositLinkageDTOLs:
+        type: "array"
+        items:
+          $ref: "#/definitions/DepositLinkageResponseDTO"
+      status:
+        type: "string"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"
+  DepositLinkageResponseDTO:
+    type: "object"
+    properties:
+      account:
+        type: "string"
+      depositRefNo:
+        type: "string"
+      

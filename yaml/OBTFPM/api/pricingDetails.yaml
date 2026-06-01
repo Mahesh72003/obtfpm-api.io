@@ -1,0 +1,151 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  PricingDetailModel:
+    type: "object"
+    properties:
+      componentId:
+        type: "string"
+      ratePercentage:
+        type: "number"
+      currencyCode:
+        type: "string"
+      rate:
+        type: "number"
+      modifiedRate:
+        type: "number"
+      amount:
+        type: "number"
+      modifiedAmount:
+        type: "number"
+      settlementAccount:
+        type: "string"
+      waiveFlag:
+        type: "string"
+      deferFlag:
+        type: "string"
+      blockNumber:
+        type: "string"
+      blockStatus:
+        type: "string"
+      componentType:
+        type: "string"
+      recordStat:
+        type: "string"
+      versionNumber:
+        type: integer
+      id:
+        type: "string"
+      domainType:
+        type: "string"
+      details:
+        type: "string"
+      settlementAccountBranch:
+        type: "string"
+      billingRequiredFlag:
+        type: "string"
+      chargeToAccountOf:
+        type: "string"
+      accountBalance:
+        type: "number"
+      settlementAccountCCY:
+        type: "string"
+      latestEventSeqNo:
+        type: integer
+      contractReferenceNo:
+        type: "string"
+      rule:
+        type: "string"
+      createEventSeqNo:
+        type: integer
+      externalPricingRequired:
+        type: "string"
+      eventSeqNo:
+        type: integer
+      discAccAppl:
+        type: "string"
+      accrualRequired:
+        type: "string"
+      liquidationStat:
+        type: "string"
+      arApFlag:
+        type: "string"
+      arApFlagOBTF:
+        type: "string"
+      tagCcy:
+        type: "string"
+      tagAmount:
+        type: number
+      liqdInd:
+        type: "string"
+      cmnPickEventSeqNo:
+        type: integer
+      cmnEvent:
+        type: "string"
+      cmnCollPerd:
+        type: integer
+      cmnRatePercentage:
+        type: "number"
+      cmnRate:
+        type: "number"
+      cmnPayType:
+        type: "string"
+      cmnCalcMethod:
+        type: "string"
+      cmnParty:
+        type: "string"
+      cmnStartDate:
+        type: "string"
+      cmnStopDate: 
+        type: "string"
+      cmnGoodDate:
+        type: "string"
+      cmnRndPer:
+        type: integer
+      cmnAppRate:
+        type: "string"
+      cmnCommissionCalBasis:
+        type: "number"
+      cmnEventDesc:
+        type: "string"
+      appChargeAmount:
+        type: "number"
+      appArapFlag:
+        type: "string"
+      appWaiver:
+        type: "string"
+      appDisAccrAppl:
+        type: "string"
+      revenueShareAmount:
+        type: "number"
+      compDesc:
+        type: "string"
+      taxType:
+        type: "string"
+      taxValuedate:
+        type: "string"
+      taxTranDate:
+        type: "string"
+    xml:
+      name: "PricingDetailModel"
+  PricingDetailDTO:
+    type: "object"
+    properties:
+      domainId:
+        type: "string"
+      branchCode:
+        type: "string"
+      reCalcFlag:
+        type: "string"        
+      pricingDetails:
+        type: array
+        items:
+          $ref: "#/definitions/PricingDetailModel"
+    xml:
+      name: "PricingDetailDTO"

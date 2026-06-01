@@ -1,0 +1,1009 @@
+#  This source is part of the Oracle Banking Software Product.
+#  Copyright 2018 , 2018 , Oracle and/or its affiliates.  All rights reserved.
+#
+#  No part of this work may be reproduced, stored in a retrieval system, adopted or transmitted in any form or by any means, electronic, mechanical, photographic, graphic, optic recording or otherwise, translated in any language or computer language, without the prior written permission of Oracle and/or its affiliates.
+#
+#  Oracle Financial Services Software Limited.
+#  Oracle Park, Off Western Express Highway,
+#  Goregaon (East),
+#  Mumbai - 400 063, India.
+#
+swagger: "2.0"
+info:
+  description: "This service caters to tracking the Settlement details of a given Trade Finance Transaction. This Microservice contains API's to,
+
+1) Record the Settlements data segments for a given Trade Finance Transaction.
+2) Update the Settlements data segments for a given Trade Finance Transaction. "
+  version: "1.0.1"
+  title: "SettlementDetails REST service"
+host: "localhost:7001"
+basePath: "/tradeFinance/settlement/v1"
+tags:
+  - name: SettlementDetails
+    description: "API for SettlementDetails service Operations"
+schemes:
+- "https"
+paths:
+  /settlementDetails:
+    post:
+      tags:
+        - SettlementDetails
+      summary: Adds SettlementDetails for a transaction.
+      description: ''
+      operationId: addSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - in: body
+        name: body
+        description: SettlementDetails that needs to be mapped to a transaction.
+        required: true
+        schema:
+          $ref: '#/definitions/SettlementDetailsDTO'
+      responses:
+        201:
+          description: "successful operation"
+          headers:
+            Location:
+              description: "URL of newly created collateral"
+              type: "string"
+          schema:
+            $ref: "../api/common.yaml#/definitions/InlineResponse"
+        405:
+          description: "Invalid input"
+  /settlementDetails/{domainId}:
+    put:
+      tags:
+        - SettlementDetails
+      summary: Modify settlementDetails for a transaction.
+      description: ''
+      operationId: modifySettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: SettlementDetails that needs to be modified for a transaction.
+          required: true
+          schema:
+            $ref: '#/definitions/SettlementDetailsDTO'
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    patch:
+      tags:
+        - SettlementDetails
+      summary: Update settlementDetails for this transaction.
+      description: ''
+      operationId: updateSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - in: body
+          name: body
+          description: SettlementDetails that needs to be updated for a transaction.
+          required: true
+          schema:
+            $ref: '#/definitions/SettlementDetailsDTO'
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    delete:
+      tags:
+        - SettlementDetails
+      summary: Delete settlementDetails for a transaction.
+      description: ''
+      operationId: deleteSettlementDetails
+      consumes:
+        - application/json
+        - application/xml
+      produces:
+        - application/xml
+        - application/json
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+        - SettlementDetails
+      summary: Retrieve settlementDetails for a given transaction
+      description: ''
+      operationId: getSettlementDetailsByDomainId
+      parameters:
+        - name: "userId"
+          in: "header"
+          description: "User Id"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "sourceCode"
+          in: "header"
+          description: "Source"
+          required: false
+          type: "string"
+          default: "OBTFPM"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "recordStat"
+          in: "query"
+          type: "string"
+          required: false
+          default: "W"
+        - name: domainId
+          in: path
+          description: Status values that need to be considered for filter
+          required: true
+          type: string
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: '#/definitions/SettlementDetailsDTO'
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /settlementDetails/{domainId}/{latestDomainId}/{oldDomainId}/{versionNumber}/{actionFlag}/final/:
+    post:
+      tags:
+        - SettlementDetails
+      summary: "Submit SettlementDetails."
+      description: "Submit SettlementDetails."
+      operationId: "submitSettlementDetailsDetails"
+      parameters:
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the SettlementDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "latestDomainId"
+        in: "path"
+        description: "latestDomainId for which the SettlementDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "oldDomainId"
+        in: "path"
+        description: "oldDomainId for which the SettlementDetails have to be retrieved"
+        required: true
+        type: "string"
+      - name: "versionNumber"
+        in: "path"
+        description: "versionNumber for which the SettlementDetails have to be retrieved"
+        required: true
+        type: "integer"
+      - name: "actionFlag"
+        in: "path"
+        description: "actionFlag for which the SettlementDetails have to be retrieved"
+        required: true
+        type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+  /settlementDetails/v1/settlementPartyDetails/{parentId}:
+    post:
+      tags:
+        - "SettlementDetails"
+      summary: "Create settlementPartyDetails."
+      description: "Create settlementPartyDetails."
+      operationId: "createSettlementPartyDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+        - in: "body"
+          name: "body"
+          required: false
+          schema:
+            $ref: "#/definitions/SettlementPartyDetailsDTO"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+      - "SettlementDetails"
+      summary: "Service for getting Payment details."
+      description: "Service for getting Payment details."
+      operationId: "getSettlementPartyDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/SettlementPartyDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    put:
+      tags:
+      - "SettlementDetails"
+      summary: "Service for updating mutliple sub resources of Payment details."
+      description: "Service for updating mutliple sub resources of Payment details."
+      operationId: "modifySettlementPartyDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "#/definitions/SettlementPartyDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "SettlementDetails"
+      summary: "Service for updating mutliple sub resources of Payment Details  ."
+      description: "Service for updating mutliple sub resources of Payment Details  ."
+      operationId: "updatePartyDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/SettlementPartyModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "SettlementDetails"
+      summary: "Deletes the Payment details identified by given ParentID."
+      description:  "Deletes the SettlementPartyDetails identified by given ParentID."
+      operationId: "deleteSettlementPartyDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "Id of the Payment details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+
+  /settlementDetails/v1/settlementPartyDetails/final/{parentId}:
+    post:
+      tags:
+          - "SettlementDetails"
+      summary: "submit the Payment details identified by given ParentID."
+      description: "Submit the SettlementPartyDetails identified by given ParentID."
+      operationId: "submitSettlementPartyDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "parentId of the Payment details that needs to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /settlementDetails/v1/settlementFftDetails/{parentId}:
+    post:
+      tags:
+        - "SettlementDetails"
+      summary: "Create settlementFftDetails."
+      description: "Create settlementFftDetails."
+      operationId: "createSettlementFftDetails"
+      consumes:
+      - "application/json"
+      - "application/xml"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+        - in: "body"
+          name: "body"
+          required: false
+          schema:
+            $ref: "#/definitions/SettlementFftDetailsDTO"
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    get:
+      tags:
+      - "SettlementDetails"
+      summary: "Service for getting Payment details."
+      description: "Service for getting Payment details."
+      operationId: "getSettlementFftDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      - name: "recordStat"
+        in: "query"
+        required: false
+        type: "string"
+        default: "W"
+      responses:
+        200:
+          description: "Success"
+          schema:
+            $ref: "#/definitions/SettlementFftDetailsDTO"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+    put:
+      tags:
+      - "SettlementDetails"
+      summary: "Service for updating mutliple sub resources of Payment details."
+      description: "Service for updating mutliple sub resources of Payment details."
+      operationId: "modifySettlementFftDetails"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: false
+        schema:
+          $ref: "#/definitions/SettlementFftDetailsDTO"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    patch:
+      tags:
+      - "SettlementDetails"
+      summary: "Service for updating mutliple sub resources of Payment Details  ."
+      description: "Service for updating mutliple sub resources of Payment Details  ."
+      operationId: "updateFftDetailFields"
+      produces:
+      - "application/json"
+      - "application/xml"
+      parameters:
+      - name: "parentId"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "body"
+        required: true
+        schema:
+          $ref: "#/definitions/SettlementFftModel"
+      - name: "appId"
+        in: "header"
+        description: "appId"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "userId"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        200:
+          description: "Success"
+        400:
+          description: "Bad Request"
+        500:
+          description: "Internal Server Error"
+    delete:
+      tags:
+        - "SettlementDetails"
+      summary: "Deletes the Payment details identified by given ParentID."
+      description:  "Deletes the SettlementFftDetails identified by given ParentID."
+      operationId: "deleteSettlementFftDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "Id of the Payment details that needs to be fetched"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation."
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /settlementDetails/v1/settlementFftDetails/final/{parentId}:
+    post:
+      tags:
+          - "SettlementDetails"
+      summary: "submit the Payment details identified by given ParentID."
+      description: "Submit the SettlementFftDetails identified by given ParentID."
+      operationId: "submitSettlementFftDetails"
+      parameters:
+        - name: "appId"
+          in: "header"
+          type: "string"
+          required: true
+        - name: "userId"
+          in: "header"
+          description: "userId"
+          required: true
+          type: "string"
+        - name: "branchCode"
+          in: "header"
+          description: "branchCode"
+          required: true
+          type: "string"
+        - name: "tenantId"
+          in: "header"
+          type: "string"
+          required: false
+        - name: "parentId"
+          in: "path"
+          description: "parentId of the Payment details that needs to be submitted"
+          required: true
+          type: "string"
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        500:
+          description: "Internal error"
+  /settlementDetails/delete/{domainId}/:
+    delete:
+      tags:
+        - "SettlementDetails"
+      summary: "delete SettlementDetailsByDomainId"
+      description: "delete SettlementDetailsByDomainId"
+      operationId: "deleteSettlementDetailsByDomainId"
+      parameters:      
+      - name: "domainId"
+        in: "path"
+        description: "domainId for which the settlementDetails have to be deleted"
+        required: true
+        type: "string"
+      - name: "userId"
+        in: "header"
+        description: "User Id"
+        required: true
+        type: "string"
+      - name: "branchCode"
+        in: "header"
+        description: "branchCode"
+        required: true
+        type: "string"
+      - name: "appId"
+        in: "header"
+        type: "string"
+        required: true
+      - name: "sourceCode"
+        in: "header"
+        description: "Source"
+        required: false
+        type: "string"
+        default: "OBTFPM"
+      - name: "tenantId"
+        in: "header"
+        type: "string"
+        required: false
+      responses:
+        201:
+          description: ""
+          schema:
+              $ref: "../api/common.yaml#/definitions/InlineResponse"
+        400:
+          description: "Malformed syntax."
+        401:
+          description: "Request does not have sufficient credentials."
+        403:
+          description: "Request is not authorized."
+        405:
+          description: "Invalid input"
+        500:
+          description: "Internal error"
+          
+definitions:
+  SettlementDetailsModel:
+    $ref: "../api/settlementAccountDetails.yaml#/definitions/SettlementDetailsModel"
+  SettlementDetailsDTO:
+    $ref: "../api/settlementAccountDetails.yaml#/definitions/SettlementDetailsDTO"
+  SettlementPartyDetailsDTO:
+    $ref: "../api/settlementAccountDetails.yaml#/definitions/SettlementPartyDetailsDTO"
+  SettlementPartyModel:
+    $ref: "../api/settlementAccountDetails.yaml#/definitions/SettlementPartyModel"
+  SettlementFftDetailsDTO:
+    $ref: "../api/settlementAccountDetails.yaml#/definitions/SettlementFftDetailsDTO"
+  SettlementFftModel:
+    $ref: "../api/settlementAccountDetails.yaml#/definitions/SettlementFftModel"
+  ResponseDto:
+    type: object
+  ResponseCode:
+    type: object
+  ResponseDtoWrapper:
+    type: object
+  ResponseResourceSupport:
+    type: object
+externalDocs:
+  description: Find out more about Swagger
+  url: 'http://swagger.io'

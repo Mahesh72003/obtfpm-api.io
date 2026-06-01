@@ -1,0 +1,67 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+ AmendmentBenConsentSummaryRecordDTO: 
+    properties: 
+      applicantName: 
+        type: string
+      amndSerialNo: 
+        type: string  
+      applicantId: 
+        type: number
+      amendSeq: 
+        type: string
+      amtNegTol: 
+        type: number  
+      amtPosTol: 
+        type: number    
+      benefId: 
+        type: number
+      benefName: 
+        type: string
+      branch: 
+        type: string
+      contAmount: 
+        type: number
+      closureDate: 
+        type: string
+      contractRefNo: 
+        type: string
+      currency: 
+        type: string
+      expiryDate: 
+        type: string
+      issueDate: 
+        type: string
+      inDecAmnt: 
+        type: number
+      productType: 
+        type: string  
+      status: 
+        type: string
+      transferrable: 
+        type: string
+      transferredAmnt: 
+        type: number
+      transferredLc: 
+        type: string
+      versionNo: 
+        type: number      
+    type: object
+    xml: 
+      name: AmendmentSummaryRecordDTO    
+ AmendmentSummaryBenConsentResponseDTO: 
+    properties: 
+      data: 
+        description: "Error Code List"
+        items: 
+          $ref: "#/definitions/AmendmentBenConsentSummaryRecordDTO"
+        type: array
+    type: object
+    

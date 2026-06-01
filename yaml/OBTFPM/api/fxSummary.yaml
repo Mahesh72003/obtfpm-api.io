@@ -1,0 +1,145 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions: 
+  FxSummaryResponseDTO:
+    type: "object"
+    properties:
+      data:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "#/definitions/FxSummaryRecordDTO"
+  FxSummaryRecordDTO:
+    type: "object"
+    properties:
+      recordNo:
+        type: "string"
+      botCurrency:
+        type: "string"
+      botValDate:
+        type: "string"
+      bs:
+        type: "string"
+      customerId:
+        type: "string"
+      contractRefNo:
+        type: "string"
+      product:
+        type: "string"
+      soldCurrency:
+        type: "string"
+      soldValDate:
+        type: "string"
+      userRefNo:
+        type: "string"
+      authStat:
+        type: "string"
+      contractStatus:
+        type: "string"
+      soldAmount:
+        type: "string"
+      botAmount:
+        type: "string"
+      autoLiquidation:
+        type: "string"
+  FxResponseDTO:
+    type: "object"
+    properties:
+      contractRefNo:
+        type: "string"
+      userRefNo:
+        type: "string"
+      productCode:
+        type: "string"
+      productDesc:
+        type: "string"
+      customerId:
+        type: "string"
+      contractCurrency:
+        type: "string"
+      rate:
+        type: "number"
+      netType:
+        type: "string"
+      botAccBranch:
+        type: "string"
+      soldAccBranch:
+        type: "string"
+      autoRoll:
+        type: "string"
+      soldAccount:
+        type: "string"
+      spotDate:
+        type: "string"
+      spotCycle:
+        type: "string"
+      botCurrency:
+        type: "string"
+      amountInLocalCcy:
+        type: "number"
+      spotRate:
+        type: "number"
+      botAccount:
+        type: "string"
+      eventCode:
+        type: "string"
+      setSoldCcy:
+        type: "string"
+      setBotCcy:
+        type: "string"
+      billDueAmount:
+        type: "number"
+      autoLiquidation:
+        type: "string"
+      buySellIndicator:
+        type: "string"
+      bookingDate:
+        type: "string"
+      botValDate:
+        type: "string"
+      botAmount:
+        type: "number"
+      soldCurrency:
+        type: "string"
+      soldAmount:
+        type: "number"
+      plCurrency:
+        type: "string"
+      contingentLcyAmount:
+        type: "number"
+      soldValDate:
+        type: "string"
+      esnLog:
+        type: "string"
+      authStat:
+        type: "string"
+      contractStatus:
+        type: "string"
+      botDealAmount:
+        type: "number"
+      soldDealAmount:
+        type: "number"
+      expiryDate:
+        type: "string"
+      fromDeliveryperiod:
+        type: "string"
+      toDeliveryperiod:
+        type: "string"
+      status:
+        type: "string"
+      warningCode:
+        description: "Warning Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/WarningCodeDTO"
+      errorCode:
+        description: "Error Code List"
+        type: "array"
+        items:
+          $ref: "./common.yaml#/definitions/ErrorCodeDTO"

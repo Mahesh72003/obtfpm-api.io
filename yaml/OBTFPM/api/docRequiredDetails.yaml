@@ -1,0 +1,60 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  DocRequiredDetails: 
+    properties: 
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      clauseDetails: 
+        items: 
+          $ref: "./clauseDetails.yaml#/definitions/ClauseDetails"
+        type: array
+      code: 
+        type: string
+      copy: 
+        type: string
+      coverLetterDate: 
+        type: string
+      coverLetterRefNumber: 
+        type: string
+      documentDate: 
+        type: string
+      documentDescription: 
+        type: string
+      documentName: 
+        type: string
+      documentReferenceNumber: 
+        type: string
+      documentTypeCode: 
+        type: string
+      original: 
+        type: string
+      receivedCopy: 
+        type: number
+      receivedDocumentDescription: 
+        type: string
+      receivedOriginal: 
+        type: string
+      receivedSecondCopy: 
+        type: number
+      receivedSecondOriginal: 
+        type: string
+      reimBankCopy: 
+        type: number
+      serialNum: 
+        type: integer
+      tradeFinanceDetails: 
+        type: string
+      isExisting:
+        type: string        
+    type: object
+    xml: 
+      name: DocRequiredDetails    

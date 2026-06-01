@@ -1,0 +1,75 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  AdditionalFields: 
+    properties: 
+      charField: 
+        items: 
+          $ref: "#/definitions/CharField"
+        type: array
+      dateField: 
+        items: 
+          $ref: "#/definitions/DateField"
+        type: array
+      numericField: 
+        items: 
+          $ref: "#/definitions/NumericField"
+        type: array
+    type: object
+  AdditionalAttributes: 
+    properties: 
+      addFieldName: 
+        type: string
+      addFieldValue: 
+        type: string
+    type: object
+    xml: 
+      name: AdditionalAttributes
+  AdditionalAttributes1: 
+    properties: 
+      fieldSet: 
+        items: 
+          $ref: "#/definitions/AdditionalAttributes"
+        type: array
+    type: object
+    xml: 
+      name: AdditionalAttributes1    
+      
+  NumericField: 
+    properties: 
+      additionalFieldName: 
+        type: string
+        xml: 
+          attribute: true
+          name: additional_field_name
+      value: 
+        type: number
+    type: object        
+    
+    
+  CharField: 
+    properties: 
+      additionalFieldName: 
+        type: string
+        xml: 
+          attribute: true
+          name: additional_field_name
+      value: 
+        type: string
+    type: object
+  DateField: 
+    properties: 
+      additionalFieldName: 
+        type: string
+        xml: 
+          attribute: true
+          name: additional_field_name
+      value: 
+        type: string
+    type: object      

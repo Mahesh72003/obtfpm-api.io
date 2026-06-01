@@ -1,0 +1,274 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  TradeFinanceMasterModel: 
+    description: "Collection of Trade Finance DTO's."
+    properties:
+      taskId: 
+        type: string
+      workflowId: 
+        type: string 
+      txnStatus:
+        type: string
+      customFields:
+        type: object
+      customTaskFields:
+        type: object
+      islamicProcess:
+        type: string    
+      accountingDetails: 
+        items: 
+          $ref: "./accountingDetails.yaml#/definitions/AccountingDetailsModel"
+        type: array
+      boContractDetails:
+        $ref: "./boContractDetails.yaml#/definitions/BOContractDetailsModel"
+      messageDetails:
+        items:
+          $ref: "./verificationDetails.yaml#/definitions/VerificationDetailsModel"
+        type: array
+      remarksDetails:
+        items: 
+          $ref: "./commentDetails.yaml#/definitions/CommentModel"
+        type: array
+      eventDetails:
+        items:
+          $ref: "./events.yaml#/definitions/EventsRecordDTO"
+        type: array
+      additionalAttributes: 
+        type: object
+      adviceDetails: 
+        items: 
+          $ref: "./adviceDetails.yaml#/definitions/AdviceDetailsModel"
+        type: array
+      documentsMasterModelList:
+        items: 
+          $ref: "./documentsReferenceDetails.yaml#/definitions/DocumentsReferenceModel"
+        type: array  
+      amlDetails: 
+        $ref: "./amlDetails.yaml#/definitions/AMLDetail"
+        type: object
+      applicationCategoryCode: 
+        type: string
+      applicationNumber: 
+        type: string
+      carrierDetails: 
+        $ref: "./carrierDetails.yaml#/definitions/CarrierDTO"
+        type: object
+      collateralDetails: 
+        $ref: "./collateralDetails.yaml#/definitions/CollateralDetailDTO"
+        type: object
+      depositDetails: 
+        $ref: "./depositLinkageDetails.yaml#/definitions/DepositLinkageDetailsDTO"
+        type: object  
+      customerResponseDetails: 
+        $ref: "./customerResponseDetails.yaml#/definitions/CustomerResponseDetailsModel"
+        type: object
+      customerInstructionDetails:
+        items:
+          $ref: "./customerInstructionDetails.yaml#/definitions/CustomerInstructionDetailsModel"
+        type: array
+      dataSegmentCode: 
+        type: string
+      discrepancyDetails: 
+        $ref: "./discrepancyDetails.yaml#/definitions/DiscrepancyDetailsDTO"
+      documentDetails: 
+        $ref: "./documents.yaml#/definitions/DocumentDTO"
+        type: object
+      documentDiscrepancyDetails: 
+        $ref: "./documentDiscrepancyDetails.yaml#/definitions/DocumentDiscrepancyDetailsDTO"
+        type: object
+      documentLinkageDetails: 
+        $ref: "./documents.yaml#/definitions/DocumentLinkageDTO"
+        type: object
+      documentaryCollectionDetails: 
+        $ref: "./documentaryCollectionDetails.yaml#/definitions/DocumentaryCollectionDetailsModel"
+        type: object
+      domainId: 
+        type: string
+      latestDomainId: 
+        type: string
+      oldDomainId: 
+        type: string
+      versionNumber:
+        type: "integer"
+        format: "int32"
+      draftDetails: 
+        items: 
+          $ref: "./draftDetails.yaml#/definitions/DraftModel"
+        type: array
+      drawingDetails: 
+        $ref: "./drawingDetails.yaml#/definitions/DrawingDetailsModel"
+      drawingPreferences: 
+        $ref: "./drawingPreferences.yaml#/definitions/DrawingPreferencesModel"
+      drawings: 
+        $ref: "./drawingDetails.yaml#/definitions/DrawingModel"
+        type: object
+      eventCode: 
+        type: string
+      facilityDetails: 
+        $ref: "./facilityDetails.yaml#/definitions/FacilityDetailDTO"
+        type: object
+      assigneeDtls: 
+        $ref: "./assigneeDtls.yaml#/definitions/AssigneeDetailDTO"
+        type: object
+      fftDetails: 
+        items: 
+          $ref: "./fftDetails.yaml#/definitions/FFTDetails"
+        type: array
+      fftDiscrepancyDetails: 
+        $ref: "./fftDiscrepancyDetails.yaml#/definitions/FFTDiscrepancyDetailsDTO"
+        type: object
+      financeDetails: 
+        $ref: "./financeNegotiationDetails.yaml#/definitions/FinanceNegotiationDetailsDTO"
+      fxDetails: 
+        $ref: "./fxDetails.yaml#/definitions/FXDetailsDTO"   
+      txnCmnDetails: 
+        $ref: "./txnCmnDetails.yaml#/definitions/TxnCmnDetailsModel"
+        type: object  
+      goodDetails: 
+        items: 
+          $ref: "./goodsDetails.yaml#/definitions/GoodModel"
+        type: array
+      goodsDiscrepancyDetails: 
+        $ref: "./goodsDetails.yaml#/definitions/GoodDiscrepancyDetailsDTO"
+        type: object
+      guaranteeDetails: 
+        $ref: "./guaranteeDetails.yaml#/definitions/GuaranteeDto"
+        type: object
+      hopId: 
+        type: string  
+      otherBankInterestDetails: 
+        items: 
+          $ref: "./otherBankDetails.yaml#/definitions/OtherBankInterestDetailsModel"
+        type: array
+      interestDetails: 
+        $ref: "./interestDetails.yaml#/definitions/InterestDetailsDTO"
+      kycDetails: 
+        $ref: "./kycDetails.yaml#/definitions/KYCDetailsDTO"
+        type: object
+      letterOfCreditDetails: 
+        $ref: "./lcDetails.yaml#/definitions/LetterOfCreditDetailsModel"
+        type: object
+      liqdPreshipmentDetails:
+        items: 
+          $ref: "./liqdPreshipmentDetails.yaml#/definitions/LiqdPreshipmentDetailsModel"
+        type: array
+      loanDetails: 
+        $ref: "./loanPreferences.yaml#/definitions/LoanPreferencesDTO"
+      partyDetails: 
+        items: 
+          $ref: "./partyDetails.yaml#/definitions/PartyModel"
+        type: array
+      paymentDetails: 
+        items: 
+          $ref: "./paymentDetails.yaml#/definitions/PaymentDetailsModel"
+        type: array
+      priceMappingDetails: 
+        $ref: "./pricingDetails.yaml#/definitions/PricingDetailDTO"
+        type: object
+      processCode: 
+        type: string
+      preShipmentCreditLinkageDetails:        
+        items: 
+          $ref: "./preShipmentCreditLinkageDetails.yaml#/definitions/PreShipmentCreditLinkageModel"
+        type: array
+      revolvingDetails: 
+        $ref: "./revolvingDetails.yaml#/definitions/RevolvingDetailsModel"
+        type: object
+      sanctionsDetails: 
+        $ref: "./sanctionDetails.yaml#/definitions/SanctionsDetailModel"
+        type: object
+      insuranceDetails: 
+        $ref: "./insuranceDetails.yaml#/definitions/InsuranceDetailsModel"
+        type: object  
+      splitSettlementDetails: 
+        $ref: "./splitSettlementDetails.yaml#/definitions/SplitSettlementDetailsDTO"
+      shippingGuaranteeDetails:
+        $ref: "./shippingGuaranteeDetails.yaml#/definitions/ShippingGuaranteeDetailsModel" 
+      commonGroupMessageDetails:
+        $ref: "./commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageDetailsModel"
+      commonGroupMessageTransactionDetails:
+        $ref: "./commonGroupMessageDetails.yaml#/definitions/CommonGroupMessageTransactionDetailsModel"
+      guaranteeClaimDetails:
+        $ref: "./guaranteeClaimDetails.yaml#/definitions/GuaranteeClaimModel"     
+      settlementDetails: 
+        $ref: "./settlementAccountDetails.yaml#/definitions/SettlementDetailsDTO"
+      settledLoanDetails:        
+        items: 
+          $ref: "./preShipmentCreditLinkageDetails.yaml#/definitions/SettledLoanDetailsModel"
+        type: array
+      shipmentDiscrepancyDetails: 
+        $ref: "./shipmentDetails.yaml#/definitions/ShipmentDiscrepancyDetailsDTO"
+        type: object
+      lcLinkedLoanDetails: 
+        items: 
+          $ref: "./lcLinkedLoanDetails.yaml#/definitions/LCLinkedLoanDetailsModel"
+        type: array
+      bcLinkedLoanDetails: 
+        items: 
+          $ref: "./bcLinkedLoanDetails.yaml#/definitions/BCLinkedLoanDetailsModel"
+        type: array    
+      stageCode: 
+        type: string
+      stageTitle: 
+        type: string
+      referToStage: 
+        type: string          
+      taskOutcome: 
+        type: string
+      tenorDetails: 
+        $ref: "./tenorDetails.yaml#/definitions/TenorDetailsDTO"
+      overrideAccept:
+        default: false
+        type: boolean
+      dataSegmentName: 
+        type: string
+      tracerDetails: 
+        $ref: "./tracerDetails.yaml#/definitions/TracerDetails"
+      tracerDtls:        
+        $ref: "./tracerDtls.yaml#/definitions/TracerDtlsDTO"
+      tracerExcDtls:        
+        $ref: "./tracerExcDtls.yaml#/definitions/TracerExcDtlsDTO"        
+      verificationDetails: 
+        $ref: "./verificationDetails.yaml#/definitions/VerificationDTO"
+        type: object
+      preProcessingRequired:
+        default: false
+        type: boolean
+      documentId:
+        type: string
+      latestVersionNum:
+        type: "integer"
+        format: "int32"
+      nlpExtractedData:
+        $ref: "./nlp.yaml#/definitions/NlpInput"
+        type: object
+      exceptionApprovalDetails:
+        $ref: "./exceptionApproval.yaml#/definitions/ExceptionApprovalDetailDTO"
+        type: object
+    type: object
+  MainDataModel: 
+    description: "Main Data model for intermediate save"
+    properties: 
+      amount: 
+        type: number
+      applicationNumber: 
+        type: string
+      branchCode: 
+        type: string
+      currency: 
+        type: string
+      customerId: 
+        type: string
+      customerName: 
+        type: string
+      issueDate: 
+        type: string  
+      processCode: 
+        type: string     

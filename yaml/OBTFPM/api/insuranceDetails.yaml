@@ -1,0 +1,42 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  InsuranceDetailsModel:
+    type: "object"
+    properties:
+      id:
+        type: "string"
+      domainId:
+        type: "string"
+      companyCode:
+        type: "string"
+      companyName:
+        type: "string"
+      companyAddress:
+        type: "string"
+      policyNumber:
+        type: "string"
+      openPolicy:
+        type: "string"
+      policyCoverDate:
+        type: "string"
+      policyExpiryDate:
+        type: "string"  
+      insuranceCurrency:
+        type: "string"
+      insuranceAmount:
+        type: number
+      utilizedAmount:
+        type: number
+      recordStat:
+        type: string
+      versionNum:
+        type: integer
+    xml:
+      name: "InsuranceDetailsModel"  

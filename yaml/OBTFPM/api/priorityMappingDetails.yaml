@@ -1,0 +1,76 @@
+---
+swagger: "2.0"
+basePath: /api/1.0
+info:
+  description: ""
+  title: ""
+  version: ""
+paths: {}
+definitions:
+  CmcTmPriorityMappingCollection: 
+    description: "Collection of prioritymapping."
+    properties: 
+      data: 
+        items: 
+          $ref: "#/definitions/CmcTmPriorityMappingDTO"
+        type: array
+      paging: 
+        $ref: "#/definitions/PagingDto"
+    type: object
+  CmcTmPriorityMappingDTO: 
+    properties: 
+      amountGt: 
+        description: ""
+        type: number
+      amountLt: 
+        description: ""
+        type: number
+      attribute1: 
+        description: ""
+        type: string
+      attribute2: 
+        description: ""
+        type: string
+      attribute3: 
+        description: ""
+        type: string
+      branchCode: 
+        description: ""
+        type: string
+      branchName: 
+        description: ""
+        type: string
+      currencyCode: 
+        description: ""
+        type: string
+      customerId: 
+        description: ""
+        type: string
+      customerName: 
+        description: ""
+        type: string
+      defaultPriorityId: 
+        description: ""
+        type: string
+      levelid: 
+        description: ""
+        type: number
+      priorityKey: 
+        description: ""
+        type: string
+      processCode: 
+        description: ""
+        type: string
+      processName: 
+        description: ""
+        type: string
+      stageId: 
+        description: ""
+        type: string
+      stageName: 
+        description: ""
+        type: string
+  GenericDto:
+    type: "object"                 
+  PagingDto:
+    type: "object"         
